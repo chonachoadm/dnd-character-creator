@@ -1,0 +1,74 @@
+{
+    "acrobatics": {
+        "name": "Acrobacias",
+        "ability": "dex"
+    },
+    "animalHandling": {
+        "name": "Manejo de Animales",
+        "ability": "wis"
+    },
+    "arcana": {
+        "name": "Arcanos",
+        "ability": "int"
+    },
+    "athletics": {
+        "name": "Atletismo",
+        "ability": "str"
+    },
+    "deception": {
+        "name": "Engaño",
+        "ability": "cha"
+    },
+    "history": {
+        "name": "Historia",
+        "ability": "int"
+    },
+    "insight": {
+        "name": "Conocimiento",
+        "ability": "wis"
+    },
+    "intimidation": {
+        "name": "Intimidación",
+        "ability": "cha"
+    },
+    "investigation": {
+        "name": "Investigación",
+        "ability": "int"
+    },
+    "medicine": {
+        "name": "Medicina",
+        "ability": "wis"
+    },
+    "nature": {
+        "name": "Naturaleza",
+        "ability": "int"
+    },
+    "perception": {
+        "name": "Percepción",
+        "ability": "wis"
+    },
+    "performance": {
+        "name": "Actuación",
+        "ability": "cha"
+    },
+    "persuasion": {
+        "name": "Persuasión",
+        "ability": "cha"
+    },
+    "religion": {
+        "name": "Religión",
+        "ability": "int"
+    },
+    "sleightOfHand": {
+        "name": "Prestidigitación",
+        "ability": "dex"
+    },
+    "stealth": {
+        "name": "Sigilo",
+        "ability": "dex"
+    },
+    "survival": {
+        "name": "Supervivencia",
+        "ability": "wis"
+    }
+}

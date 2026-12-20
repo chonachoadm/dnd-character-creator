@@ -1,0 +1,1093 @@
+// Valores iniciales
+let level = 1;
+let pb = 2;
+
+const abilityNames = {
+    str: 'Fuerza',
+    dex: 'Destreza',
+    con: 'Constitución',
+    int: 'Inteligencia',
+    wis: 'Sabiduría',
+    cha: 'Carisma',
+};
+
+const characteristics = {
+    str: 8,
+    dex: 8,
+    con: 8,
+    int: 8,
+    wis: 8,
+    cha: 8,
+}
+
+const calculateMod = (score) => Math.floor((score - 10) / 2);
+const formatMod = (mod) => mod >= 0 ? `+${mod}` : mod;
+
+// Valores iniciales
+
+// Iniciativa
+const initContainer = document.getElementById('init-container');
+const initPrint = document.createElement('p');
+initPrint.classList.add('m-0');
+initContainer.append(initPrint);
+// Iniciativa
+
+// Manejo de niveles
+const levelUp = document.getElementById('level-up');
+const levelDown = document.getElementById('level-down');
+const levelPrint = document.createElement('p');
+levelPrint.classList.add('m-0');
+levelPrint.textContent = level;
+levelDown.after(levelPrint);
+
+const updateLevelControls = () => {
+    levelDown.disabled = level <= 1;
+};
+updateLevelControls();
+
+const pbContainer = document.getElementById('pb-container');
+const pbPrint = document.createElement('p');
+pbPrint.classList.add('m-0');
+pbPrint.textContent = `Proficiency Bonus (PB): ${pb}`;
+pbContainer.append(pbPrint);
+
+
+const calculatePb = (currentLevel) => Math.floor((currentLevel - 1) / 4) + 2;
+
+const setLevel = (newLevel) => {
+    level = newLevel;
+    levelPrint.textContent = level;
+    updateLevelControls();
+
+    // Manejo del Proficiency Bonus (PB)
+    pb = calculatePb(level);
+    pbPrint.textContent = `Proficiency Bonus (PB): ${pb}`;
+    updateSavingThrows();
+    updateSkills();
+    updateSubclassControls();
+    renderFeatures();
+    renderClassChoices();
+    // Manejo del Proficiency Bonus (PB)
+
+    saveCharacter();
+};
+
+levelUp.addEventListener('click', () => setLevel(level + 1));
+
+levelDown.addEventListener('click', () => {
+    if (level <= 1) return;
+    setLevel(level - 1);
+});
+// Manejo de niveles
+
+
+// Manejo de caracteristicas
+const characteristicMods = Object.fromEntries(
+    Object.entries(characteristics).map(([key, value]) => [key, calculateMod(value)])
+);
+
+// Point buy: 27 puntos, valores entre 8 y 15
+const POINT_BUY_TOTAL = 27;
+const ABILITY_MIN = 8;
+const ABILITY_MAX = 15;
+const pointBuyCost = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+
+const charList = document.getElementById('char-list');
+const pointsRemainingPrint = document.createElement('p');
+pointsRemainingPrint.classList.add('m-0', 'mb-2');
+charList.before(pointsRemainingPrint);
+
+const charControls = {};
+Object.keys(characteristics).forEach((key) => {
+    const col = document.createElement('div');
+    col.classList.add('col-12', 'col-md-2');
+
+    const card = document.createElement('div');
+    card.classList.add('card', 'h-100');
+
+    const cardBody = document.createElement('div');
+    cardBody.classList.add('card-body');
+
+    const title = document.createElement('h5');
+    title.classList.add('card-title');
+    title.textContent = abilityNames[key];
+
+    const valueSelect = document.createElement('select');
+    valueSelect.classList.add('form-select', 'form-select-sm', 'mb-2');
+    valueSelect.setAttribute('aria-label', abilityNames[key]);
+    for (let score = ABILITY_MIN; score <= ABILITY_MAX; score += 1) {
+        const option = document.createElement('option');
+        option.value = score;
+        option.textContent = `${score} (${formatMod(calculateMod(score))})`;
+        valueSelect.append(option);
+    }
+    valueSelect.addEventListener('change', () => {
+        characteristics[key] = Number(valueSelect.value);
+        updateCharList();
+    });
+
+    const modParagraph = document.createElement('p');
+    modParagraph.classList.add('m-0', 'fs-2', 'fw-bold', 'text-center');
+
+    cardBody.append(title, valueSelect, modParagraph);
+    card.append(cardBody);
+    col.append(card);
+    charList.append(col);
+
+    charControls[key] = { value: valueSelect, mod: modParagraph };
+});
+
+// Tiradas de salvación en su propia sección
+const savingRow = document.getElementById('saving-list');
+
+Object.keys(characteristics).forEach((key) => {
+    const col = document.createElement('div');
+    col.classList.add('col-6', 'col-md-2');
+
+    const card = document.createElement('div');
+    card.classList.add('card', 'h-100');
+
+    const cardBody = document.createElement('div');
+    cardBody.classList.add('card-body', 'p-2', 'text-center');
+
+    const title = document.createElement('h6');
+    title.classList.add('card-title', 'mb-1');
+    title.textContent = abilityNames[key];
+
+    const savingMod = document.createElement('p');
+    savingMod.classList.add('m-0', 'fs-4', 'fw-bold');
+
+    cardBody.append(title, savingMod);
+    card.append(cardBody);
+    col.append(card);
+    savingRow.append(col);
+
+    charControls[key].saving = savingMod;
+    charControls[key].savingCard = card;
+});
+
+const getPointsSpent = () => Object.values(characteristics)
+    .reduce((total, value) => total + pointBuyCost[value], 0);
+
+function updateCharList() {
+    const remaining = POINT_BUY_TOTAL - getPointsSpent();
+    pointsRemainingPrint.textContent = `Puntos disponibles: ${remaining}`;
+
+    Object.entries(characteristics).forEach(([key, value]) => {
+        const mod = calculateMod(value);
+        const { value: valueSelect, mod: modParagraph } = charControls[key];
+
+        valueSelect.value = value;
+        // Un valor solo está disponible si su coste adicional cabe en los puntos restantes
+        Array.from(valueSelect.options).forEach((option) => {
+            const score = Number(option.value);
+            option.disabled = score !== value && pointBuyCost[score] - pointBuyCost[value] > remaining;
+        });
+        modParagraph.textContent = formatMod(mod);
+    });
+
+    initPrint.textContent = `Iniciativa: ${formatMod(calculateMod(characteristics.dex))}`;
+    updateSavingThrows();
+    updateSkills();
+    renderInventory();
+    saveCharacter();
+}
+// Manejo de caracteristicas
+
+
+// Manejo de checkboxes de competencia (oculto; el elemento visible es la fila de la habilidad)
+const createProficiencyCheckbox = (id) => {
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.id = id;
+    checkbox.classList.add('d-none');
+    return checkbox;
+};
+
+// Manejo de habilidades
+const skillsList = document.getElementById('skills-list');
+const skillsRemainingPrint = document.getElementById('skills-remaining');
+const skillControls = {};
+let allowedSkills = new Set();
+let expertiseSkills = new Set();
+let skillChoiceLimit = 0;
+let classSkillRule = { choose: 0, from: [] };
+
+const mergeSkillSources = (a, b) => (a === 'all' || b === 'all' ? 'all' : [...new Set([...a, ...b])]);
+
+const getSubclassSkillRule = () => {
+    const rule = { choose: 0, from: [] };
+    const config = getSubclassConfig();
+    const subclass = config?.subclasses?.[subclassSelect.value];
+    if (!subclass || !isSubclassAvailable()) return rule;
+
+    getSubclassFeatures(subclass)
+        .filter((feature) => feature.level <= level && feature.grants?.skillChoices)
+        .forEach(({ grants: { skillChoices } }) => {
+            rule.choose += skillChoices.choose;
+            rule.from = mergeSkillSources(rule.from, skillChoices.from);
+        });
+    return rule;
+};
+
+const updateSkills = () => {
+    const subclassRule = getSubclassSkillRule();
+    skillChoiceLimit = classSkillRule.choose + subclassRule.choose;
+    const from = mergeSkillSources(classSkillRule.from, subclassRule.from);
+    allowedSkills = new Set(from === 'all' ? Object.keys(skills) : from);
+
+    Object.entries(skillControls).forEach(([id, { checkbox }]) => {
+        if (!allowedSkills.has(id)) checkbox.checked = false;
+    });
+    let checkedCount = Object.values(skillControls).filter(({ checkbox }) => checkbox.checked).length;
+    if (checkedCount > skillChoiceLimit) {
+        Object.values(skillControls).forEach(({ checkbox }) => { checkbox.checked = false; });
+        checkedCount = 0;
+    }
+    updateSelectionWarnings(Math.max(skillChoiceLimit - checkedCount, 0));
+
+    Object.entries(skillControls).forEach(([id, { name, ability, paragraph, item, checkbox }]) => {
+        const expert = checkbox.checked && expertiseSkills.has(id);
+        const mod = calculateMod(characteristics[ability]) + (checkbox.checked ? pb : 0) + (expert ? pb : 0);
+        paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}: ${formatMod(mod)}`;
+        checkbox.disabled = !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
+
+        item.classList.toggle('border-warning', checkbox.checked);
+        item.classList.toggle('skill-item-unavailable', checkbox.disabled);
+    });
+};
+
+const updateSelectionWarnings = (missingSkills) => {
+    const classMissing = classSelect.value === '0';
+    classSelect.classList.toggle('is-invalid', classMissing);
+    classStatus.textContent = classMissing ? 'Falta seleccionar una clase.' : '';
+    classStatus.classList.toggle('text-danger', classMissing);
+
+    const subclassMissing = isSubclassAvailable() && !subclassSelect.value;
+    subclassSelect.classList.toggle('is-invalid', subclassMissing);
+    subclassStatus.textContent = subclassMissing ? 'Falta seleccionar una subclase.' : '';
+    subclassStatus.classList.toggle('text-danger', subclassMissing);
+
+    const skillsMissing = missingSkills > 0;
+    skillsRemainingPrint.textContent = skillsMissing
+        ? `Faltan ${missingSkills} competencias en habilidades.`
+        : 'Competencias en habilidades disponibles: 0';
+    skillsRemainingPrint.classList.toggle('text-danger', skillsMissing);
+};
+
+const applySkillChoices = (characterClass) => {
+    const { choose = 0, from = [] } = characterClass?.skillChoices ?? {};
+    classSkillRule = { choose, from };
+    Object.values(skillControls).forEach(({ checkbox }) => { checkbox.checked = false; });
+    updateSkills();
+};
+
+const buildSkillsList = () => {
+    Object.entries(skills).forEach(([id, skill]) => {
+        const skillsListItem = document.createElement('li');
+        skillsListItem.classList.add('col');
+
+        const skillCard = document.createElement('div');
+        skillCard.classList.add('skill-item', 'card', 'flex-row', 'd-flex', 'justify-content-between', 'align-items-center', 'p-2');
+
+        const skillParaph = document.createElement('p');
+        skillParaph.classList.add('m-0');
+
+        const checkbox = createProficiencyCheckbox(`skill-prof-${id}`);
+        checkbox.addEventListener('change', () => {
+            renderClassChoices();
+            saveCharacter();
+        });
+        skillCard.addEventListener('click', () => {
+            if (!checkbox.disabled) checkbox.click();
+        });
+
+        skillControls[id] = { name: skill.name, ability: skill.ability, paragraph: skillParaph, item: skillCard, checkbox };
+        skillCard.append(skillParaph, checkbox);
+        skillsListItem.append(skillCard);
+        skillsList.append(skillsListItem);
+    });
+    updateSkills();
+};
+// Manejo de habilidades
+
+
+// Manejo de tiros de salvación
+let proficientSavingThrows = new Set();
+
+const updateSavingThrows = () => {
+    Object.entries(charControls).forEach(([key, { saving, savingCard }]) => {
+        const proficient = proficientSavingThrows.has(key);
+        const mod = calculateMod(characteristics[key]) + (proficient ? pb : 0);
+
+        saving.textContent = formatMod(mod);
+        savingCard.classList.toggle('border-warning', proficient);
+    });
+};
+
+const applySavingThrowProficiencies = (characterClass) => {
+    proficientSavingThrows = new Set(characterClass?.savingThrows ?? []);
+    updateSavingThrows();
+};
+// Manejo de tiros de salvación
+
+
+// Manejo de info de clases
+const classSelect = document.getElementById('class-select');
+const classStatus = document.getElementById('class-status');
+const classInfoList = document.getElementById('class-info-list');
+const classInfoTitle = document.createElement('h3')
+
+const armorNames = {
+    light: 'Ligera',
+    medium: 'Media',
+    heavy: 'Pesada',
+    shields: 'Escudos',
+};
+const armorRestrictionNames = {
+    nonMetal: 'No metálica',
+};
+const weaponNames = {
+    simple: 'Simples',
+    martial: 'Marciales',
+    clubs: 'Garrotes',
+    daggers: 'Dagas',
+    darts: 'Dardos',
+    handCrossbows: 'Ballestas de mano',
+    javelins: 'Jabalinas',
+    lightCrossbows: 'Ballestas ligeras',
+    longswords: 'Espadas largas',
+    maces: 'Mazas',
+    quarterstaffs: 'Bastones',
+    rapiers: 'Estoques',
+    scimitars: 'Cimitarras',
+    shortswords: 'Espadas cortas',
+    sickles: 'Hoces',
+    slings: 'Hondas',
+    spears: 'Lanzas',
+};
+const toolNames = {
+    'Musical instrument': 'Instrumento musical',
+    'Herbalism kit': 'Kit de herboristería',
+    'Thieves tools': 'Herramientas de ladrón',
+    'Artisan tool or musical instrument': 'Herramienta de artesano o instrumento musical',
+};
+
+const translate = (names, keys) => keys.map((key) => names[key] ?? key);
+
+const createInfoItem = (label, value) => {
+    const item = document.createElement('li');
+    item.textContent = `${label}: ${value}`;
+    return item;
+};
+
+const createInfoSubList = (label, values) => {
+    const item = document.createElement('li');
+    item.append(label + ':');
+    const subList = document.createElement('ul');
+    values.forEach((value) => {
+        const subItem = document.createElement('li');
+        subItem.textContent = value;
+        subList.append(subItem);
+    });
+    item.append(subList);
+    return item;
+};
+
+const createProficienciesItem = ({ armor, armorRestrictions = [], weapons, tools }) => {
+    const item = document.createElement('li');
+    item.append('Proficiencias:');
+    const subList = document.createElement('ul');
+
+    if (armor.length) {
+        let armorText = translate(armorNames, armor).join(', ');
+        if (armorRestrictions.length) {
+            armorText += ` (${translate(armorRestrictionNames, armorRestrictions).join(', ')})`;
+        }
+        subList.append(createInfoItem('Armadura', armorText));
+    }
+    if (weapons.length) {
+        subList.append(createInfoSubList('Armas', translate(weaponNames, weapons)));
+    }
+    if (tools.length) {
+        subList.append(createInfoSubList('Herramientas', translate(toolNames, tools)));
+    }
+    if (!subList.children.length) {
+        const noneItem = document.createElement('li');
+        noneItem.textContent = 'Ninguna';
+        subList.append(noneItem);
+    }
+
+    item.append(subList);
+    return item;
+};
+
+
+
+const renderClassInfo = (characterClass) => {
+    classInfoList.replaceChildren(
+        createInfoItem('Nombre', characterClass.name),
+        createInfoItem('Dado de Golpe', `d${characterClass.hitDice}`),
+        createInfoItem('Habilidad Principal', translate(abilityNames, characterClass.primaryAbility).join(', ')),
+        createProficienciesItem(characterClass.proficiencies),
+        createInfoItem('Saving Throws', translate(abilityNames, characterClass.savingThrows).join(', ')),
+        createInfoItem(
+            'Spellcasting',
+            characterClass.spellcastingAbility ? abilityNames[characterClass.spellcastingAbility] : 'Ninguno'
+        ),
+    );
+};
+
+classInfoTitle.textContent = 'No hay clase seleccionada';
+classInfoTitle.classList.add('fst-italic')
+classInfoList.before(classInfoTitle);
+
+let classes = {}
+let subclasses = {};
+let skills = {};
+let selectedClass = {};
+
+classSelect.addEventListener('change', () => {
+    classInfoTitle.textContent = ''
+
+    classChoiceState = {};
+    Object.keys(characteristics).forEach((key) => {
+        characteristics[key] = ABILITY_MIN;
+    });
+
+    const classId = classSelect.value;
+    if (classSelect.value === '0') {
+        classInfoTitle.textContent = 'No hay clase seleccionada';
+        classInfoTitle.classList.add('fst-italic')
+        classInfoList.textContent = '';
+        selectedClass = {};
+        applySkillChoices(null);
+        applySavingThrowProficiencies(null);
+
+    } else {
+        classInfoTitle.textContent = 'Información de la clase'
+        classInfoTitle.classList.remove('fst-italic')
+        selectedClass = classes[classId];
+        renderClassInfo(selectedClass);
+        applySkillChoices(selectedClass);
+        applySavingThrowProficiencies(selectedClass);
+    };
+    classInfoList.before(classInfoTitle);
+    populateSubclassOptions();
+    updateSubclassControls();
+    renderFeatures();
+    renderClassChoices();
+    updateCharList();
+})
+// Manejo de info de clases
+
+
+
+
+
+// Manejo de subclases y rasgos
+const subclassWrapper = document.getElementById('subclass-wrapper');
+const subclassLabel = document.getElementById('subclass-label');
+const subclassSelect = document.getElementById('subclass-select');
+const subclassStatus = document.getElementById('subclass-status');
+const featuresList = document.getElementById('features-list');
+
+const getSubclassConfig = () => subclasses.classes?.[classSelect.value] ?? null;
+
+const DEFAULT_SUBCLASS_LEVEL = 3;
+const getSubclassLevel = (config) => config?.subclassLevel ?? DEFAULT_SUBCLASS_LEVEL;
+
+const isSubclassAvailable = () => {
+    const config = getSubclassConfig();
+    return Boolean(config) && level >= getSubclassLevel(config);
+};
+
+const populateSubclassOptions = () => {
+    const config = getSubclassConfig();
+    subclassSelect.replaceChildren(new Option('-- Seleccionar subclase --', ''));
+    Object.entries(config?.subclasses ?? {}).forEach(([id, subclass]) => {
+        subclassSelect.append(new Option(subclass.name, id));
+    });
+};
+
+const updateSubclassControls = () => {
+    subclassWrapper.classList.toggle('d-none', !isSubclassAvailable());
+    subclassLabel.textContent = getSubclassConfig()?.subclassName ?? 'Subclase';
+};
+
+subclassSelect.addEventListener('change', () => {
+    renderFeatures();
+    updateSkills();
+    saveCharacter();
+});
+
+const createMessage = (text) => {
+    const paragraph = document.createElement('p');
+    paragraph.classList.add('fst-italic', 'm-0');
+    paragraph.textContent = text;
+    return paragraph;
+};
+
+const createSeparator = () => {
+    const separator = document.createElement('hr');
+    separator.classList.add('border-2', 'opacity-75', 'my-4');
+    return separator;
+};
+
+const createFeatureElement = (feature, subclassName) => {
+    const article = document.createElement('article');
+    article.classList.add('mb-3');
+    if (feature.level > level) {
+        article.classList.add('text-body-tertiary', 'fst-italic');
+    }
+
+    const title = document.createElement('h3');
+    title.classList.add('h5', 'mb-1');
+    title.textContent = feature.name;
+
+    const subtitle = document.createElement('h4');
+    subtitle.classList.add('h6', 'text-body-secondary');
+    subtitle.textContent = `Nivel ${feature.level} · ${subclassName}`;
+
+    const paragraph = document.createElement('p');
+    paragraph.textContent = feature.description;
+
+    article.append(title, subtitle, paragraph);
+    return article;
+};
+
+const getSubclassFeatures = (subclass) => Object.entries(subclass.features ?? {})
+    .flatMap(([featureLevel, features]) => features.map((feature) => ({ ...feature, level: Number(featureLevel) })))
+    .sort((a, b) => a.level - b.level);
+
+const renderFeatures = () => {
+    const config = getSubclassConfig();
+    const subclass = config?.subclasses?.[subclassSelect.value];
+
+    let elements;
+    if (!config) {
+        elements = [createMessage('No hay clase seleccionada.')];
+    } else if (!isSubclassAvailable()) {
+        elements = [createMessage(`La subclase se elige al nivel ${getSubclassLevel(config)}.`)];
+    } else if (!subclass) {
+        elements = [createMessage('Selecciona una subclase para ver sus rasgos.')];
+    } else {
+        const features = getSubclassFeatures(subclass);
+        const unlockedCount = features.filter((feature) => feature.level <= level).length;
+        const showSeparator = unlockedCount > 0 && unlockedCount < features.length;
+        elements = features.length
+            ? features.flatMap((feature, index) => {
+                const element = createFeatureElement(feature, subclass.name);
+                return showSeparator && index === unlockedCount ? [createSeparator(), element] : [element];
+            })
+            : [createMessage('Esta subclase no tiene rasgos.')];
+    }
+    featuresList.replaceChildren(...elements);
+};
+// Manejo de subclases y rasgos
+
+
+// Elecciones de clase
+const classChoicesList = document.getElementById('class-choices-list');
+const classChoicesStatus = document.getElementById('class-choices-status');
+let classChoices = {};
+// Forma: { [choiceId]: [valor de cada tarjeta] }
+let classChoiceState = {};
+
+const IMPLEMENTED_CLASS_CHOICE_SELECTIONS = ['oneOf', 'choice', 'skill', 'skillExpertise'];
+
+const getClassChoiceList = () => classChoices.classes?.[classSelect.value]?.choices ?? [];
+
+const isClassChoiceVisible = (choice) => choice.selection !== 'weapon' && choice.featureLevel <= level;
+
+const getClassChoiceSlots = (choice) => {
+    const saved = classChoiceState[choice.id] ?? [];
+    return Array.from({ length: choice.choose }, (_, index) => saved[index] ?? '');
+};
+
+const getSkillCandidates = (choice) => {
+    const allowed = choice.constraints?.allowedSkills;
+    return Object.keys(skills).filter((id) => {
+        if (allowed && !allowed.includes(id)) return false;
+        return !choice.constraints?.mustAlreadyBeProficient || skillControls[id]?.checkbox.checked;
+    });
+};
+
+const isValidClassChoiceValue = (choice, value, previousValues) => {
+    if (choice.selection === 'oneOf' || choice.selection === 'choice') {
+        return (choice.options ?? []).some((option) => option.id === value);
+    }
+    if (choice.selection === 'skill' || choice.selection === 'skillExpertise') {
+        if (!getSkillCandidates(choice).includes(value)) return false;
+        return !(choice.constraints?.unique && previousValues.includes(value));
+    }
+    return false;
+};
+
+// Descarta selecciones que ya no son válidas (p. ej. una competencia desmarcada)
+const sanitizeClassChoices = (visibleChoices) => {
+    visibleChoices.forEach((choice) => {
+        const slots = getClassChoiceSlots(choice);
+        slots.forEach((value, index) => {
+            if (value && !isValidClassChoiceValue(choice, value, slots.slice(0, index))) slots[index] = '';
+        });
+        classChoiceState[choice.id] = slots;
+    });
+};
+
+const setClassChoiceValue = (choice, index, value) => {
+    const slots = getClassChoiceSlots(choice);
+    slots[index] = value;
+    classChoiceState[choice.id] = slots;
+    renderClassChoices();
+    saveCharacter();
+};
+
+const createOptionDetails = (option) => {
+    const details = [];
+    if (option.description) {
+        const paragraph = document.createElement('p');
+        paragraph.classList.add('ms-4', 'm-0', 'small');
+        paragraph.textContent = option.description;
+        details.push(paragraph);
+    }
+    if (option.selection) {
+        details.push(createMessage(`TODO: Implement ${option.selection} selection`));
+    }
+    Object.keys(option.grants ?? {}).forEach((grant) => {
+        details.push(createMessage(`TODO: Implement ${grant} grant`));
+    });
+    return details;
+};
+
+const createOptionItem = (name, option, checked, onSelect) => {
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('mb-2');
+
+    const formCheck = document.createElement('div');
+    formCheck.classList.add('form-check');
+
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.id = `${name}-${option.id}`;
+    input.value = option.id;
+    input.checked = checked;
+    input.classList.add('form-check-input');
+    input.addEventListener('change', () => onSelect(option.id));
+
+    const label = document.createElement('label');
+    label.htmlFor = input.id;
+    label.classList.add('form-check-label', 'fw-semibold');
+    label.textContent = option.name;
+
+    formCheck.append(input, label);
+    wrapper.append(formCheck, ...createOptionDetails(option));
+    return wrapper;
+};
+
+const createSkillSelect = (choice, index, slots) => {
+    const selectId = `class-choice-${choice.id}-${index}`;
+
+    const label = document.createElement('label');
+    label.htmlFor = selectId;
+    label.classList.add('form-label');
+    label.textContent = 'Habilidad';
+
+    const taken = choice.constraints?.unique ? slots.filter((value, i) => i !== index && value) : [];
+    const select = document.createElement('select');
+    select.id = selectId;
+    select.classList.add('form-select');
+    select.append(new Option('-- Seleccionar habilidad --', ''));
+    getSkillCandidates(choice)
+        .filter((id) => !taken.includes(id))
+        .forEach((id) => select.append(new Option(skills[id].name, id)));
+    select.value = slots[index];
+    select.addEventListener('change', () => setClassChoiceValue(choice, index, select.value));
+
+    return [label, select];
+};
+
+const createChoiceCardContent = (choice, index, slots) => {
+    if (choice.selection === 'oneOf' || choice.selection === 'choice') {
+        const name = `class-choice-${choice.id}-${index}`;
+        return (choice.options ?? []).map((option) => createOptionItem(
+            name,
+            option,
+            slots[index] === option.id,
+            (value) => setClassChoiceValue(choice, index, value),
+        ));
+    }
+    if (choice.selection === 'skill' || choice.selection === 'skillExpertise') {
+        return createSkillSelect(choice, index, slots);
+    }
+    return [createMessage(`TODO: Implement ${choice.selection} selection`)];
+};
+
+const createClassChoiceCard = (choice, index, slots) => {
+    const col = document.createElement('div');
+    col.classList.add('col-12', 'col-md-6');
+
+    const card = document.createElement('div');
+    card.classList.add('card', 'h-100');
+
+    const cardBody = document.createElement('div');
+    cardBody.classList.add('card-body');
+
+    const title = document.createElement('h4');
+    title.classList.add('card-title', 'h6');
+    title.textContent = `Selección ${index + 1}`;
+
+    cardBody.append(title, ...createChoiceCardContent(choice, index, slots));
+    card.append(cardBody);
+    col.append(card);
+    return col;
+};
+
+const createClassChoiceSection = (choice) => {
+    const section = document.createElement('section');
+    section.classList.add('mb-4');
+
+    const title = document.createElement('h3');
+    title.classList.add('h5');
+    title.textContent = choice.name;
+
+    const row = document.createElement('div');
+    row.classList.add('row', 'g-3');
+    const slots = getClassChoiceSlots(choice);
+    row.append(...slots.map((_, index) => createClassChoiceCard(choice, index, slots)));
+
+    section.append(title);
+    if (choice.description) {
+        const description = document.createElement('p');
+        description.classList.add('text-body-secondary');
+        description.textContent = choice.description;
+        section.append(description);
+    }
+    section.append(row);
+    return section;
+};
+
+const updateClassChoicesStatus = (visibleChoices) => {
+    const required = visibleChoices.filter((choice) => IMPLEMENTED_CLASS_CHOICE_SELECTIONS.includes(choice.selection));
+    const total = required.reduce((sum, choice) => sum + choice.choose, 0);
+    const filled = required.reduce((sum, choice) => sum + getClassChoiceSlots(choice).filter(Boolean).length, 0);
+
+    classChoicesStatus.classList.toggle('text-danger', filled < total);
+    if (total === 0) {
+        classChoicesStatus.textContent = '';
+    } else if (filled === total) {
+        classChoicesStatus.textContent = `Elecciones de clase completadas: ${filled} de ${total}.`;
+    } else {
+        classChoicesStatus.textContent = `Faltan ${total - filled} elecciones de clase por completar (${filled} de ${total}).`;
+    }
+};
+
+const renderClassChoices = () => {
+    updateSkills();
+    const visibleChoices = getClassChoiceList().filter(isClassChoiceVisible);
+    sanitizeClassChoices(visibleChoices);
+
+    expertiseSkills = new Set(visibleChoices
+        .filter((choice) => choice.selection === 'skillExpertise' || (choice.selection === 'skill' && choice.id === 'expertise'))
+        .flatMap((choice) => getClassChoiceSlots(choice))
+        .filter(Boolean));
+    updateSkills();
+
+    classChoicesList.replaceChildren(...visibleChoices.map(createClassChoiceSection));
+    updateClassChoicesStatus(visibleChoices);
+};
+// Elecciones de clase
+
+// Inventario
+const SUGGESTION_LIMIT = 10;
+const inventorySearch = document.getElementById('inventory-search');
+const inventorySuggestions = document.getElementById('inventory-suggestions');
+const inventoryList = document.getElementById('inventory-list');
+let weaponsById = {};
+let inventory = [];
+
+const isWeaponProficient = (weapon) => {
+    const weaponProficiencies = classes[classSelect.value]?.proficiencies?.weapons ?? [];
+    return [weapon.id, weapon.category, weapon.type].some((key) => weaponProficiencies.includes(key));
+};
+
+const getProficientWeaponIds = () => new Set(Object.values(weaponsById)
+    .filter(isWeaponProficient)
+    .map((weapon) => weapon.id));
+
+// Las armas con competencia van primero; dentro de cada grupo, orden alfabético
+const getWeaponSuggestions = (query) => {
+    const proficient = getProficientWeaponIds();
+    const search = query.trim().toLowerCase();
+    return Object.values(weaponsById)
+        .filter((weapon) => weapon.name.toLowerCase().includes(search))
+        .sort((a, b) => Number(proficient.has(b.id)) - Number(proficient.has(a.id))
+            || a.name.localeCompare(b.name, 'es'));
+};
+
+const hideSuggestions = () => inventorySuggestions.classList.add('d-none');
+
+const renderSuggestions = () => {
+    const proficient = getProficientWeaponIds();
+    const suggestions = getWeaponSuggestions(inventorySearch.value).slice(0, SUGGESTION_LIMIT);
+
+    inventorySuggestions.replaceChildren(...suggestions.map((weapon) => {
+        const option = document.createElement('li');
+        option.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+        option.textContent = weapon.name;
+
+        if (proficient.has(weapon.id)) {
+            const badge = document.createElement('span');
+            badge.className = 'badge text-bg-success';
+            badge.textContent = 'Competencia';
+            option.append(badge);
+        }
+
+        // mousedown con preventDefault evita que el input pierda el foco antes de añadir el arma
+        option.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            addWeaponToInventory(weapon.id);
+        });
+        return option;
+    }));
+    inventorySuggestions.classList.toggle('d-none', suggestions.length === 0);
+};
+
+const addWeaponToInventory = (id) => {
+    inventory.push(id);
+    inventorySearch.value = '';
+    hideSuggestions();
+    renderInventory();
+    saveCharacter();
+};
+
+const removeWeaponFromInventory = (index) => {
+    inventory.splice(index, 1);
+    renderInventory();
+    saveCharacter();
+};
+
+const createInventoryRow = (id, index) => {
+    const weapon = weaponsById[id];
+    const attackKey = weapon.attackAbility.default.toLowerCase();
+    const damageKey = weapon.damageAbility === 'sameAsAttackAbility' ? attackKey : weapon.damageAbility.toLowerCase();
+    const attackBonus = isWeaponProficient(weapon) ? pb : 0;
+    const attackMod = formatMod(calculateMod(characteristics[attackKey]) + attackBonus);
+    const damageMod = formatMod(calculateMod(characteristics[damageKey]));
+
+    const row = document.createElement('tr');
+    // Texto en ámbar si la clase tiene competencia con el arma (el botón Quitar mantiene su color)
+    row.classList.toggle('inventory-proficient', isWeaponProficient(weapon));
+
+    const nameCell = document.createElement('td');
+    const name = document.createElement('strong');
+    name.textContent = weapon.name;
+    nameCell.append(name);
+
+    const removeCell = document.createElement('td');
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'btn btn-outline-danger btn-sm';
+    removeButton.textContent = 'Quitar';
+    removeButton.addEventListener('click', () => removeWeaponFromInventory(index));
+    removeCell.append(removeButton);
+
+    const categoryText = document.createElement('em');
+    categoryText.textContent = `${weapon.category}, ${weapon.type}`;
+    const categoryCell = createCell(categoryText);
+
+    const attackCell = createCell(attackMod);
+
+    const damageDice = document.createElement('strong');
+    damageDice.textContent = `${weapon.damage.dice} ${damageMod}`;
+    const damageCell = createCell(damageDice, ` (${weapon.damage.type})`);
+
+    row.append(nameCell, categoryCell, attackCell, damageCell, removeCell);
+    return row;
+};
+
+const createCell = (...content) => {
+    const cell = document.createElement('td');
+    const paragraph = document.createElement('p');
+    paragraph.className = 'mb-0';
+    paragraph.append(...content);
+    cell.append(paragraph);
+    return cell;
+};
+
+const renderInventory = () => {
+    inventoryList.replaceChildren(...inventory.map(createInventoryRow));
+};
+
+inventorySearch.addEventListener('focus', renderSuggestions);
+inventorySearch.addEventListener('input', renderSuggestions);
+inventorySearch.addEventListener('blur', hideSuggestions);
+
+// Funciones
+async function loadClassesJSON() {
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, weaponsResponse] = await Promise.all([
+        fetch('./data/classes.json'),
+        fetch('./data/skills.json'),
+        fetch('./data/subclasses.json'),
+        fetch('./data/classChoices.json'),
+        fetch('./data/weapons.json'),
+    ]);
+    classes = await classesResponse.json();
+    skills = await skillsResponse.json();
+    subclasses = await subclassesResponse.json();
+    classChoices = await classChoicesResponse.json();
+    const weaponsData = await weaponsResponse.json();
+    weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
+    buildSkillsList();
+
+
+    Object.entries(classes).forEach(([id, characterClass]) => {
+        const classOption = document.createElement('option');
+        classOption.value = id;
+        classOption.textContent = characterClass.name;
+        classSelect.append(classOption);
+    })
+
+    characterReady = true;
+    if (storedCharacter) {
+        applyCharacter(storedCharacter);
+    } else {
+        saveCharacter();
+    }
+}
+
+// Persistencia y personajes
+const STORAGE_KEY = 'dnd-character';
+const CHARACTER_VERSION = 3;
+const nameInput = document.getElementById('char-name');
+const exportButton = document.getElementById('export-character');
+const loadButton = document.getElementById('load-character');
+const characterFileInput = document.getElementById('character-file');
+
+const readStoredCharacter = () => {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch {
+        return null;
+    }
+};
+const storedCharacter = readStoredCharacter();
+
+// Evita guardar valores por defecto antes de restaurar el personaje guardado
+let characterReady = false;
+
+const getCharacterData = () => ({
+    version: CHARACTER_VERSION,
+    name: nameInput.value,
+    classId: classSelect.value,
+    subclassId: subclassSelect.value,
+    level,
+    characteristics: { ...characteristics },
+    skillProficiencies: Object.entries(skillControls)
+        .filter(([, { checkbox }]) => checkbox.checked)
+        .map(([id]) => id),
+    classChoices: { ...classChoiceState },
+    inventory: [...inventory],
+});
+
+const saveCharacter = () => {
+    if (!characterReady) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getCharacterData()));
+};
+
+// Acepta personajes de versiones anteriores (sin subclase, elecciones de clase, etc.) y descarta valores inválidos
+const normalizeCharacter = (data) => {
+    const isObject = (value) => Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+    const stringArray = (value) => Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
+    const savedCharacteristics = isObject(data.characteristics) ? data.characteristics : {};
+    const savedChoices = isObject(data.classChoices) ? data.classChoices : {};
+
+    return {
+        name: typeof data.name === 'string' ? data.name : '',
+        classId: typeof data.classId === 'string' ? data.classId : '0',
+        subclassId: typeof data.subclassId === 'string' ? data.subclassId : '',
+        level: Number.isInteger(data.level) ? Math.max(1, data.level) : 1,
+        characteristics: Object.fromEntries(Object.keys(characteristics).map((key) => {
+            const value = savedCharacteristics[key];
+            return [key, Number.isInteger(value) ? Math.min(ABILITY_MAX, Math.max(ABILITY_MIN, value)) : ABILITY_MIN];
+        })),
+        skillProficiencies: stringArray(data.skillProficiencies),
+        classChoices: Object.fromEntries(Object.entries(savedChoices).map(([id, values]) => [id, stringArray(values)])),
+        inventory: stringArray(data.inventory),
+    };
+};
+
+const applyCharacter = (data) => {
+    const saved = normalizeCharacter(data);
+
+    nameInput.value = saved.name;
+    classSelect.value = classes[saved.classId] ? saved.classId : '0';
+    classSelect.dispatchEvent(new Event('change'));
+
+    subclassSelect.value = getSubclassConfig()?.subclasses?.[saved.subclassId] ? saved.subclassId : '';
+    setLevel(saved.level);
+
+    Object.assign(characteristics, saved.characteristics);
+
+    Object.entries(skillControls).forEach(([id, { checkbox }]) => {
+        checkbox.checked = saved.skillProficiencies.includes(id) && allowedSkills.has(id);
+    });
+
+    // Solo se conservan las elecciones que pertenecen a la clase cargada
+    const choiceIds = new Set(getClassChoiceList().map((choice) => choice.id));
+    classChoiceState = Object.fromEntries(
+        Object.entries(saved.classChoices).filter(([id]) => choiceIds.has(id))
+    );
+    renderClassChoices();
+
+    // Descarta armas que ya no existen en weapons.json
+    inventory = saved.inventory.filter((id) => weaponsById[id]);
+    updateCharList();
+};
+
+const toCamelCase = (text) => text
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .map((word, index) => {
+        const lower = word.toLowerCase();
+        return index === 0 ? lower : lower[0].toUpperCase() + lower.slice(1);
+    })
+    .join('');
+
+const exportCharacter = () => {
+    const data = getCharacterData();
+    const fileName = `${toCamelCase(data.name) || 'personaje'}.json`;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+};
+
+nameInput.addEventListener('input', saveCharacter);
+exportButton.addEventListener('click', exportCharacter);
+loadButton.addEventListener('click', () => characterFileInput.click());
+characterFileInput.addEventListener('change', async () => {
+    const file = characterFileInput.files[0];
+    if (!file) return;
+
+    try {
+        applyCharacter(JSON.parse(await file.text()));
+    } catch {
+        alert('El archivo no es un personaje válido.');
+    }
+    characterFileInput.value = '';
+});
+// Persistencia y personajes
+
+loadClassesJSON();
+updateCharList();
+// Funciones
+
+
+
+

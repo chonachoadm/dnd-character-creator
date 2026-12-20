@@ -1,0 +1,356 @@
+{
+  "source": {
+    "edition": "D&D 5e 2024",
+    "basis": "D&D Beyond Basic Rules 2024 / Player's Handbook 2024 class progression",
+    "scope": "Elecciones de características de clase disponibles hasta nivel 2. No incluye selección de conjuros, equipo inicial, trasfondo, especie ni competencias elegidas durante la creación.",
+    "notes": [
+      "Los catálogos completos de armas, conjuros, Fighting Style feats, Metamagic y Eldritch Invocations conviene mantenerlos en archivos separados y referenciarlos desde aquí.",
+      "Weapon Mastery se elige entre armas para las que el personaje tenga competencia; la validación debe cruzarse con el catálogo de armas y las competencias de la clase.",
+      "Expertise solo puede aplicarse a habilidades en las que el personaje ya tenga competencia.",
+      "Las cantidades indican cuántas opciones se conocen al alcanzar ese nivel, no cuántas se vuelven a elegir desde cero."
+    ]
+  },
+  "classes": {
+    "barbarian": {
+      "name": "Barbarian",
+      "choices": [
+        {
+          "id": "weaponMastery",
+          "name": "Weapon Mastery",
+          "featureLevel": 1,
+          "selection": "weapon",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustBeProficientWithWeapon": true,
+            "unique": true
+          },
+          "catalog": "weapons"
+        }
+      ]
+    },
+    "bard": {
+      "name": "Bard",
+      "choices": [
+        {
+          "id": "expertise",
+          "name": "Expertise",
+          "featureLevel": 2,
+          "selection": "skill",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustAlreadyBeProficient": true,
+            "unique": true
+          },
+          "catalog": "skills"
+        }
+      ]
+    },
+    "cleric": {
+      "name": "Cleric",
+      "choices": [
+        {
+          "id": "divineOrder",
+          "name": "Divine Order",
+          "featureLevel": 1,
+          "selection": "oneOf",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "options": [
+            {
+              "id": "protector",
+              "name": "Protector",
+              "description": "Obtienes competencia con armas marciales y entrenamiento con armadura pesada."
+            },
+            {
+              "id": "thaumaturge",
+              "name": "Thaumaturge",
+              "description": "Aprendes un cantrip adicional de Cleric y sumas tu modificador de Sabiduría (mínimo +1) a pruebas de Inteligencia (Arcana o Religion).",
+              "grants": {
+                "extraCantrips": 1,
+                "abilityCheckBonus": {
+                  "ability": "INT",
+                  "skills": [
+                    "arcana",
+                    "religion"
+                  ],
+                  "bonusFrom": "WIS",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "druid": {
+      "name": "Druid",
+      "choices": [
+        {
+          "id": "primalOrder",
+          "name": "Primal Order",
+          "featureLevel": 1,
+          "selection": "oneOf",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "options": [
+            {
+              "id": "magician",
+              "name": "Magician",
+              "description": "Aprendes un cantrip adicional de Druid y sumas tu modificador de Sabiduría (mínimo +1) a pruebas de Inteligencia (Arcana o Nature).",
+              "grants": {
+                "extraCantrips": 1,
+                "abilityCheckBonus": {
+                  "ability": "INT",
+                  "skills": [
+                    "arcana",
+                    "nature"
+                  ],
+                  "bonusFrom": "WIS",
+                  "minimum": 1
+                }
+              }
+            },
+            {
+              "id": "warden",
+              "name": "Warden",
+              "description": "Obtienes competencia con armas marciales y entrenamiento con armadura media."
+            }
+          ]
+        }
+      ]
+    },
+    "fighter": {
+      "name": "Fighter",
+      "choices": [
+        {
+          "id": "fightingStyle",
+          "name": "Fighting Style",
+          "featureLevel": 1,
+          "selection": "feat",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "constraints": {
+            "featCategory": "Fighting Style"
+          },
+          "catalog": "fightingStyleFeats"
+        },
+        {
+          "id": "weaponMastery",
+          "name": "Weapon Mastery",
+          "featureLevel": 1,
+          "selection": "weapon",
+          "choose": 3,
+          "totalAtLevel": 3,
+          "repeatable": false,
+          "constraints": {
+            "mustBeProficientWithWeapon": true,
+            "unique": true
+          },
+          "catalog": "weapons"
+        }
+      ]
+    },
+    "monk": {
+      "name": "Monk",
+      "choices": []
+    },
+    "paladin": {
+      "name": "Paladin",
+      "choices": [
+        {
+          "id": "weaponMastery",
+          "name": "Weapon Mastery",
+          "featureLevel": 1,
+          "selection": "weapon",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustBeProficientWithWeapon": true,
+            "unique": true
+          },
+          "catalog": "weapons"
+        },
+        {
+          "id": "fightingStyle",
+          "name": "Fighting Style",
+          "featureLevel": 2,
+          "selection": "feat",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "constraints": {
+            "featCategory": "Fighting Style"
+          },
+          "catalog": "fightingStyleFeats"
+        }
+      ]
+    },
+    "ranger": {
+      "name": "Ranger",
+      "choices": [
+        {
+          "id": "weaponMastery",
+          "name": "Weapon Mastery",
+          "featureLevel": 1,
+          "selection": "weapon",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustBeProficientWithWeapon": true,
+            "unique": true
+          },
+          "catalog": "weapons"
+        },
+        {
+          "id": "fightingStyle",
+          "name": "Fighting Style",
+          "featureLevel": 2,
+          "selection": "choice",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "options": [
+            {
+              "id": "fightingStyleFeat",
+              "name": "Fighting Style feat",
+              "selection": "feat",
+              "catalog": "fightingStyleFeats",
+              "constraints": {
+                "featCategory": "Fighting Style"
+              }
+            },
+            {
+              "id": "druidicWarrior",
+              "name": "Druidic Warrior",
+              "selection": "spells",
+              "choose": 2,
+              "catalog": "druidCantrips",
+              "description": "Aprendes dos cantrips de la lista de Druid. Cuentan como conjuros de Ranger para vos."
+            }
+          ]
+        }
+      ]
+    },
+    "rogue": {
+      "name": "Rogue",
+      "choices": [
+        {
+          "id": "expertise",
+          "name": "Expertise",
+          "featureLevel": 1,
+          "selection": "skill",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustAlreadyBeProficient": true,
+            "unique": true
+          },
+          "catalog": "skills"
+        },
+        {
+          "id": "weaponMastery",
+          "name": "Weapon Mastery",
+          "featureLevel": 1,
+          "selection": "weapon",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "mustBeProficientWithWeapon": true,
+            "unique": true
+          },
+          "catalog": "weapons"
+        }
+      ]
+    },
+    "sorcerer": {
+      "name": "Sorcerer",
+      "choices": [
+        {
+          "id": "metamagic",
+          "name": "Metamagic",
+          "featureLevel": 2,
+          "selection": "metamagic",
+          "choose": 2,
+          "totalAtLevel": 2,
+          "repeatable": false,
+          "constraints": {
+            "unique": true
+          },
+          "catalog": "metamagicOptions"
+        }
+      ]
+    },
+    "warlock": {
+      "name": "Warlock",
+      "choices": [
+        {
+          "id": "eldritchInvocations",
+          "name": "Eldritch Invocations",
+          "featureLevel": 1,
+          "selection": "invocation",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": true,
+          "constraints": {
+            "mustMeetPrerequisites": true
+          },
+          "catalog": "eldritchInvocations"
+        },
+        {
+          "id": "eldritchInvocationsLevel2",
+          "name": "Eldritch Invocations",
+          "featureLevel": 2,
+          "selection": "invocation",
+          "choose": 2,
+          "totalAtLevel": 3,
+          "repeatable": true,
+          "constraints": {
+            "mustMeetPrerequisites": true,
+            "cannotDuplicateUnlessOptionAllows": true,
+            "mayReplaceOneExistingInvocationOnLevelUp": true
+          },
+          "catalog": "eldritchInvocations",
+          "description": "Al llegar a nivel 2, el total pasa de 1 a 3 invocaciones: se agregan dos elecciones."
+        }
+      ]
+    },
+    "wizard": {
+      "name": "Wizard",
+      "choices": [
+        {
+          "id": "expertise",
+          "name": "Scholar",
+          "featureLevel": 2,
+          "selection": "skill",
+          "choose": 1,
+          "totalAtLevel": 1,
+          "repeatable": false,
+          "constraints": {
+            "mustAlreadyBeProficient": true,
+            "allowedSkills": [
+              "arcana",
+              "history",
+              "investigation",
+              "medicine",
+              "nature",
+              "religion"
+            ]
+          },
+          "catalog": "skills",
+          "description": "Elegís una habilidad de la lista permitida en la que ya tengas competencia y obtenés Expertise."
+        }
+      ]
+    }
+  }
+}

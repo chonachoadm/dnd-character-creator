@@ -1,0 +1,1630 @@
+{
+  "source": {
+    "book": "Player's Handbook",
+    "edition": "5e 2014",
+    "scope": "Subclases del Player's Handbook; descripciones resumidas en español."
+  },
+  "classes": {
+    "barbarian": {
+      "name": "Barbarian",
+      "subclassName": "Primal Path",
+      "subclasses": {
+        "berserker": {
+          "name": "Path of the Berserker",
+          "features": {
+            "3": [
+              {
+                "id": "frenzy",
+                "name": "Frenzy",
+                "description": "Mientras estás en frenesí, puedes realizar un ataque cuerpo a cuerpo adicional como acción bonus en cada turno posterior al de activación; al terminar la furia sufrís un nivel de agotamiento."
+              }
+            ],
+            "6": [
+              {
+                "id": "mindlessRage",
+                "name": "Mindless Rage",
+                "description": "Mientras estás en furia no puedes ser hechizado ni asustado; esos efectos se suspenden si ya los sufrías al entrar en furia."
+              }
+            ],
+            "10": [
+              {
+                "id": "intimidatingPresence",
+                "name": "Intimidating Presence",
+                "description": "Puedes usar tu acción para intentar asustar a una criatura cercana mediante una prueba de salvación de Sabiduría."
+              }
+            ],
+            "14": [
+              {
+                "id": "retaliation",
+                "name": "Retaliation",
+                "description": "Cuando una criatura cercana te daña, puedes usar tu reacción para atacarla cuerpo a cuerpo."
+              }
+            ]
+          }
+        },
+        "totemWarrior": {
+          "name": "Path of the Totem Warrior",
+          "features": {
+            "3": [
+              {
+                "id": "spiritSeeker",
+                "name": "Spirit Seeker",
+                "description": "Puedes lanzar Beast Sense y Speak with Animals como rituales."
+              },
+              {
+                "id": "totemSpirit",
+                "name": "Totem Spirit",
+                "description": "Eliges un espíritu totémico (Bear, Eagle o Wolf) y obtienes su beneficio mientras estás en furia."
+              }
+            ],
+            "6": [
+              {
+                "id": "aspectOfTheBeast",
+                "name": "Aspect of the Beast",
+                "description": "Obtienes una aptitud relacionada con tu animal totémico: fuerza y carga (Bear), visión (Eagle) o rastreo y sigilo al viajar (Wolf)."
+              }
+            ],
+            "10": [
+              {
+                "id": "spiritWalker",
+                "name": "Spirit Walker",
+                "description": "Puedes lanzar Commune with Nature como ritual; un espíritu animal te transmite la información."
+              }
+            ],
+            "14": [
+              {
+                "id": "totemicAttunement",
+                "name": "Totemic Attunement",
+                "description": "Obtienes un beneficio avanzado del animal elegido: protección de aliados (Bear), vuelo breve durante la furia (Eagle) o derribar enemigos (Wolf)."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bard": {
+      "name": "Bard",
+      "subclassName": "Bard College",
+      "subclasses": {
+        "lore": {
+          "name": "College of Lore",
+          "features": {
+            "3": [
+              {
+                "id": "bonusProficiencies",
+                "name": "Bonus Proficiencies",
+                "description": "Obtienes competencia en tres habilidades a elección.",
+                "grants": {
+                  "skillChoices": { "choose": 3, "from": "all" }
+                }
+              },
+              {
+                "id": "cuttingWords",
+                "name": "Cutting Words",
+                "description": "Puedes gastar un uso de Bardic Inspiration como reacción para reducir una tirada de ataque, prueba o daño de una criatura cercana."
+              }
+            ],
+            "6": [
+              {
+                "id": "additionalMagicalSecrets",
+                "name": "Additional Magical Secrets",
+                "description": "Aprendes dos hechizos de cualquier clase; cuentan como hechizos de bardo y no cuentan para tu límite de hechizos conocidos."
+              }
+            ],
+            "14": [
+              {
+                "id": "peerlessSkill",
+                "name": "Peerless Skill",
+                "description": "Cuando haces una prueba de característica, puedes gastar un uso de Bardic Inspiration y sumar el resultado al chequeo."
+              }
+            ]
+          }
+        },
+        "valor": {
+          "name": "College of Valor",
+          "features": {
+            "3": [
+              {
+                "id": "bonusProficiencies",
+                "name": "Bonus Proficiencies",
+                "description": "Obtienes competencia con armaduras medias, escudos y armas marciales."
+              },
+              {
+                "id": "combatInspiration",
+                "name": "Combat Inspiration",
+                "description": "Un aliado con tu inspiración puede sumar el dado a una tirada de daño o usarlo para mejorar su CA como reacción."
+              }
+            ],
+            "6": [
+              {
+                "id": "extraAttack",
+                "name": "Extra Attack",
+                "description": "Puedes atacar dos veces en lugar de una cuando realizas la acción Attack."
+              }
+            ],
+            "14": [
+              {
+                "id": "battleMagic",
+                "name": "Battle Magic",
+                "description": "Después de usar tu acción para lanzar un hechizo de bardo, puedes realizar un ataque con arma como acción bonus."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "cleric": {
+      "name": "Cleric",
+      "subclassName": "Divine Domain",
+      "subclasses": {
+        "knowledge": {
+          "name": "Knowledge Domain",
+          "features": {
+            "1": [
+              {
+                "id": "blessingsOfKnowledge",
+                "name": "Blessings of Knowledge",
+                "description": "Aprendes dos idiomas y obtienes competencia en dos habilidades de tu elección entre Arcana, History, Nature y Religion; duplicas el bonificador de competencia en ellas."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityKnowledgeOfTheAges",
+                "name": "Channel Divinity: Knowledge of the Ages",
+                "description": "Puedes usar Channel Divinity para obtener competencia temporal en una habilidad o herramienta."
+              }
+            ],
+            "6": [
+              {
+                "id": "channelDivinityReadThoughts",
+                "name": "Channel Divinity: Read Thoughts",
+                "description": "Puedes leer superficialmente los pensamientos de una criatura y, si corresponde, lanzar Suggestion sin gastar espacio de conjuro."
+              }
+            ],
+            "8": [
+              {
+                "id": "potentSpellcasting",
+                "name": "Potent Spellcasting",
+                "description": "Añades tu modificador de Sabiduría al daño de tus trucos de clérigo."
+              }
+            ],
+            "17": [
+              {
+                "id": "visionsOfThePast",
+                "name": "Visions of the Past",
+                "description": "Puedes recibir visiones vinculadas a un objeto o lugar para conocer fragmentos de su pasado."
+              }
+            ]
+          }
+        },
+        "life": {
+          "name": "Life Domain",
+          "features": {
+            "1": [
+              {
+                "id": "bonusProficiency",
+                "name": "Bonus Proficiency",
+                "description": "Obtienes competencia con armadura pesada."
+              },
+              {
+                "id": "discipleOfLife",
+                "name": "Disciple of Life",
+                "description": "Tus hechizos de curación restauran puntos de golpe adicionales según el nivel del hechizo."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityPreserveLife",
+                "name": "Channel Divinity: Preserve Life",
+                "description": "Puedes distribuir una reserva de curación entre criaturas cercanas, sin superar la mitad de sus puntos de golpe máximos."
+              }
+            ],
+            "6": [
+              {
+                "id": "blessedHealer",
+                "name": "Blessed Healer",
+                "description": "Cuando curas a otra criatura con un hechizo de nivel 1 o superior, recuperas puntos de golpe."
+              }
+            ],
+            "8": [
+              {
+                "id": "divineStrike",
+                "name": "Divine Strike",
+                "description": "Una vez por turno, tus ataques con arma infligen daño radiante adicional."
+              }
+            ],
+            "17": [
+              {
+                "id": "supremeHealing",
+                "name": "Supreme Healing",
+                "description": "Cuando un hechizo restaura puntos de golpe, tratas cada dado de curación como si hubiera obtenido su valor máximo."
+              }
+            ]
+          }
+        },
+        "light": {
+          "name": "Light Domain",
+          "features": {
+            "1": [
+              {
+                "id": "bonusCantrip",
+                "name": "Bonus Cantrip",
+                "description": "Aprendes el truco Light."
+              },
+              {
+                "id": "wardingFlare",
+                "name": "Warding Flare",
+                "description": "Puedes imponer desventaja a un ataque que te impactaría mediante una luz cegadora como reacción."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityRadianceOfTheDawn",
+                "name": "Channel Divinity: Radiance of the Dawn",
+                "description": "Puedes disipar oscuridad mágica y causar daño radiante a enemigos cercanos."
+              }
+            ],
+            "6": [
+              {
+                "id": "improvedFlare",
+                "name": "Improved Flare",
+                "description": "Puedes usar Warding Flare para proteger también a una criatura aliada cercana."
+              }
+            ],
+            "8": [
+              {
+                "id": "potentSpellcasting",
+                "name": "Potent Spellcasting",
+                "description": "Añades tu modificador de Sabiduría al daño de tus trucos de clérigo."
+              }
+            ],
+            "17": [
+              {
+                "id": "coronaOfLight",
+                "name": "Corona of Light",
+                "description": "Emites luz que dificulta la resistencia de enemigos al daño radiante o de fuego de tus hechizos."
+              }
+            ]
+          }
+        },
+        "nature": {
+          "name": "Nature Domain",
+          "features": {
+            "1": [
+              {
+                "id": "acolyteOfNature",
+                "name": "Acolyte of Nature",
+                "description": "Aprendes un truco de druida y obtienes competencia en una habilidad entre Animal Handling, Nature o Survival."
+              },
+              {
+                "id": "bonusProficiency",
+                "name": "Bonus Proficiency",
+                "description": "Obtienes competencia con armadura pesada."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityCharmAnimalsAndPlants",
+                "name": "Channel Divinity: Charm Animals and Plants",
+                "description": "Puedes hechizar bestias y criaturas vegetales cercanas."
+              }
+            ],
+            "6": [
+              {
+                "id": "dampenElements",
+                "name": "Dampen Elements",
+                "description": "Como reacción, otorgas resistencia a daño elemental a una criatura cercana."
+              }
+            ],
+            "8": [
+              {
+                "id": "divineStrike",
+                "name": "Divine Strike",
+                "description": "Una vez por turno, tus ataques con arma infligen daño de frío, fuego o relámpago adicional."
+              }
+            ],
+            "17": [
+              {
+                "id": "masterOfNature",
+                "name": "Master of Nature",
+                "description": "Puedes dar órdenes verbales a criaturas hechizadas por Charm Animals and Plants como acción bonus."
+              }
+            ]
+          }
+        },
+        "tempest": {
+          "name": "Tempest Domain",
+          "features": {
+            "1": [
+              {
+                "id": "bonusProficiencies",
+                "name": "Bonus Proficiencies",
+                "description": "Obtienes competencia con armas marciales y armadura pesada."
+              },
+              {
+                "id": "wrathOfTheStorm",
+                "name": "Wrath of the Storm",
+                "description": "Cuando una criatura cercana te golpea, puedes usar tu reacción para dañarla con trueno o relámpago."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityDestructiveWrath",
+                "name": "Channel Divinity: Destructive Wrath",
+                "description": "Cuando infliges daño de trueno o relámpago, puedes maximizar ese daño."
+              }
+            ],
+            "6": [
+              {
+                "id": "thunderboltStrike",
+                "name": "Thunderbolt Strike",
+                "description": "Cuando infliges daño de relámpago a una criatura Grande o menor, puedes empujarla."
+              }
+            ],
+            "8": [
+              {
+                "id": "divineStrike",
+                "name": "Divine Strike",
+                "description": "Una vez por turno, tus ataques con arma infligen daño de trueno adicional."
+              }
+            ],
+            "17": [
+              {
+                "id": "stormborn",
+                "name": "Stormborn",
+                "description": "Obtienes velocidad de vuelo mientras no estés bajo tierra ni en interiores."
+              }
+            ]
+          }
+        },
+        "trickery": {
+          "name": "Trickery Domain",
+          "features": {
+            "1": [
+              {
+                "id": "blessingOfTheTrickster",
+                "name": "Blessing of the Trickster",
+                "description": "Puedes otorgar ventaja en pruebas de Destreza (Stealth) a otra criatura."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityInvokeDuplicity",
+                "name": "Channel Divinity: Invoke Duplicity",
+                "description": "Creas una ilusión duplicada que puedes usar como origen de tus hechizos y para distraer enemigos."
+              }
+            ],
+            "6": [
+              {
+                "id": "channelDivinityCloakOfShadows",
+                "name": "Channel Divinity: Cloak of Shadows",
+                "description": "Puedes volverte invisible brevemente en condiciones de luz tenue u oscuridad."
+              }
+            ],
+            "8": [
+              {
+                "id": "divineStrike",
+                "name": "Divine Strike",
+                "description": "Una vez por turno, tus ataques con arma infligen daño de veneno adicional."
+              }
+            ],
+            "17": [
+              {
+                "id": "improvedDuplicity",
+                "name": "Improved Duplicity",
+                "description": "Puedes crear hasta cuatro duplicados ilusorios y obtener beneficios adicionales al usarlos."
+              }
+            ]
+          }
+        },
+        "war": {
+          "name": "War Domain",
+          "features": {
+            "1": [
+              {
+                "id": "bonusProficiencies",
+                "name": "Bonus Proficiencies",
+                "description": "Obtienes competencia con armas marciales y armadura pesada."
+              },
+              {
+                "id": "warPriest",
+                "name": "War Priest",
+                "description": "Puedes realizar un ataque con arma como acción bonus un número limitado de veces."
+              }
+            ],
+            "2": [
+              {
+                "id": "channelDivinityGuidedStrike",
+                "name": "Channel Divinity: Guided Strike",
+                "description": "Puedes sumar un bonificador elevado a una tirada de ataque después de verla."
+              }
+            ],
+            "6": [
+              {
+                "id": "channelDivinityWarGodsBlessing",
+                "name": "Channel Divinity: War God's Blessing",
+                "description": "Puedes usar Channel Divinity para otorgar el beneficio de Guided Strike a una criatura aliada."
+              }
+            ],
+            "8": [
+              {
+                "id": "divineStrike",
+                "name": "Divine Strike",
+                "description": "Una vez por turno, tus ataques con arma infligen daño adicional."
+              }
+            ],
+            "17": [
+              {
+                "id": "avatarOfBattle",
+                "name": "Avatar of Battle",
+                "description": "Obtienes resistencia al daño contundente, perforante y cortante de ataques no mágicos."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "druid": {
+      "name": "Druid",
+      "subclassName": "Druid Circle",
+      "subclasses": {
+        "land": {
+          "name": "Circle of the Land",
+          "features": {
+            "2": [
+              {
+                "id": "bonusCantrip",
+                "name": "Bonus Cantrip",
+                "description": "Aprendes un truco de druida adicional."
+              },
+              {
+                "id": "naturalRecovery",
+                "name": "Natural Recovery",
+                "description": "Durante un descanso corto recuperas espacios de conjuro gastados, dentro de los límites indicados por la característica."
+              }
+            ],
+            "6": [
+              {
+                "id": "landsStride",
+                "name": "Land's Stride",
+                "description": "Moverte por terreno no mágico difícil no cuesta movimiento adicional y tienes ventajas contra plantas que dificulten tu movimiento mágicamente."
+              }
+            ],
+            "10": [
+              {
+                "id": "naturesWard",
+                "name": "Nature's Ward",
+                "description": "No puedes ser hechizado ni asustado por elementales o feéricos y eres inmune a veneno y enfermedad."
+              }
+            ],
+            "14": [
+              {
+                "id": "naturesSanctuary",
+                "name": "Nature's Sanctuary",
+                "description": "Bestias y plantas deben superar una salvación para atacarte; si fallan, deben elegir otro objetivo o el ataque falla."
+              }
+            ]
+          }
+        },
+        "moon": {
+          "name": "Circle of the Moon",
+          "features": {
+            "2": [
+              {
+                "id": "combatWildShape",
+                "name": "Combat Wild Shape",
+                "description": "Puedes usar Wild Shape como acción bonus y gastar espacios de conjuro para recuperar puntos de golpe mientras estás transformado."
+              },
+              {
+                "id": "circleForms",
+                "name": "Circle Forms",
+                "description": "Puedes transformarte en bestias más poderosas, con límites de CR superiores a los de Wild Shape normal."
+              }
+            ],
+            "6": [
+              {
+                "id": "primalStrike",
+                "name": "Primal Strike",
+                "description": "Tus ataques en forma bestial cuentan como mágicos para superar resistencias e inmunidades."
+              }
+            ],
+            "10": [
+              {
+                "id": "elementalWildShape",
+                "name": "Elemental Wild Shape",
+                "description": "Puedes gastar dos usos de Wild Shape para transformarte en un elemental."
+              }
+            ],
+            "14": [
+              {
+                "id": "thousandForms",
+                "name": "Thousand Forms",
+                "description": "Puedes lanzar Alter Self a voluntad."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "fighter": {
+      "name": "Fighter",
+      "subclassName": "Martial Archetype",
+      "subclasses": {
+        "champion": {
+          "name": "Champion",
+          "features": {
+            "3": [
+              {
+                "id": "improvedCritical",
+                "name": "Improved Critical",
+                "description": "Tus ataques con armas consiguen crítico con una tirada natural de 19 o 20."
+              }
+            ],
+            "7": [
+              {
+                "id": "remarkableAthlete",
+                "name": "Remarkable Athlete",
+                "description": "Añades parte de tu bonificador de competencia a ciertas pruebas de Fuerza, Destreza y Constitución; mejoras tus saltos en carrera."
+              }
+            ],
+            "10": [
+              {
+                "id": "additionalFightingStyle",
+                "name": "Additional Fighting Style",
+                "description": "Puedes elegir un segundo estilo de combate."
+              }
+            ],
+            "15": [
+              {
+                "id": "superiorCritical",
+                "name": "Superior Critical",
+                "description": "Tus ataques con armas consiguen crítico con una tirada natural de 18 a 20."
+              }
+            ],
+            "18": [
+              {
+                "id": "survivor",
+                "name": "Survivor",
+                "description": "Al comenzar tu turno con pocos puntos de golpe y sin estar incapacitado, recuperas puntos de golpe."
+              }
+            ]
+          }
+        },
+        "battleMaster": {
+          "name": "Battle Master",
+          "features": {
+            "3": [
+              {
+                "id": "combatSuperiority",
+                "name": "Combat Superiority",
+                "description": "Aprendes maniobras y obtienes dados de superioridad que gastas para potenciar ataques, defensas y acciones tácticas."
+              },
+              {
+                "id": "studentOfWar",
+                "name": "Student of War",
+                "description": "Obtienes competencia con un tipo de herramientas de artesano."
+              }
+            ],
+            "7": [
+              {
+                "id": "knowYourEnemy",
+                "name": "Know Your Enemy",
+                "description": "Puedes estudiar a una criatura durante al menos un minuto para comparar algunas de sus capacidades con las tuyas."
+              }
+            ],
+            "10": [
+              {
+                "id": "improvedCombatSuperiority",
+                "name": "Improved Combat Superiority",
+                "description": "Tus dados de superioridad aumentan de tamaño."
+              }
+            ],
+            "15": [
+              {
+                "id": "relentless",
+                "name": "Relentless",
+                "description": "Cuando tiras iniciativa y no tienes dados de superioridad, recuperas uno."
+              }
+            ],
+            "18": [
+              {
+                "id": "improvedCombatSuperiority",
+                "name": "Improved Combat Superiority",
+                "description": "Tus dados de superioridad aumentan nuevamente de tamaño."
+              }
+            ]
+          }
+        },
+        "eldritchKnight": {
+          "name": "Eldritch Knight",
+          "features": {
+            "3": [
+              {
+                "id": "spellcasting",
+                "name": "Spellcasting",
+                "description": "Aprendes magia de mago, principalmente de las escuelas de Abjuración y Evocación."
+              },
+              {
+                "id": "weaponBond",
+                "name": "Weapon Bond",
+                "description": "Vinculas mágicamente un arma y puedes invocarla; no puedes ser desarmado de ella salvo que estés incapacitado."
+              }
+            ],
+            "7": [
+              {
+                "id": "warMagic",
+                "name": "War Magic",
+                "description": "Cuando usas tu acción para lanzar un truco, puedes realizar un ataque con arma como acción bonus."
+              }
+            ],
+            "10": [
+              {
+                "id": "eldritchStrike",
+                "name": "Eldritch Strike",
+                "description": "Cuando impactas a una criatura con un ataque con arma, esta tiene desventaja en la próxima salvación contra un hechizo tuyo antes del final de tu siguiente turno."
+              }
+            ],
+            "15": [
+              {
+                "id": "arcaneCharge",
+                "name": "Arcane Charge",
+                "description": "Cuando usas Action Surge, puedes teletransportarte una distancia limitada antes o después de la acción adicional."
+              }
+            ],
+            "18": [
+              {
+                "id": "improvedWarMagic",
+                "name": "Improved War Magic",
+                "description": "Cuando usas tu acción para lanzar un hechizo, puedes realizar un ataque con arma como acción bonus."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "monk": {
+      "name": "Monk",
+      "subclassName": "Monastic Tradition",
+      "subclasses": {
+        "openHand": {
+          "name": "Way of the Open Hand",
+          "features": {
+            "3": [
+              {
+                "id": "openHandTechnique",
+                "name": "Open Hand Technique",
+                "description": "Al impactar con Flurry of Blows, puedes derribar, empujar o impedir reacciones al objetivo."
+              }
+            ],
+            "6": [
+              {
+                "id": "wholenessOfBody",
+                "name": "Wholeness of Body",
+                "description": "Puedes usar una acción para recuperar una cantidad significativa de puntos de golpe una vez por descanso largo."
+              }
+            ],
+            "11": [
+              {
+                "id": "tranquility",
+                "name": "Tranquility",
+                "description": "Al terminar un descanso largo obtienes el efecto protector de Sanctuary hasta que ataques o lances un hechizo."
+              }
+            ],
+            "17": [
+              {
+                "id": "quiveringPalm",
+                "name": "Quivering Palm",
+                "description": "Puedes generar vibraciones letales en una criatura impactada; luego puedes terminar el efecto para causarle un daño devastador."
+              }
+            ]
+          }
+        },
+        "shadow": {
+          "name": "Way of Shadow",
+          "features": {
+            "3": [
+              {
+                "id": "shadowArts",
+                "name": "Shadow Arts",
+                "description": "Puedes gastar ki para lanzar Darkness, Darkvision, Pass without Trace o Silence; además aprendes Minor Illusion."
+              }
+            ],
+            "6": [
+              {
+                "id": "shadowStep",
+                "name": "Shadow Step",
+                "description": "En penumbra u oscuridad puedes teletransportarte entre zonas similares y obtener ventaja en tu primer ataque cuerpo a cuerpo posterior."
+              }
+            ],
+            "11": [
+              {
+                "id": "cloakOfShadows",
+                "name": "Cloak of Shadows",
+                "description": "Puedes volverte invisible en condiciones de luz tenue u oscuridad mientras no realices ciertas acciones."
+              }
+            ],
+            "17": [
+              {
+                "id": "opportunist",
+                "name": "Opportunist",
+                "description": "Cuando una criatura cercana recibe un impacto de otra criatura, puedes usar tu reacción para atacarla."
+              }
+            ]
+          }
+        },
+        "fourElements": {
+          "name": "Way of the Four Elements",
+          "features": {
+            "3": [
+              {
+                "id": "discipleOfTheElements",
+                "name": "Disciple of the Elements",
+                "description": "Aprendes disciplinas elementales que te permiten canalizar ki para producir efectos mágicos; aprendes Elemental Attunement."
+              }
+            ],
+            "6": [
+              {
+                "id": "elementalDisciplines",
+                "name": "Elemental Disciplines",
+                "description": "Aprendes disciplinas elementales adicionales."
+              }
+            ],
+            "11": [
+              {
+                "id": "elementalDisciplines",
+                "name": "Elemental Disciplines",
+                "description": "Aprendes disciplinas elementales adicionales."
+              }
+            ],
+            "17": [
+              {
+                "id": "elementalDisciplines",
+                "name": "Elemental Disciplines",
+                "description": "Aprendes disciplinas elementales adicionales."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "paladin": {
+      "name": "Paladin",
+      "subclassName": "Sacred Oath",
+      "subclasses": {
+        "devotion": {
+          "name": "Oath of Devotion",
+          "features": {
+            "3": [
+              {
+                "id": "oathSpells",
+                "name": "Oath Spells",
+                "description": "Obtienes hechizos de juramento siempre preparados."
+              },
+              {
+                "id": "channelDivinitySacredWeapon",
+                "name": "Channel Divinity: Sacred Weapon",
+                "description": "Puedes imbuir un arma con energía sagrada y añadir tu modificador de Carisma a las tiradas de ataque."
+              },
+              {
+                "id": "channelDivinityTurnTheUnholy",
+                "name": "Channel Divinity: Turn the Unholy",
+                "description": "Puedes expulsar infernales y no muertos cercanos que fallen una salvación de Sabiduría."
+              }
+            ],
+            "7": [
+              {
+                "id": "auraOfDevotion",
+                "name": "Aura of Devotion",
+                "description": "Tú y tus aliados cercanos no podéis ser hechizados mientras estés consciente."
+              }
+            ],
+            "15": [
+              {
+                "id": "purityOfSpirit",
+                "name": "Purity of Spirit",
+                "description": "Siempre estás bajo el efecto de Protection from Evil and Good."
+              }
+            ],
+            "20": [
+              {
+                "id": "holyNimbus",
+                "name": "Holy Nimbus",
+                "description": "Irradias luz sagrada que daña enemigos cercanos y mejora tu protección durante un tiempo."
+              }
+            ]
+          }
+        },
+        "ancients": {
+          "name": "Oath of the Ancients",
+          "features": {
+            "3": [
+              {
+                "id": "oathSpells",
+                "name": "Oath Spells",
+                "description": "Obtienes hechizos de juramento siempre preparados."
+              },
+              {
+                "id": "channelDivinityNaturesWrath",
+                "name": "Channel Divinity: Nature's Wrath",
+                "description": "Puedes intentar restringir a una criatura con enredaderas espectrales."
+              },
+              {
+                "id": "channelDivinityTurnTheFaithless",
+                "name": "Channel Divinity: Turn the Faithless",
+                "description": "Puedes expulsar feéricos e infernales cercanos que fallen una salvación de Sabiduría."
+              }
+            ],
+            "7": [
+              {
+                "id": "auraOfWarding",
+                "name": "Aura of Warding",
+                "description": "Tú y tus aliados cercanos obtenéis resistencia al daño de hechizos."
+              }
+            ],
+            "15": [
+              {
+                "id": "undyingSentinel",
+                "name": "Undying Sentinel",
+                "description": "Cuando tus puntos de golpe llegan a cero, puedes quedar a 1 punto en lugar de caer; además envejeces más lentamente."
+              }
+            ],
+            "20": [
+              {
+                "id": "elderChampion",
+                "name": "Elder Champion",
+                "description": "Asumes una forma ancestral que potencia tus capacidades y dificulta los hechizos enemigos."
+              }
+            ]
+          }
+        },
+        "vengeance": {
+          "name": "Oath of Vengeance",
+          "features": {
+            "3": [
+              {
+                "id": "oathSpells",
+                "name": "Oath Spells",
+                "description": "Obtienes hechizos de juramento siempre preparados."
+              },
+              {
+                "id": "channelDivinityAbjureEnemy",
+                "name": "Channel Divinity: Abjure Enemy",
+                "description": "Puedes asustar y ralentizar a una criatura enemiga."
+              },
+              {
+                "id": "channelDivinityVowOfEnmity",
+                "name": "Channel Divinity: Vow of Enmity",
+                "description": "Obtienes ventaja en ataques contra una criatura elegida durante un tiempo."
+              }
+            ],
+            "7": [
+              {
+                "id": "relentlessAvenger",
+                "name": "Relentless Avenger",
+                "description": "Cuando impactas con un ataque de oportunidad, puedes moverte inmediatamente sin provocar ataques de oportunidad del objetivo."
+              }
+            ],
+            "15": [
+              {
+                "id": "soulOfVengeance",
+                "name": "Soul of Vengeance",
+                "description": "Cuando una criatura bajo tu Vow of Enmity realiza un ataque, puedes usar tu reacción para atacarla."
+              }
+            ],
+            "20": [
+              {
+                "id": "avengingAngel",
+                "name": "Avenging Angel",
+                "description": "Obtienes alas y una presencia aterradora que puede asustar a enemigos cercanos."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "ranger": {
+      "name": "Ranger",
+      "subclassName": "Ranger Archetype",
+      "subclasses": {
+        "hunter": {
+          "name": "Hunter",
+          "features": {
+            "3": [
+              {
+                "id": "huntersPrey",
+                "name": "Hunter's Prey",
+                "description": "Eliges una opción: Colossus Slayer, Giant Killer o Horde Breaker, que mejora tus ataques contra ciertos enemigos."
+              }
+            ],
+            "7": [
+              {
+                "id": "defensiveTactics",
+                "name": "Defensive Tactics",
+                "description": "Eliges una táctica defensiva: Escape the Horde, Multiattack Defense o Steel Will."
+              }
+            ],
+            "11": [
+              {
+                "id": "multiattack",
+                "name": "Multiattack",
+                "description": "Eliges Volley o Whirlwind Attack para atacar a varios enemigos."
+              }
+            ],
+            "15": [
+              {
+                "id": "superiorHuntersDefense",
+                "name": "Superior Hunter's Defense",
+                "description": "Eliges Evasion, Stand Against the Tide o Uncanny Dodge."
+              }
+            ]
+          }
+        },
+        "beastMaster": {
+          "name": "Beast Master",
+          "features": {
+            "3": [
+              {
+                "id": "rangersCompanion",
+                "name": "Ranger's Companion",
+                "description": "Obtienes un compañero bestial que combate junto a ti y obedece tus órdenes; usa las reglas especiales de compañero del arquetipo."
+              }
+            ],
+            "7": [
+              {
+                "id": "exceptionalTraining",
+                "name": "Exceptional Training",
+                "description": "Puedes usar una acción bonus para ordenar al compañero Dash, Disengage, Dodge o Help; sus ataques cuentan como mágicos para superar resistencias."
+              }
+            ],
+            "11": [
+              {
+                "id": "bestialFury",
+                "name": "Bestial Fury",
+                "description": "Cuando ordenas al compañero atacar, puede realizar dos ataques o una combinación de ataques según la característica."
+              }
+            ],
+            "15": [
+              {
+                "id": "shareSpells",
+                "name": "Share Spells",
+                "description": "Cuando lanzas un hechizo que te tiene como objetivo, también puede afectar a tu compañero si está cerca."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "rogue": {
+      "name": "Rogue",
+      "subclassName": "Roguish Archetype",
+      "subclasses": {
+        "thief": {
+          "name": "Thief",
+          "features": {
+            "3": [
+              {
+                "id": "fastHands",
+                "name": "Fast Hands",
+                "description": "Puedes usar Cunning Action para realizar pruebas de Sleight of Hand, usar herramientas de ladrón o la acción Use an Object."
+              },
+              {
+                "id": "secondStoryWork",
+                "name": "Second-Story Work",
+                "description": "Escalar no te cuesta movimiento adicional y tus saltos en carrera aumentan."
+              }
+            ],
+            "9": [
+              {
+                "id": "supremeSneak",
+                "name": "Supreme Sneak",
+                "description": "Tienes ventaja en pruebas de Destreza (Stealth) si te mueves como máximo la mitad de tu velocidad en el turno."
+              }
+            ],
+            "13": [
+              {
+                "id": "useMagicDevice",
+                "name": "Use Magic Device",
+                "description": "Ignoras requisitos de clase, raza y nivel al usar objetos mágicos."
+              }
+            ],
+            "17": [
+              {
+                "id": "thiefsReflexes",
+                "name": "Thief's Reflexes",
+                "description": "En la primera ronda de combate puedes realizar dos turnos, uno en tu iniciativa y otro al final de la ronda."
+              }
+            ]
+          }
+        },
+        "assassin": {
+          "name": "Assassin",
+          "features": {
+            "3": [
+              {
+                "id": "bonusProficiencies",
+                "name": "Bonus Proficiencies",
+                "description": "Obtienes competencia con el kit de disfraz y el kit de envenenador."
+              },
+              {
+                "id": "assassinate",
+                "name": "Assassinate",
+                "description": "Tienes ventaja contra criaturas que aún no actuaron en el combate; tus impactos contra criaturas sorprendidas son críticos."
+              }
+            ],
+            "9": [
+              {
+                "id": "infiltrationExpertise",
+                "name": "Infiltration Expertise",
+                "description": "Puedes establecer una identidad falsa de manera prolongada y convincente."
+              }
+            ],
+            "13": [
+              {
+                "id": "impostor",
+                "name": "Impostor",
+                "description": "Puedes imitar el habla, escritura y comportamiento de otra persona tras estudiarla."
+              }
+            ],
+            "17": [
+              {
+                "id": "deathStrike",
+                "name": "Death Strike",
+                "description": "Una criatura sorprendida que recibe tu ataque puede sufrir daño adicional muy elevado si falla una salvación de Constitución."
+              }
+            ]
+          }
+        },
+        "arcaneTrickster": {
+          "name": "Arcane Trickster",
+          "features": {
+            "3": [
+              {
+                "id": "spellcasting",
+                "name": "Spellcasting",
+                "description": "Aprendes magia de mago, principalmente de Encantamiento e Ilusión."
+              },
+              {
+                "id": "mageHandLegerdemain",
+                "name": "Mage Hand Legerdemain",
+                "description": "Puedes hacer tu Mage Hand invisible y realizar con ella tareas manuales y de herramientas de ladrón con mayor eficacia."
+              }
+            ],
+            "9": [
+              {
+                "id": "magicalAmbush",
+                "name": "Magical Ambush",
+                "description": "Si estás oculto de una criatura cuando le lanzas un hechizo, tiene desventaja en la primera salvación contra ese hechizo."
+              }
+            ],
+            "13": [
+              {
+                "id": "versatileTrickster",
+                "name": "Versatile Trickster",
+                "description": "Puedes usar Mage Hand para distraer a una criatura y obtener ventaja en ataques contra ella."
+              }
+            ],
+            "17": [
+              {
+                "id": "spellThief",
+                "name": "Spell Thief",
+                "description": "Puedes intentar robar el conocimiento de un hechizo que otra criatura lance y usarlo temporalmente."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "sorcerer": {
+      "name": "Sorcerer",
+      "subclassName": "Sorcerous Origin",
+      "subclasses": {
+        "draconicBloodline": {
+          "name": "Draconic Bloodline",
+          "features": {
+            "1": [
+              {
+                "id": "dragonAncestor",
+                "name": "Dragon Ancestor",
+                "description": "Eliges un ancestro dragón; obtienes un idioma y mejoras al interactuar con dragones."
+              },
+              {
+                "id": "draconicResilience",
+                "name": "Draconic Resilience",
+                "description": "Tu máximo de puntos de golpe aumenta y tu CA base mejora cuando no llevas armadura."
+              }
+            ],
+            "6": [
+              {
+                "id": "elementalAffinity",
+                "name": "Elemental Affinity",
+                "description": "Añades tu modificador de Carisma al daño de hechizos asociados a tu tipo de daño dracónico; puedes gastar puntos de hechicería para obtener resistencia."
+              }
+            ],
+            "14": [
+              {
+                "id": "dragonWings",
+                "name": "Dragon Wings",
+                "description": "Puedes manifestar alas y obtener velocidad de vuelo."
+              }
+            ],
+            "18": [
+              {
+                "id": "draconicPresence",
+                "name": "Draconic Presence",
+                "description": "Puedes gastar puntos de hechicería para proyectar una presencia aterradora o fascinante."
+              }
+            ]
+          }
+        },
+        "wildMagic": {
+          "name": "Wild Magic",
+          "features": {
+            "1": [
+              {
+                "id": "wildMagicSurge",
+                "name": "Wild Magic Surge",
+                "description": "Después de lanzar un hechizo de nivel 1 o superior, el DM puede hacerte tirar en la tabla de Wild Magic Surge."
+              },
+              {
+                "id": "tidesOfChaos",
+                "name": "Tides of Chaos",
+                "description": "Puedes obtener ventaja en una tirada d20; el DM puede provocar una oleada de magia salvaje para recargar esta capacidad."
+              }
+            ],
+            "6": [
+              {
+                "id": "bendLuck",
+                "name": "Bend Luck",
+                "description": "Puedes gastar puntos de hechicería para alterar la tirada de otra criatura cercana."
+              }
+            ],
+            "14": [
+              {
+                "id": "controlledChaos",
+                "name": "Controlled Chaos",
+                "description": "Cuando tiras en la tabla de Wild Magic Surge, puedes tirar dos veces y elegir el resultado."
+              }
+            ],
+            "18": [
+              {
+                "id": "spellBombardment",
+                "name": "Spell Bombardment",
+                "description": "Cuando un hechizo causa daño y obtienes el máximo en un dado de daño, puedes volver a tirar un dado adicional."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "warlock": {
+      "name": "Warlock",
+      "subclassName": "Otherworldly Patron",
+      "subclasses": {
+        "archfey": {
+          "name": "The Archfey",
+          "features": {
+            "1": [
+              {
+                "id": "expandedSpellList",
+                "name": "Expanded Spell List",
+                "description": "Añades hechizos específicos a las opciones que puedes aprender."
+              },
+              {
+                "id": "feyPresence",
+                "name": "Fey Presence",
+                "description": "Puedes emitir una presencia feérica para hechizar o asustar criaturas cercanas."
+              }
+            ],
+            "6": [
+              {
+                "id": "mistyEscape",
+                "name": "Misty Escape",
+                "description": "Cuando recibes daño, puedes usar tu reacción para volverte invisible y teletransportarte."
+              }
+            ],
+            "10": [
+              {
+                "id": "beguilingDefenses",
+                "name": "Beguiling Defenses",
+                "description": "Eres inmune a ser hechizado y puedes reflejar el intento de hechizarte hacia quien lo realizó."
+              }
+            ],
+            "14": [
+              {
+                "id": "darkDelirium",
+                "name": "Dark Delirium",
+                "description": "Puedes intentar encerrar a una criatura en un reino ilusorio, dejándola hechizada o asustada."
+              }
+            ]
+          }
+        },
+        "fiend": {
+          "name": "The Fiend",
+          "features": {
+            "1": [
+              {
+                "id": "expandedSpellList",
+                "name": "Expanded Spell List",
+                "description": "Añades hechizos específicos a las opciones que puedes aprender."
+              },
+              {
+                "id": "darkOnesBlessing",
+                "name": "Dark One's Blessing",
+                "description": "Cuando reduces a una criatura hostil a 0 puntos de golpe, obtienes puntos de golpe temporales."
+              }
+            ],
+            "6": [
+              {
+                "id": "darkOnesOwnLuck",
+                "name": "Dark One's Own Luck",
+                "description": "Puedes sumar 1d10 a una prueba de característica o salvación una vez por descanso."
+              }
+            ],
+            "10": [
+              {
+                "id": "fiendishResilience",
+                "name": "Fiendish Resilience",
+                "description": "Después de un descanso corto o largo, eliges un tipo de daño y obtienes resistencia a él hasta que elijas otro."
+              }
+            ],
+            "14": [
+              {
+                "id": "hurlThroughHell",
+                "name": "Hurl Through Hell",
+                "description": "Cuando impactas a una criatura con un ataque, puedes enviarla temporalmente a través de planos y causarle daño psíquico al regresar."
+              }
+            ]
+          }
+        },
+        "greatOldOne": {
+          "name": "The Great Old One",
+          "features": {
+            "1": [
+              {
+                "id": "expandedSpellList",
+                "name": "Expanded Spell List",
+                "description": "Añades hechizos específicos a las opciones que puedes aprender."
+              },
+              {
+                "id": "awakenedMind",
+                "name": "Awakened Mind",
+                "description": "Puedes comunicarte telepáticamente con criaturas cercanas que entiendan un idioma."
+              }
+            ],
+            "6": [
+              {
+                "id": "entropicWard",
+                "name": "Entropic Ward",
+                "description": "Puedes imponer desventaja a un ataque contra ti y, si falla, obtener ventaja en tu siguiente ataque contra esa criatura."
+              }
+            ],
+            "10": [
+              {
+                "id": "thoughtShield",
+                "name": "Thought Shield",
+                "description": "Tus pensamientos no pueden ser leídos por telepatía y obtienes resistencia al daño psíquico; quien te dañe psíquicamente también recibe daño."
+              }
+            ],
+            "14": [
+              {
+                "id": "createThrall",
+                "name": "Create Thrall",
+                "description": "Puedes infectar mentalmente a una criatura incapacitada y convertirla en un servidor telepático."
+              }
+            ]
+          }
+        }
+      }
+    },
+    "wizard": {
+      "name": "Wizard",
+      "subclassName": "Arcane Tradition",
+      "subclasses": {
+        "abjuration": {
+          "name": "School of Abjuration",
+          "features": {
+            "2": [
+              {
+                "id": "abjurationSavant",
+                "name": "Abjuration Savant",
+                "description": "Copiar hechizos de Abjuración en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "arcaneWard",
+                "name": "Arcane Ward",
+                "description": "Al lanzar un hechizo de Abjuración, creas una protección mágica que absorbe daño."
+              }
+            ],
+            "6": [
+              {
+                "id": "projectedWard",
+                "name": "Projected Ward",
+                "description": "Cuando una criatura cercana recibe daño, puedes usar tu reacción para que tu Arcane Ward lo absorba."
+              }
+            ],
+            "10": [
+              {
+                "id": "improvedAbjuration",
+                "name": "Improved Abjuration",
+                "description": "Añades tu bonificador de competencia a pruebas de característica para disipar magia o contrarrestar hechizos."
+              }
+            ],
+            "14": [
+              {
+                "id": "spellResistance",
+                "name": "Spell Resistance",
+                "description": "Obtienes ventaja en salvaciones contra hechizos y resistencia al daño de hechizos."
+              }
+            ]
+          }
+        },
+        "conjuration": {
+          "name": "School of Conjuration",
+          "features": {
+            "2": [
+              {
+                "id": "conjurationSavant",
+                "name": "Conjuration Savant",
+                "description": "Copiar hechizos de Conjuración en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "minorConjuration",
+                "name": "Minor Conjuration",
+                "description": "Puedes conjurar un objeto inanimado pequeño y no mágico temporalmente."
+              }
+            ],
+            "6": [
+              {
+                "id": "benignTransposition",
+                "name": "Benign Transposition",
+                "description": "Puedes teletransportarte a un espacio visible o intercambiar posiciones con una criatura voluntaria."
+              }
+            ],
+            "10": [
+              {
+                "id": "focusedConjuration",
+                "name": "Focused Conjuration",
+                "description": "Mientras te concentras en un hechizo de Conjuración, recibir daño no rompe tu concentración."
+              }
+            ],
+            "14": [
+              {
+                "id": "durableSummons",
+                "name": "Durable Summons",
+                "description": "Las criaturas que conjuras o creas con hechizos obtienen puntos de golpe temporales adicionales."
+              }
+            ]
+          }
+        },
+        "divination": {
+          "name": "School of Divination",
+          "features": {
+            "2": [
+              {
+                "id": "divinationSavant",
+                "name": "Divination Savant",
+                "description": "Copiar hechizos de Adivinación en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "portent",
+                "name": "Portent",
+                "description": "Después de un descanso largo, tiras dos d20 y puedes reemplazar ciertas tiradas tuyas o de otras criaturas por esos resultados."
+              }
+            ],
+            "6": [
+              {
+                "id": "expertDivination",
+                "name": "Expert Divination",
+                "description": "Cuando lanzas un hechizo de Adivinación de nivel 2 o superior, recuperas un espacio de conjuro gastado de nivel inferior."
+              }
+            ],
+            "10": [
+              {
+                "id": "theThirdEye",
+                "name": "The Third Eye",
+                "description": "Puedes activar una percepción especial, como visión en la oscuridad, visión etérea, lectura de idiomas o ver invisibilidad."
+              }
+            ],
+            "14": [
+              {
+                "id": "greaterPortent",
+                "name": "Greater Portent",
+                "description": "Tiras tres dados para Portent en lugar de dos."
+              }
+            ]
+          }
+        },
+        "enchantment": {
+          "name": "School of Enchantment",
+          "features": {
+            "2": [
+              {
+                "id": "enchantmentSavant",
+                "name": "Enchantment Savant",
+                "description": "Copiar hechizos de Encantamiento en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "hypnoticGaze",
+                "name": "Hypnotic Gaze",
+                "description": "Puedes intentar hechizar e incapacitar a una criatura cercana mediante tu mirada."
+              }
+            ],
+            "6": [
+              {
+                "id": "instinctiveCharm",
+                "name": "Instinctive Charm",
+                "description": "Cuando una criatura te ataca, puedes usar tu reacción para redirigir el ataque hacia otra criatura cercana."
+              }
+            ],
+            "10": [
+              {
+                "id": "splitEnchantment",
+                "name": "Split Enchantment",
+                "description": "Cuando lanzas un hechizo de Encantamiento de objetivo único, puedes elegir un segundo objetivo."
+              }
+            ],
+            "14": [
+              {
+                "id": "alterMemories",
+                "name": "Alter Memories",
+                "description": "Puedes hacer que una criatura hechizada olvide parte del tiempo que pasó bajo tu influencia."
+              }
+            ]
+          }
+        },
+        "evocation": {
+          "name": "School of Evocation",
+          "features": {
+            "2": [
+              {
+                "id": "evocationSavant",
+                "name": "Evocation Savant",
+                "description": "Copiar hechizos de Evocación en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "sculptSpells",
+                "name": "Sculpt Spells",
+                "description": "Puedes proteger a ciertas criaturas de los efectos de tus hechizos de Evocación."
+              }
+            ],
+            "6": [
+              {
+                "id": "potentCantrip",
+                "name": "Potent Cantrip",
+                "description": "Tus trucos de daño siguen causando parte del daño a criaturas que superan la salvación."
+              }
+            ],
+            "10": [
+              {
+                "id": "empoweredEvocation",
+                "name": "Empowered Evocation",
+                "description": "Añades tu modificador de Inteligencia a una tirada de daño de un hechizo de Evocación de mago."
+              }
+            ],
+            "14": [
+              {
+                "id": "overchannel",
+                "name": "Overchannel",
+                "description": "Puedes maximizar el daño de un hechizo de mago de nivel 1 a 5, con riesgos por usos repetidos."
+              }
+            ]
+          }
+        },
+        "illusion": {
+          "name": "School of Illusion",
+          "features": {
+            "2": [
+              {
+                "id": "illusionSavant",
+                "name": "Illusion Savant",
+                "description": "Copiar hechizos de Ilusión en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "improvedMinorIllusion",
+                "name": "Improved Minor Illusion",
+                "description": "Aprendes Minor Illusion y puedes crear sonido e imagen con el mismo lanzamiento."
+              }
+            ],
+            "6": [
+              {
+                "id": "malleableIllusions",
+                "name": "Malleable Illusions",
+                "description": "Puedes cambiar la naturaleza de una ilusión activa si permanece dentro de su duración normal."
+              }
+            ],
+            "10": [
+              {
+                "id": "illusorySelf",
+                "name": "Illusory Self",
+                "description": "Puedes crear una duplicación ilusoria para hacer que un ataque falle contra ti."
+              }
+            ],
+            "14": [
+              {
+                "id": "illusoryReality",
+                "name": "Illusory Reality",
+                "description": "Puedes volver real temporalmente un objeto inanimado de una ilusión."
+              }
+            ]
+          }
+        },
+        "necromancy": {
+          "name": "School of Necromancy",
+          "features": {
+            "2": [
+              {
+                "id": "necromancySavant",
+                "name": "Necromancy Savant",
+                "description": "Copiar hechizos de Nigromancia en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "grimHarvest",
+                "name": "Grim Harvest",
+                "description": "Una vez por turno, recuperas puntos de golpe cuando matas a una criatura con un hechizo, con restricciones para no muertos y constructos."
+              }
+            ],
+            "6": [
+              {
+                "id": "undeadThralls",
+                "name": "Undead Thralls",
+                "description": "Tus hechizos de animar muertos crean no muertos más resistentes y eficaces; aprendes Animate Dead."
+              }
+            ],
+            "10": [
+              {
+                "id": "inuredToUndeath",
+                "name": "Inured to Undeath",
+                "description": "Obtienes resistencia al daño necrótico y tu máximo de puntos de golpe no puede reducirse."
+              }
+            ],
+            "14": [
+              {
+                "id": "commandUndead",
+                "name": "Command Undead",
+                "description": "Puedes intentar someter a un no muerto a tu voluntad."
+              }
+            ]
+          }
+        },
+        "transmutation": {
+          "name": "School of Transmutation",
+          "features": {
+            "2": [
+              {
+                "id": "transmutationSavant",
+                "name": "Transmutation Savant",
+                "description": "Copiar hechizos de Transmutación en tu libro cuesta menos tiempo y dinero."
+              },
+              {
+                "id": "minorAlchemy",
+                "name": "Minor Alchemy",
+                "description": "Puedes alterar temporalmente las propiedades físicas de ciertos materiales."
+              }
+            ],
+            "6": [
+              {
+                "id": "transmutersStone",
+                "name": "Transmuter's Stone",
+                "description": "Puedes crear una piedra que concede un beneficio elegido a quien la lleve."
+              }
+            ],
+            "10": [
+              {
+                "id": "shapechanger",
+                "name": "Shapechanger",
+                "description": "Puedes lanzar Polymorph sobre ti mismo sin gastar espacio de conjuro, transformándote en una bestia de CR 1 o menor."
+              }
+            ],
+            "14": [
+              {
+                "id": "masterTransmuter",
+                "name": "Master Transmuter",
+                "description": "Puedes consumir tu piedra para realizar una transformación poderosa, como curar, restaurar, revivir o transformar materiales."
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

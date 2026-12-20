@@ -1,0 +1,1055 @@
+{
+  "source": {
+    "edition": "D&D 5e 2024",
+    "reference": "D&D Beyond Basic Rules 2024 – Equipment, Weapons table",
+    "notes": [
+      "Las armas melee usan STR por defecto y las ranged usan DEX por defecto.",
+      "Con Finesse se puede elegir STR o DEX; el mismo modificador se usa para ataque y daño.",
+      "Las armas melee con Thrown conservan el modificador que usarían en un ataque melee.",
+      "damageAbility='sameAsAttackAbility': sumar al daño el mismo modificador elegido para la tirada de ataque.",
+      "La competencia y el Proficiency Bonus se suman a la tirada de ataque, no al daño.",
+      "Mastery solo se aplica si el personaje tiene una característica que le permite usarla.",
+      "Incluye las armas de fuego que aparecen en la tabla de reglas básicas 2024."
+    ]
+  },
+  "weapons": [
+    {
+      "id": "club",
+      "name": "Club",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "light"
+      ],
+      "mastery": "slow",
+      "weightLb": 2,
+      "cost": "1 sp"
+    },
+    {
+      "id": "dagger",
+      "name": "Dagger",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d4",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse",
+        "light",
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        }
+      ],
+      "mastery": "nick",
+      "weightLb": 1,
+      "cost": "2 gp"
+    },
+    {
+      "id": "greatclub",
+      "name": "Greatclub",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "twoHanded"
+      ],
+      "mastery": "push",
+      "weightLb": 10,
+      "cost": "2 sp"
+    },
+    {
+      "id": "handaxe",
+      "name": "Handaxe",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "light",
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        }
+      ],
+      "mastery": "vex",
+      "weightLb": 2,
+      "cost": "5 gp"
+    },
+    {
+      "id": "javelin",
+      "name": "Javelin",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 30,
+            "long": 120
+          }
+        }
+      ],
+      "mastery": "slow",
+      "weightLb": 2,
+      "cost": "5 sp"
+    },
+    {
+      "id": "lightHammer",
+      "name": "Light Hammer",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "light",
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        }
+      ],
+      "mastery": "nick",
+      "weightLb": 2,
+      "cost": "2 gp"
+    },
+    {
+      "id": "mace",
+      "name": "Mace",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [],
+      "mastery": "sap",
+      "weightLb": 4,
+      "cost": "5 gp"
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Quarterstaff",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "versatile",
+          "damage": "1d8"
+        }
+      ],
+      "mastery": "topple",
+      "weightLb": 4,
+      "cost": "2 sp"
+    },
+    {
+      "id": "sickle",
+      "name": "Sickle",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d4",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "light"
+      ],
+      "mastery": "nick",
+      "weightLb": 2,
+      "cost": "1 gp"
+    },
+    {
+      "id": "spear",
+      "name": "Spear",
+      "category": "simple",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        },
+        {
+          "name": "versatile",
+          "damage": "1d8"
+        }
+      ],
+      "mastery": "sap",
+      "weightLb": 3,
+      "cost": "1 gp"
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "simple",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d4",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse",
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        }
+      ],
+      "mastery": "vex",
+      "weightLb": 0.25,
+      "cost": "5 cp"
+    },
+    {
+      "id": "lightCrossbow",
+      "name": "Light Crossbow",
+      "category": "simple",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 80,
+            "long": 320
+          },
+          "ammunitionType": "bolt"
+        },
+        "loading",
+        "twoHanded"
+      ],
+      "mastery": "slow",
+      "weightLb": 5,
+      "cost": "25 gp"
+    },
+    {
+      "id": "shortbow",
+      "name": "Shortbow",
+      "category": "simple",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 80,
+            "long": 320
+          },
+          "ammunitionType": "arrow"
+        },
+        "twoHanded"
+      ],
+      "mastery": "vex",
+      "weightLb": 2,
+      "cost": "25 gp"
+    },
+    {
+      "id": "sling",
+      "name": "Sling",
+      "category": "simple",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 30,
+            "long": 120
+          },
+          "ammunitionType": "bullet"
+        }
+      ],
+      "mastery": "slow",
+      "weightLb": null,
+      "cost": "1 sp"
+    },
+    {
+      "id": "battleaxe",
+      "name": "Battleaxe",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "versatile",
+          "damage": "1d10"
+        }
+      ],
+      "mastery": "topple",
+      "weightLb": 4,
+      "cost": "10 gp"
+    },
+    {
+      "id": "flail",
+      "name": "Flail",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [],
+      "mastery": "sap",
+      "weightLb": 2,
+      "cost": "10 gp"
+    },
+    {
+      "id": "glaive",
+      "name": "Glaive",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d10",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "reach",
+        "twoHanded"
+      ],
+      "mastery": "graze",
+      "weightLb": 6,
+      "cost": "20 gp"
+    },
+    {
+      "id": "greataxe",
+      "name": "Greataxe",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d12",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "twoHanded"
+      ],
+      "mastery": "cleave",
+      "weightLb": 7,
+      "cost": "30 gp"
+    },
+    {
+      "id": "greatsword",
+      "name": "Greatsword",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "2d6",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "twoHanded"
+      ],
+      "mastery": "graze",
+      "weightLb": 6,
+      "cost": "50 gp"
+    },
+    {
+      "id": "halberd",
+      "name": "Halberd",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d10",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "reach",
+        "twoHanded"
+      ],
+      "mastery": "cleave",
+      "weightLb": 6,
+      "cost": "20 gp"
+    },
+    {
+      "id": "lance",
+      "name": "Lance",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "reach",
+        {
+          "name": "twoHanded",
+          "unlessMounted": true
+        }
+      ],
+      "mastery": "topple",
+      "weightLb": 6,
+      "cost": "10 gp"
+    },
+    {
+      "id": "longsword",
+      "name": "Longsword",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "versatile",
+          "damage": "1d10"
+        }
+      ],
+      "mastery": "sap",
+      "weightLb": 3,
+      "cost": "15 gp"
+    },
+    {
+      "id": "maul",
+      "name": "Maul",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "2d6",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "twoHanded"
+      ],
+      "mastery": "topple",
+      "weightLb": 10,
+      "cost": "10 gp"
+    },
+    {
+      "id": "morningstar",
+      "name": "Morningstar",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [],
+      "mastery": "sap",
+      "weightLb": 4,
+      "cost": "15 gp"
+    },
+    {
+      "id": "pike",
+      "name": "Pike",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "heavy",
+        "reach",
+        "twoHanded"
+      ],
+      "mastery": "push",
+      "weightLb": 18,
+      "cost": "5 gp"
+    },
+    {
+      "id": "rapier",
+      "name": "Rapier",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse"
+      ],
+      "mastery": "vex",
+      "weightLb": 2,
+      "cost": "25 gp"
+    },
+    {
+      "id": "scimitar",
+      "name": "Scimitar",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse",
+        "light"
+      ],
+      "mastery": "nick",
+      "weightLb": 3,
+      "cost": "25 gp"
+    },
+    {
+      "id": "shortsword",
+      "name": "Shortsword",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse",
+        "light"
+      ],
+      "mastery": "vex",
+      "weightLb": 2,
+      "cost": "10 gp"
+    },
+    {
+      "id": "trident",
+      "name": "Trident",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "thrown",
+          "range": {
+            "normal": 20,
+            "long": 60
+          }
+        },
+        {
+          "name": "versatile",
+          "damage": "1d10"
+        }
+      ],
+      "mastery": "topple",
+      "weightLb": 4,
+      "cost": "5 gp"
+    },
+    {
+      "id": "warhammer",
+      "name": "Warhammer",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "versatile",
+          "damage": "1d10"
+        }
+      ],
+      "mastery": "push",
+      "weightLb": 5,
+      "cost": "15 gp"
+    },
+    {
+      "id": "warPick",
+      "name": "War Pick",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "versatile",
+          "damage": "1d10"
+        }
+      ],
+      "mastery": "sap",
+      "weightLb": 2,
+      "cost": "5 gp"
+    },
+    {
+      "id": "whip",
+      "name": "Whip",
+      "category": "martial",
+      "type": "melee",
+      "damage": {
+        "dice": "1d4",
+        "type": "slashing"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR",
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        "finesse",
+        "reach"
+      ],
+      "mastery": "slow",
+      "weightLb": 3,
+      "cost": "2 gp"
+    },
+    {
+      "id": "blowgun",
+      "name": "Blowgun",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 25,
+            "long": 100
+          },
+          "ammunitionType": "needle"
+        },
+        "loading"
+      ],
+      "mastery": "vex",
+      "weightLb": 1,
+      "cost": "10 gp"
+    },
+    {
+      "id": "handCrossbow",
+      "name": "Hand Crossbow",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 30,
+            "long": 120
+          },
+          "ammunitionType": "bolt"
+        },
+        "light",
+        "loading"
+      ],
+      "mastery": "vex",
+      "weightLb": 3,
+      "cost": "75 gp"
+    },
+    {
+      "id": "heavyCrossbow",
+      "name": "Heavy Crossbow",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 100,
+            "long": 400
+          },
+          "ammunitionType": "bolt"
+        },
+        "heavy",
+        "loading",
+        "twoHanded"
+      ],
+      "mastery": "push",
+      "weightLb": 18,
+      "cost": "50 gp"
+    },
+    {
+      "id": "longbow",
+      "name": "Longbow",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 150,
+            "long": 600
+          },
+          "ammunitionType": "arrow"
+        },
+        "heavy",
+        "twoHanded"
+      ],
+      "mastery": "slow",
+      "weightLb": 2,
+      "cost": "50 gp"
+    },
+    {
+      "id": "musket",
+      "name": "Musket",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d12",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 40,
+            "long": 120
+          },
+          "ammunitionType": "bullet"
+        },
+        "loading",
+        "twoHanded"
+      ],
+      "mastery": "slow",
+      "weightLb": 10,
+      "cost": "500 gp"
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "category": "martial",
+      "type": "ranged",
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "attackAbility": {
+        "default": "DEX",
+        "choices": [
+          "DEX"
+        ]
+      },
+      "damageAbility": "sameAsAttackAbility",
+      "properties": [
+        {
+          "name": "ammunition",
+          "range": {
+            "normal": 30,
+            "long": 90
+          },
+          "ammunitionType": "bullet"
+        },
+        "loading"
+      ],
+      "mastery": "vex",
+      "weightLb": 3,
+      "cost": "250 gp"
+    }
+  ]
+}

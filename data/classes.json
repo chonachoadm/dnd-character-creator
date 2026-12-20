@@ -1,0 +1,443 @@
+{
+  "barbarian": {
+    "name": "Bárbaro",
+    "hitDice": 12,
+    "primaryAbility": [
+      "str"
+    ],
+    "savingThrows": [
+      "str",
+      "con"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "animalHandling",
+        "athletics",
+        "intimidation",
+        "nature",
+        "perception",
+        "survival"
+      ]
+    },
+    "spellcastingAbility": null
+  },
+  "bard": {
+    "name": "Bardo",
+    "hitDice": 8,
+    "primaryAbility": [
+      "cha"
+    ],
+    "savingThrows": [
+      "dex",
+      "cha"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple",
+        "handCrossbow",
+        "longsword",
+        "rapier",
+        "shortsword"
+      ],
+      "tools": [
+        "Musical instrument"
+      ]
+    },
+    "skillChoices": {
+      "choose": 3,
+      "from": "all"
+    },
+    "spellcastingAbility": "cha"
+  },
+  "cleric": {
+    "name": "Clérigo",
+    "hitDice": 8,
+    "primaryAbility": [
+      "wis"
+    ],
+    "savingThrows": [
+      "wis",
+      "cha"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "simple"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "history",
+        "insight",
+        "medicine",
+        "persuasion",
+        "religion"
+      ]
+    },
+    "spellcastingAbility": "wis"
+  },
+  "druid": {
+    "name": "Druida",
+    "hitDice": 8,
+    "primaryAbility": [
+      "wis"
+    ],
+    "savingThrows": [
+      "int",
+      "wis"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "armorRestrictions": [
+        "nonMetal"
+      ],
+      "weapons": [
+        "club",
+        "dagger",
+        "dart",
+        "javelin",
+        "mace",
+        "quarterstaff",
+        "scimitar",
+        "sickle",
+        "sling",
+        "spear"
+      ],
+      "tools": [
+        "Herbalism kit"
+      ]
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "arcana",
+        "animalHandling",
+        "insight",
+        "medicine",
+        "nature",
+        "perception",
+        "religion",
+        "survival"
+      ]
+    },
+    "spellcastingAbility": "wis"
+  },
+  "fighter": {
+    "name": "Guerrero",
+    "hitDice": 10,
+    "primaryAbility": [
+      "str",
+      "dex"
+    ],
+    "savingThrows": [
+      "str",
+      "con"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "heavy",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "acrobatics",
+        "animalHandling",
+        "athletics",
+        "history",
+        "insight",
+        "intimidation",
+        "perception",
+        "survival"
+      ]
+    },
+    "spellcastingAbility": null
+  },
+  "monk": {
+    "name": "Monje",
+    "hitDice": 8,
+    "primaryAbility": [
+      "dex",
+      "wis"
+    ],
+    "savingThrows": [
+      "str",
+      "dex"
+    ],
+    "proficiencies": {
+      "armor": [],
+      "weapons": [
+        "simple",
+        "shortsword"
+      ],
+      "tools": [
+        "Artisan tool or musical instrument"
+      ]
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "acrobatics",
+        "athletics",
+        "history",
+        "insight",
+        "religion",
+        "stealth"
+      ]
+    },
+    "spellcastingAbility": null
+  },
+  "paladin": {
+    "name": "Paladín",
+    "hitDice": 10,
+    "primaryAbility": [
+      "str",
+      "cha"
+    ],
+    "savingThrows": [
+      "wis",
+      "cha"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "heavy",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "athletics",
+        "insight",
+        "intimidation",
+        "medicine",
+        "persuasion",
+        "religion"
+      ]
+    },
+    "spellcastingAbility": "cha"
+  },
+  "ranger": {
+    "name": "Explorador",
+    "hitDice": 10,
+    "primaryAbility": [
+      "dex",
+      "wis"
+    ],
+    "savingThrows": [
+      "str",
+      "dex"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light",
+        "medium",
+        "shields"
+      ],
+      "weapons": [
+        "simple",
+        "martial"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 3,
+      "from": [
+        "animalHandling",
+        "athletics",
+        "insight",
+        "investigation",
+        "nature",
+        "perception",
+        "stealth",
+        "survival"
+      ]
+    },
+    "spellcastingAbility": "wis"
+  },
+  "rogue": {
+    "name": "Pícaro",
+    "hitDice": 8,
+    "primaryAbility": [
+      "dex"
+    ],
+    "savingThrows": [
+      "dex",
+      "int"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple",
+        "handCrossbow",
+        "longsword",
+        "rapier",
+        "shortsword"
+      ],
+      "tools": [
+        "Thieves tools"
+      ]
+    },
+    "skillChoices": {
+      "choose": 4,
+      "from": [
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "intimidation",
+        "investigation",
+        "perception",
+        "performance",
+        "persuasion",
+        "sleightOfHand",
+        "stealth"
+      ]
+    },
+    "spellcastingAbility": null
+  },
+  "sorcerer": {
+    "name": "Hechicero",
+    "hitDice": 6,
+    "primaryAbility": [
+      "cha"
+    ],
+    "savingThrows": [
+      "con",
+      "cha"
+    ],
+    "proficiencies": {
+      "armor": [],
+      "weapons": [
+        "dagger",
+        "dart",
+        "sling",
+        "quarterstaff",
+        "lightCrossbow"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "arcana",
+        "deception",
+        "insight",
+        "intimidation",
+        "persuasion",
+        "religion"
+      ]
+    },
+    "spellcastingAbility": "cha"
+  },
+  "warlock": {
+    "name": "Brujo",
+    "hitDice": 8,
+    "primaryAbility": [
+      "cha"
+    ],
+    "savingThrows": [
+      "wis",
+      "cha"
+    ],
+    "proficiencies": {
+      "armor": [
+        "light"
+      ],
+      "weapons": [
+        "simple"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "arcana",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "nature",
+        "religion"
+      ]
+    },
+    "spellcastingAbility": "cha"
+  },
+  "wizard": {
+    "name": "Mago",
+    "hitDice": 6,
+    "primaryAbility": [
+      "int"
+    ],
+    "savingThrows": [
+      "int",
+      "wis"
+    ],
+    "proficiencies": {
+      "armor": [],
+      "weapons": [
+        "dagger",
+        "dart",
+        "sling",
+        "quarterstaff",
+        "lightCrossbow"
+      ],
+      "tools": []
+    },
+    "skillChoices": {
+      "choose": 2,
+      "from": [
+        "arcana",
+        "history",
+        "insight",
+        "investigation",
+        "medicine",
+        "religion"
+      ]
+    },
+    "spellcastingAbility": "int"
+  }
+}
