@@ -26,7 +26,8 @@
             "mustBeProficientWithWeapon": true,
             "unique": true
           },
-          "catalog": "weapons"
+          "catalog": "weapons",
+          "description": "Elegís las armas con las que podés usar sus propiedades de Weapon Mastery. Cada arma seleccionada debe ser distinta y tenés que tener competencia con ella."
         }
       ]
     },
@@ -45,7 +46,8 @@
             "mustAlreadyBeProficient": true,
             "unique": true
           },
-          "catalog": "skills"
+          "catalog": "skills",
+          "description": "Elegís las habilidades indicadas en las que ya tenés competencia. Tu bonificador de competencia se duplica para las pruebas de característica que hagas usando esas habilidades."
         }
       ]
     },
@@ -83,7 +85,8 @@
                 }
               }
             }
-          ]
+          ],
+          "description": "Elegís una de las órdenes divinas disponibles: Protector o Thaumaturge. La opción elegida determina las competencias o beneficios mágicos adicionales que obtenés."
         }
       ]
     },
@@ -121,7 +124,8 @@
               "name": "Warden",
               "description": "Obtienes competencia con armas marciales y entrenamiento con armadura media."
             }
-          ]
+          ],
+          "description": "Elegís una de las órdenes primordiales disponibles: Magician o Warden. La opción elegida define si profundizás tu capacidad mágica o tu entrenamiento marcial y defensivo."
         }
       ]
     },
@@ -139,7 +143,8 @@
           "constraints": {
             "featCategory": "Fighting Style"
           },
-          "catalog": "fightingStyleFeats"
+          "catalog": "fightingStyleFeats",
+          "description": "Elegís una opción de estilo de combate. Según la clase, puede consistir en obtener un Fighting Style feat o elegir una alternativa específica de la clase, como Druidic Warrior."
         },
         {
           "id": "weaponMastery",
@@ -153,7 +158,8 @@
             "mustBeProficientWithWeapon": true,
             "unique": true
           },
-          "catalog": "weapons"
+          "catalog": "weapons",
+          "description": "Elegís las armas con las que podés usar sus propiedades de Weapon Mastery. Cada arma seleccionada debe ser distinta y tenés que tener competencia con ella."
         }
       ]
     },
@@ -176,7 +182,8 @@
             "mustBeProficientWithWeapon": true,
             "unique": true
           },
-          "catalog": "weapons"
+          "catalog": "weapons",
+          "description": "Elegís las armas con las que podés usar sus propiedades de Weapon Mastery. Cada arma seleccionada debe ser distinta y tenés que tener competencia con ella."
         },
         {
           "id": "fightingStyle",
@@ -189,7 +196,8 @@
           "constraints": {
             "featCategory": "Fighting Style"
           },
-          "catalog": "fightingStyleFeats"
+          "catalog": "fightingStyleFeats",
+          "description": "Elegís una opción de estilo de combate. Según la clase, puede consistir en obtener un Fighting Style feat o elegir una alternativa específica de la clase, como Druidic Warrior."
         }
       ]
     },
@@ -208,7 +216,8 @@
             "mustBeProficientWithWeapon": true,
             "unique": true
           },
-          "catalog": "weapons"
+          "catalog": "weapons",
+          "description": "Elegís las armas con las que podés usar sus propiedades de Weapon Mastery. Cada arma seleccionada debe ser distinta y tenés que tener competencia con ella."
         },
         {
           "id": "fightingStyle",
@@ -226,7 +235,8 @@
               "catalog": "fightingStyleFeats",
               "constraints": {
                 "featCategory": "Fighting Style"
-              }
+              },
+              "description": "Elegís un feat de la categoría Fighting Style disponible para tu personaje. Aplicás los beneficios descriptos por el feat elegido."
             },
             {
               "id": "druidicWarrior",
@@ -236,7 +246,8 @@
               "catalog": "druidCantrips",
               "description": "Aprendes dos cantrips de la lista de Druid. Cuentan como conjuros de Ranger para vos."
             }
-          ]
+          ],
+          "description": "Elegís una opción de estilo de combate. Según la clase, puede consistir en obtener un Fighting Style feat o elegir una alternativa específica de la clase, como Druidic Warrior."
         }
       ]
     },
@@ -255,7 +266,8 @@
             "mustAlreadyBeProficient": true,
             "unique": true
           },
-          "catalog": "skills"
+          "catalog": "skills",
+          "description": "Elegís las habilidades indicadas en las que ya tenés competencia. Tu bonificador de competencia se duplica para las pruebas de característica que hagas usando esas habilidades."
         },
         {
           "id": "weaponMastery",
@@ -269,7 +281,8 @@
             "mustBeProficientWithWeapon": true,
             "unique": true
           },
-          "catalog": "weapons"
+          "catalog": "weapons",
+          "description": "Elegís las armas con las que podés usar sus propiedades de Weapon Mastery. Cada arma seleccionada debe ser distinta y tenés que tener competencia con ella."
         }
       ]
     },
@@ -287,7 +300,8 @@
           "constraints": {
             "unique": true
           },
-          "catalog": "metamagicOptions"
+          "catalog": "metamagicOptions",
+          "description": "Elegís opciones de Metamagic que te permiten modificar la forma en que lanzás tus conjuros. Para aplicar sus efectos gastás Sorcery Points, según el coste de cada opción."
         }
       ]
     },
@@ -305,7 +319,8 @@
           "constraints": {
             "mustMeetPrerequisites": true
           },
-          "catalog": "eldritchInvocations"
+          "catalog": "eldritchInvocations",
+          "description": "Elegís invocaciones sobrenaturales que otorgan capacidades especiales al warlock. Debés cumplir los prerrequisitos de cada invocación; algunas pueden elegirse más de una vez si su descripción lo permite."
         },
         {
           "id": "eldritchInvocationsLevel2",

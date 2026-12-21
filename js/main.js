@@ -444,6 +444,7 @@ classInfoList.before(classInfoTitle);
 
 let classes = {}
 let subclasses = {};
+let classFeatures = {};
 let skills = {};
 let selectedClass = {};
 
@@ -534,7 +535,7 @@ const createSeparator = () => {
     return separator;
 };
 
-const createFeatureElement = (feature, subclassName) => {
+const createFeatureElement = (feature) => {
     const article = document.createElement('article');
     article.classList.add('mb-3');
     if (feature.level > level) {
@@ -547,40 +548,54 @@ const createFeatureElement = (feature, subclassName) => {
 
     const subtitle = document.createElement('h4');
     subtitle.classList.add('h6', 'text-body-secondary');
-    subtitle.textContent = `Nivel ${feature.level} · ${subclassName}`;
+    subtitle.textContent = `Nivel ${feature.level} · ${feature.source}`;
 
-    const paragraph = document.createElement('p');
-    paragraph.textContent = feature.description;
-
-    article.append(title, subtitle, paragraph);
+    article.append(title, subtitle);
+    // Las características de clase aún no tienen descripción en los datos
+    if (feature.description) {
+        const paragraph = document.createElement('p');
+        paragraph.classList.add('small');
+        paragraph.textContent = feature.description;
+        article.append(paragraph);
+    }
     return article;
 };
 
 const getSubclassFeatures = (subclass) => Object.entries(subclass.features ?? {})
-    .flatMap(([featureLevel, features]) => features.map((feature) => ({ ...feature, level: Number(featureLevel) })))
-    .sort((a, b) => a.level - b.level);
+    .flatMap(([featureLevel, features]) => features.map((feature) => ({ ...feature, level: Number(featureLevel), source: subclass.name })));
+
+// Las entradas de tipo "subclass" solo marcan el nivel; sus rasgos están en subclasses.json
+const getClassFeatures = () => (classFeatures[classSelect.value]?.classFeatures ?? [])
+    .flatMap((entry) => entry.features
+        .filter((feature) => feature.type === 'class')
+        .map((feature) => ({ ...feature, level: entry.level, source: classes[classSelect.value]?.name ?? '' })));
 
 const renderFeatures = () => {
+    if (!classSelect.value) {
+        featuresList.replaceChildren(createMessage('No hay clase seleccionada.'));
+        return;
+    }
+
     const config = getSubclassConfig();
     const subclass = config?.subclasses?.[subclassSelect.value];
+    const features = getClassFeatures();
+    if (isSubclassAvailable() && subclass) {
+        features.push(...getSubclassFeatures(subclass));
+    }
+    // Sort es estable: a igual nivel, los rasgos de clase quedan antes que los de subclase
+    features.sort((a, b) => a.level - b.level);
 
-    let elements;
-    if (!config) {
-        elements = [createMessage('No hay clase seleccionada.')];
-    } else if (!isSubclassAvailable()) {
-        elements = [createMessage(`La subclase se elige al nivel ${getSubclassLevel(config)}.`)];
-    } else if (!subclass) {
-        elements = [createMessage('Selecciona una subclase para ver sus rasgos.')];
-    } else {
-        const features = getSubclassFeatures(subclass);
-        const unlockedCount = features.filter((feature) => feature.level <= level).length;
-        const showSeparator = unlockedCount > 0 && unlockedCount < features.length;
-        elements = features.length
-            ? features.flatMap((feature, index) => {
-                const element = createFeatureElement(feature, subclass.name);
-                return showSeparator && index === unlockedCount ? [createSeparator(), element] : [element];
-            })
-            : [createMessage('Esta subclase no tiene rasgos.')];
+    const unlockedCount = features.filter((feature) => feature.level <= level).length;
+    const showSeparator = unlockedCount > 0 && unlockedCount < features.length;
+    const elements = features.flatMap((feature, index) => {
+        const element = createFeatureElement(feature);
+        return showSeparator && index === unlockedCount ? [createSeparator(), element] : [element];
+    });
+
+    if (config && !isSubclassAvailable()) {
+        elements.push(createMessage(`La subclase se elige al nivel ${getSubclassLevel(config)}.`));
+    } else if (config && !subclass) {
+        elements.push(createMessage('Selecciona una subclase para ver sus rasgos.'));
     }
     featuresList.replaceChildren(...elements);
 };
@@ -591,18 +606,49 @@ const renderFeatures = () => {
 const classChoicesList = document.getElementById('class-choices-list');
 const classChoicesStatus = document.getElementById('class-choices-status');
 let classChoices = {};
+let choiceCatalogs = {};
 // Forma: { [choiceId]: [valor de cada tarjeta] }
 let classChoiceState = {};
 
-const IMPLEMENTED_CLASS_CHOICE_SELECTIONS = ['oneOf', 'choice', 'skill', 'skillExpertise'];
+const IMPLEMENTED_CLASS_CHOICE_SELECTIONS = ['oneOf', 'choice', 'skill', 'skillExpertise', 'weapon', 'feat', 'metamagic', 'invocation'];
 
 const getClassChoiceList = () => classChoices.classes?.[classSelect.value]?.choices ?? [];
 
-const isClassChoiceVisible = (choice) => choice.selection !== 'weapon' && choice.featureLevel <= level;
+const isClassChoiceVisible = (choice) => choice.featureLevel <= level;
 
 const getClassChoiceSlots = (choice) => {
     const saved = classChoiceState[choice.id] ?? [];
     return Array.from({ length: choice.choose }, (_, index) => saved[index] ?? '');
+};
+
+const getCatalogItems = (catalogId) => choiceCatalogs.catalogs?.[catalogId]?.items ?? [];
+const getCatalogItem = (catalogId, itemId) => getCatalogItems(catalogId).find((item) => item.id === itemId);
+
+const getFeatCandidates = (catalogId, constraints) => getCatalogItems(catalogId)
+    .filter((item) => !constraints?.featCategory || item.category === constraints.featCategory);
+
+const getChoiceOption = (choice, optionId) => (choice.options ?? []).find((option) => option.id === optionId);
+
+// Una opción de tipo feat guarda "optionId:featId"; ningún ID contiene ":"
+const getChoiceOptionId = (value) => (value ?? '').split(':')[0];
+const getChoiceFeatId = (value) => (value ?? '').split(':')[1] ?? '';
+
+const isChoiceSlotComplete = (choice, value) => {
+    if (!value) return false;
+    if (choice.selection !== 'choice') return true;
+    const option = getChoiceOption(choice, getChoiceOptionId(value));
+    return option?.selection !== 'feat' || Boolean(getChoiceFeatId(value));
+};
+
+const getChosenInvocationIds = () => getClassChoiceList()
+    .filter((choice) => isClassChoiceVisible(choice) && choice.selection === 'invocation')
+    .flatMap((choice) => getClassChoiceSlots(choice))
+    .filter(Boolean);
+
+const meetsInvocationPrerequisites = (item, chosenInvocationIds) => {
+    const prerequisites = item.prerequisites ?? {};
+    const levelOk = !prerequisites.warlockLevel || level >= prerequisites.warlockLevel;
+    return levelOk && (prerequisites.invocations ?? []).every((id) => chosenInvocationIds.includes(id));
 };
 
 const getSkillCandidates = (choice) => {
@@ -614,25 +660,60 @@ const getSkillCandidates = (choice) => {
 };
 
 const isValidClassChoiceValue = (choice, value, previousValues) => {
-    if (choice.selection === 'oneOf' || choice.selection === 'choice') {
+    if (choice.selection === 'oneOf') {
         return (choice.options ?? []).some((option) => option.id === value);
+    }
+    if (choice.selection === 'choice') {
+        const [optionId, featId] = value.split(':');
+        const option = getChoiceOption(choice, optionId);
+        if (!option) return false;
+        if (option.selection !== 'feat') return !featId;
+        return !featId || getFeatCandidates(option.catalog, option.constraints).some((item) => item.id === featId);
     }
     if (choice.selection === 'skill' || choice.selection === 'skillExpertise') {
         if (!getSkillCandidates(choice).includes(value)) return false;
         return !(choice.constraints?.unique && previousValues.includes(value));
     }
+    if (choice.selection === 'weapon') {
+        const weapon = weaponsById[value];
+        if (!weapon || !isWeaponProficient(weapon)) return false;
+        return !(choice.constraints?.unique && previousValues.includes(value));
+    }
+    if (choice.selection === 'feat') {
+        return getFeatCandidates(choice.catalog, choice.constraints).some((item) => item.id === value);
+    }
+    if (choice.selection === 'metamagic') {
+        return Boolean(getCatalogItem(choice.catalog, value)) && !(choice.constraints?.unique && previousValues.includes(value));
+    }
+    if (choice.selection === 'invocation') {
+        const item = getCatalogItem(choice.catalog, value);
+        if (!item) return false;
+        const repeated = !item.repeatable && previousValues.includes(value);
+        return !repeated && meetsInvocationPrerequisites(item, getChosenInvocationIds());
+    }
     return false;
 };
 
-// Descarta selecciones que ya no son válidas (p. ej. una competencia desmarcada)
+// Repite hasta estabilizar: quitar una invocación puede invalidar a otra que dependía de ella
 const sanitizeClassChoices = (visibleChoices) => {
-    visibleChoices.forEach((choice) => {
-        const slots = getClassChoiceSlots(choice);
-        slots.forEach((value, index) => {
-            if (value && !isValidClassChoiceValue(choice, value, slots.slice(0, index))) slots[index] = '';
+    let changed = true;
+    while (changed) {
+        changed = false;
+        const acceptedInvocations = [];
+        visibleChoices.forEach((choice) => {
+            const slots = getClassChoiceSlots(choice);
+            slots.forEach((value, index) => {
+                const previous = choice.selection === 'invocation' ? acceptedInvocations : slots.slice(0, index);
+                if (value && !isValidClassChoiceValue(choice, value, previous)) {
+                    slots[index] = '';
+                    changed = true;
+                } else if (value && choice.selection === 'invocation') {
+                    acceptedInvocations.push(value);
+                }
+            });
+            classChoiceState[choice.id] = slots;
         });
-        classChoiceState[choice.id] = slots;
-    });
+    }
 };
 
 const setClassChoiceValue = (choice, index, value) => {
@@ -651,7 +732,7 @@ const createOptionDetails = (option) => {
         paragraph.textContent = option.description;
         details.push(paragraph);
     }
-    if (option.selection) {
+    if (option.selection && option.selection !== 'feat') {
         details.push(createMessage(`TODO: Implement ${option.selection} selection`));
     }
     Object.keys(option.grants ?? {}).forEach((grant) => {
@@ -660,7 +741,7 @@ const createOptionDetails = (option) => {
     return details;
 };
 
-const createOptionItem = (name, option, checked, onSelect) => {
+const createOptionItem = (name, option, checked, onSelect, extra = []) => {
     const wrapper = document.createElement('div');
     wrapper.classList.add('mb-2');
 
@@ -682,9 +763,12 @@ const createOptionItem = (name, option, checked, onSelect) => {
     label.textContent = option.name;
 
     formCheck.append(input, label);
-    wrapper.append(formCheck, ...createOptionDetails(option));
+    wrapper.append(formCheck, ...createOptionDetails(option), ...extra);
     return wrapper;
 };
+
+const createFeatOptions = (name, catalogId, constraints, selectedId, onSelect) => getFeatCandidates(catalogId, constraints)
+    .map((feat) => createOptionItem(name, feat, feat.id === selectedId, onSelect));
 
 const createSkillSelect = (choice, index, slots) => {
     const selectId = `class-choice-${choice.id}-${index}`;
@@ -708,18 +792,119 @@ const createSkillSelect = (choice, index, slots) => {
     return [label, select];
 };
 
+const createInvocationRequirements = (choice, item) => {
+    const prerequisites = item.prerequisites ?? {};
+    const requirements = [];
+    if (prerequisites.warlockLevel) requirements.push(`Requiere nivel de brujo ${prerequisites.warlockLevel}.`);
+    if (prerequisites.invocations?.length) {
+        const names = prerequisites.invocations.map((id) => getCatalogItem(choice.catalog, id)?.name ?? id);
+        requirements.push(`Requiere: ${names.join(', ')}.`);
+    }
+    if (prerequisites.condition) requirements.push(prerequisites.condition);
+    return requirements.map((text) => {
+        const paragraph = document.createElement('p');
+        paragraph.classList.add('small', 'text-body-secondary', 'm-0');
+        paragraph.textContent = text;
+        return paragraph;
+    });
+};
+
+// Select de catálogo (metamagia, invocaciones); muestra la descripción del elemento elegido
+const createCatalogSelect = (choice, index, slots, candidates, labelText, formatItem) => {
+    const selectId = `class-choice-${choice.id}-${index}`;
+
+    const label = document.createElement('label');
+    label.htmlFor = selectId;
+    label.classList.add('form-label');
+    label.textContent = labelText;
+
+    const select = document.createElement('select');
+    select.id = selectId;
+    select.classList.add('form-select');
+    select.append(new Option('-- Seleccionar --', ''));
+    candidates.forEach((item) => select.append(new Option(formatItem(item), item.id)));
+    select.value = slots[index];
+    select.addEventListener('change', () => setClassChoiceValue(choice, index, select.value));
+
+    const details = [];
+    const current = getCatalogItem(choice.catalog, slots[index]);
+    if (current?.description) {
+        const paragraph = document.createElement('p');
+        paragraph.classList.add('small', 'mt-2', 'mb-0');
+        paragraph.textContent = current.description;
+        details.push(paragraph);
+    }
+    if (choice.selection === 'invocation' && current) details.push(...createInvocationRequirements(choice, current));
+
+    return [label, select, ...details];
+};
+
 const createChoiceCardContent = (choice, index, slots) => {
     if (choice.selection === 'oneOf' || choice.selection === 'choice') {
         const name = `class-choice-${choice.id}-${index}`;
-        return (choice.options ?? []).map((option) => createOptionItem(
-            name,
-            option,
-            slots[index] === option.id,
-            (value) => setClassChoiceValue(choice, index, value),
-        ));
+        const selectedOptionId = getChoiceOptionId(slots[index]);
+        return (choice.options ?? []).map((option) => {
+            if (option.selection !== 'feat') {
+                return createOptionItem(
+                    name,
+                    option,
+                    selectedOptionId === option.id,
+                    (value) => setClassChoiceValue(choice, index, value),
+                );
+            }
+            // Opción con feat anidado: al elegirla se muestra la lista de feats y el valor guardado es "optionId:featId"
+            const nested = selectedOptionId === option.id
+                ? createFeatOptions(
+                    `${name}-${option.id}-feat`,
+                    option.catalog,
+                    option.constraints,
+                    getChoiceFeatId(slots[index]),
+                    (featId) => setClassChoiceValue(choice, index, `${option.id}:${featId}`),
+                )
+                : [];
+            const nestedList = document.createElement('div');
+            nestedList.classList.add('ms-4');
+            nestedList.append(...nested);
+            return createOptionItem(
+                name,
+                option,
+                selectedOptionId === option.id,
+                (value) => setClassChoiceValue(choice, index, value),
+                nested.length ? [nestedList] : [],
+            );
+        });
+    }
+    if (choice.selection === 'feat') {
+        return createFeatOptions(
+            `class-choice-${choice.id}-${index}`,
+            choice.catalog,
+            choice.constraints,
+            slots[index],
+            (featId) => setClassChoiceValue(choice, index, featId),
+        );
     }
     if (choice.selection === 'skill' || choice.selection === 'skillExpertise') {
         return createSkillSelect(choice, index, slots);
+    }
+    if (choice.selection === 'metamagic') {
+        const taken = choice.constraints?.unique ? slots.filter((value, i) => i !== index && value) : [];
+        const candidates = getCatalogItems(choice.catalog)
+            .filter((item) => item.id === slots[index] || !taken.includes(item.id));
+        return createCatalogSelect(
+            choice,
+            index,
+            slots,
+            candidates,
+            'Opción de metamagia',
+            (item) => `${item.name} (${item.costSorceryPoints} Puntos de hechicería)`,
+        );
+    }
+    if (choice.selection === 'invocation') {
+        const chosen = getChosenInvocationIds();
+        const candidates = getCatalogItems(choice.catalog)
+            .filter((item) => item.id === slots[index]
+                || ((item.repeatable || !chosen.includes(item.id)) && meetsInvocationPrerequisites(item, chosen)));
+        return createCatalogSelect(choice, index, slots, candidates, 'Invocación', (item) => item.name);
     }
     return [createMessage(`TODO: Implement ${choice.selection} selection`)];
 };
@@ -744,6 +929,79 @@ const createClassChoiceCard = (choice, index, slots) => {
     return col;
 };
 
+const removeWeaponMastery = (choice, weaponId) => {
+    classChoiceState[choice.id] = getClassChoiceSlots(choice).filter((id) => id && id !== weaponId);
+    renderClassChoices();
+    saveCharacter();
+};
+
+// Una sola tarjeta: el select añade armas a la primera ranura libre y la lista muestra las elegidas
+const createWeaponMasteryCard = (choice, slots) => {
+    const col = document.createElement('div');
+    col.classList.add('col-12');
+
+    const card = document.createElement('div');
+    card.classList.add('card');
+
+    const cardBody = document.createElement('div');
+    cardBody.classList.add('card-body');
+
+    const chosen = slots.filter(Boolean);
+    const selectId = `class-choice-${choice.id}-select`;
+
+    const label = document.createElement('label');
+    label.htmlFor = selectId;
+    label.classList.add('form-label');
+    label.textContent = 'Arma';
+
+    const select = document.createElement('select');
+    select.id = selectId;
+    select.classList.add('form-select');
+    select.disabled = chosen.length >= choice.choose;
+    select.append(new Option('-- Seleccionar arma --', ''));
+    Object.values(weaponsById)
+        .filter((weapon) => isWeaponProficient(weapon) && !chosen.includes(weapon.id))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .forEach((weapon) => select.append(new Option(weapon.name, weapon.id)));
+    select.addEventListener('change', () => {
+        const index = slots.indexOf('');
+        if (select.value && index !== -1) setClassChoiceValue(choice, index, select.value);
+    });
+
+    cardBody.append(label, select);
+
+    if (chosen.length === 0) {
+        cardBody.append(createMessage('Sin armas seleccionadas.'));
+    } else {
+        const list = document.createElement('ul');
+        list.classList.add('list-group', 'mt-3');
+        chosen.forEach((weaponId) => {
+            const weapon = weaponsById[weaponId];
+            const item = document.createElement('li');
+            item.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center');
+
+            const info = document.createElement('span');
+            const name = document.createElement('strong');
+            name.textContent = weapon.name;
+            info.append(name, ` (${weapon.mastery})`);
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.classList.add('btn', 'btn-outline-danger', 'btn-sm');
+            remove.textContent = 'Quitar';
+            remove.addEventListener('click', () => removeWeaponMastery(choice, weaponId));
+
+            item.append(info, remove);
+            list.append(item);
+        });
+        cardBody.append(list);
+    }
+
+    card.append(cardBody);
+    col.append(card);
+    return col;
+};
+
 const createClassChoiceSection = (choice) => {
     const section = document.createElement('section');
     section.classList.add('mb-4');
@@ -755,12 +1013,16 @@ const createClassChoiceSection = (choice) => {
     const row = document.createElement('div');
     row.classList.add('row', 'g-3');
     const slots = getClassChoiceSlots(choice);
-    row.append(...slots.map((_, index) => createClassChoiceCard(choice, index, slots)));
+    if (choice.selection === 'weapon') {
+        row.append(createWeaponMasteryCard(choice, slots));
+    } else {
+        row.append(...slots.map((_, index) => createClassChoiceCard(choice, index, slots)));
+    }
 
     section.append(title);
     if (choice.description) {
         const description = document.createElement('p');
-        description.classList.add('text-body-secondary');
+        description.classList.add('text-body-secondary', 'small');
         description.textContent = choice.description;
         section.append(description);
     }
@@ -771,7 +1033,7 @@ const createClassChoiceSection = (choice) => {
 const updateClassChoicesStatus = (visibleChoices) => {
     const required = visibleChoices.filter((choice) => IMPLEMENTED_CLASS_CHOICE_SELECTIONS.includes(choice.selection));
     const total = required.reduce((sum, choice) => sum + choice.choose, 0);
-    const filled = required.reduce((sum, choice) => sum + getClassChoiceSlots(choice).filter(Boolean).length, 0);
+    const filled = required.reduce((sum, choice) => sum + getClassChoiceSlots(choice).filter((value) => isChoiceSlotComplete(choice, value)).length, 0);
 
     classChoicesStatus.classList.toggle('text-danger', filled < total);
     if (total === 0) {
@@ -926,17 +1188,21 @@ inventorySearch.addEventListener('blur', hideSuggestions);
 
 // Funciones
 async function loadClassesJSON() {
-    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, weaponsResponse] = await Promise.all([
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, weaponsResponse] = await Promise.all([
         fetch('./data/classes.json'),
         fetch('./data/skills.json'),
         fetch('./data/subclasses.json'),
         fetch('./data/classChoices.json'),
+        fetch('./data/classFeatures.json'),
+        fetch('./data/choiceCatalogs.json'),
         fetch('./data/weapons.json'),
     ]);
     classes = await classesResponse.json();
     skills = await skillsResponse.json();
     subclasses = await subclassesResponse.json();
     classChoices = await classChoicesResponse.json();
+    classFeatures = await classFeaturesResponse.json();
+    choiceCatalogs = await choiceCatalogsResponse.json();
     const weaponsData = await weaponsResponse.json();
     weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
     buildSkillsList();

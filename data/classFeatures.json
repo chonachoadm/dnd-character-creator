@@ -1,0 +1,2370 @@
+{
+  "barbarian": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-rage",
+            "name": "Rage",
+            "type": "class"
+          },
+          {
+            "id": "level-1-unarmored-defense",
+            "name": "Unarmored Defense",
+            "type": "class"
+          },
+          {
+            "id": "level-1-weapon-mastery",
+            "name": "Weapon Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-danger-sense",
+            "name": "Danger Sense",
+            "type": "class"
+          },
+          {
+            "id": "level-2-reckless-attack",
+            "name": "Reckless Attack",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-barbarian-subclass",
+            "name": "Barbarian Subclass",
+            "type": "subclass"
+          },
+          {
+            "id": "level-3-primal-knowledge",
+            "name": "Primal Knowledge",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-extra-attack",
+            "name": "Extra Attack",
+            "type": "class"
+          },
+          {
+            "id": "level-5-fast-movement",
+            "name": "Fast Movement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-feral-instinct",
+            "name": "Feral Instinct",
+            "type": "class"
+          },
+          {
+            "id": "level-7-instinctive-pounce",
+            "name": "Instinctive Pounce",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-brutal-strike",
+            "name": "Brutal Strike",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-relentless-rage",
+            "name": "Relentless Rage",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-improved-brutal-strike",
+            "name": "Improved Brutal Strike",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-persistent-rage",
+            "name": "Persistent Rage",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-improved-brutal-strike",
+            "name": "Improved Brutal Strike",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-indomitable-might",
+            "name": "Indomitable Might",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-primal-champion",
+            "name": "Primal Champion",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "bard": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-bardic-inspiration",
+            "name": "Bardic Inspiration",
+            "type": "class"
+          },
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-expertise",
+            "name": "Expertise",
+            "type": "class"
+          },
+          {
+            "id": "level-2-jack-of-all-trades",
+            "name": "Jack of All Trades",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-bard-subclass",
+            "name": "Bard Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-font-of-inspiration",
+            "name": "Font of Inspiration",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-countercharm",
+            "name": "Countercharm",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-expertise",
+            "name": "Expertise",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-magical-secrets",
+            "name": "Magical Secrets",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-superior-inspiration",
+            "name": "Superior Inspiration",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-words-of-creation",
+            "name": "Words of Creation",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "cleric": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-divine-order",
+            "name": "Divine Order",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-channel-divinity",
+            "name": "Channel Divinity",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-cleric-subclass",
+            "name": "Cleric Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-sear-undead",
+            "name": "Sear Undead",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-blessed-strikes",
+            "name": "Blessed Strikes",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-divine-intervention",
+            "name": "Divine Intervention",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-improved-blessed-strikes",
+            "name": "Improved Blessed Strikes",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-greater-divine-intervention",
+            "name": "Greater Divine Intervention",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      }
+    ]
+  },
+  "druid": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-druidic",
+            "name": "Druidic",
+            "type": "class"
+          },
+          {
+            "id": "level-1-primal-order",
+            "name": "Primal Order",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-wild-shape",
+            "name": "Wild Shape",
+            "type": "class"
+          },
+          {
+            "id": "level-2-wild-companion",
+            "name": "Wild Companion",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-druid-subclass",
+            "name": "Druid Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-wild-resurgence",
+            "name": "Wild Resurgence",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-elemental-fury",
+            "name": "Elemental Fury",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-improved-elemental-fury",
+            "name": "Improved Elemental Fury",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-beast-spells",
+            "name": "Beast Spells",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-archdruid",
+            "name": "Archdruid",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "fighter": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-fighting-style",
+            "name": "Fighting Style",
+            "type": "class"
+          },
+          {
+            "id": "level-1-second-wind",
+            "name": "Second Wind",
+            "type": "class"
+          },
+          {
+            "id": "level-1-weapon-mastery",
+            "name": "Weapon Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-action-surge",
+            "name": "Action Surge",
+            "type": "class"
+          },
+          {
+            "id": "level-2-tactical-mind",
+            "name": "Tactical Mind",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-fighter-subclass",
+            "name": "Fighter Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-extra-attack",
+            "name": "Extra Attack",
+            "type": "class"
+          },
+          {
+            "id": "level-5-tactical-shift",
+            "name": "Tactical Shift",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-indomitable",
+            "name": "Indomitable",
+            "type": "class"
+          },
+          {
+            "id": "level-9-tactical-master",
+            "name": "Tactical Master",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-two-extra-attacks",
+            "name": "Two Extra Attacks",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-indomitable",
+            "name": "Indomitable",
+            "type": "class"
+          },
+          {
+            "id": "level-13-studied-attacks",
+            "name": "Studied Attacks",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-action-surge",
+            "name": "Action Surge",
+            "type": "class"
+          },
+          {
+            "id": "level-17-indomitable",
+            "name": "Indomitable",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-three-extra-attacks",
+            "name": "Three Extra Attacks",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "monk": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-martial-arts",
+            "name": "Martial Arts",
+            "type": "class"
+          },
+          {
+            "id": "level-1-unarmored-defense",
+            "name": "Unarmored Defense",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-monk-s-focus",
+            "name": "Monk’s Focus",
+            "type": "class"
+          },
+          {
+            "id": "level-2-unarmored-movement",
+            "name": "Unarmored Movement",
+            "type": "class"
+          },
+          {
+            "id": "level-2-uncanny-metabolism",
+            "name": "Uncanny Metabolism",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-deflect-attacks",
+            "name": "Deflect Attacks",
+            "type": "class"
+          },
+          {
+            "id": "level-3-monk-subclass",
+            "name": "Monk Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          },
+          {
+            "id": "level-4-slow-fall",
+            "name": "Slow Fall",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-extra-attack",
+            "name": "Extra Attack",
+            "type": "class"
+          },
+          {
+            "id": "level-5-stunning-strike",
+            "name": "Stunning Strike",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-empowered-strikes",
+            "name": "Empowered Strikes",
+            "type": "class"
+          },
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-evasion",
+            "name": "Evasion",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-acrobatic-movement",
+            "name": "Acrobatic Movement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-heightened-focus",
+            "name": "Heightened Focus",
+            "type": "class"
+          },
+          {
+            "id": "level-10-self-restoration",
+            "name": "Self-Restoration",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-deflect-energy",
+            "name": "Deflect Energy",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-disciplined-survivor",
+            "name": "Disciplined Survivor",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-perfect-focus",
+            "name": "Perfect Focus",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-superior-defense",
+            "name": "Superior Defense",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-body-and-mind",
+            "name": "Body and Mind",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "paladin": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-lay-on-hands",
+            "name": "Lay On Hands",
+            "type": "class"
+          },
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-weapon-mastery",
+            "name": "Weapon Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-fighting-style",
+            "name": "Fighting Style",
+            "type": "class"
+          },
+          {
+            "id": "level-2-paladin-s-smite",
+            "name": "Paladin’s Smite",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-channel-divinity",
+            "name": "Channel Divinity",
+            "type": "class"
+          },
+          {
+            "id": "level-3-paladin-subclass",
+            "name": "Paladin Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-extra-attack",
+            "name": "Extra Attack",
+            "type": "class"
+          },
+          {
+            "id": "level-5-faithful-steed",
+            "name": "Faithful Steed",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-aura-of-protection",
+            "name": "Aura of Protection",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-abjure-foes",
+            "name": "Abjure Foes",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-aura-of-courage",
+            "name": "Aura of Courage",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-radiant-strikes",
+            "name": "Radiant Strikes",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-restoring-touch",
+            "name": "Restoring Touch",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-aura-expansion",
+            "name": "Aura Expansion",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      }
+    ]
+  },
+  "ranger": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-favored-enemy",
+            "name": "Favored Enemy",
+            "type": "class"
+          },
+          {
+            "id": "level-1-weapon-mastery",
+            "name": "Weapon Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-deft-explorer",
+            "name": "Deft Explorer",
+            "type": "class"
+          },
+          {
+            "id": "level-2-fighting-style",
+            "name": "Fighting Style",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-ranger-subclass",
+            "name": "Ranger Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-extra-attack",
+            "name": "Extra Attack",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-roving",
+            "name": "Roving",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-expertise",
+            "name": "Expertise",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-tireless",
+            "name": "Tireless",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-relentless-hunter",
+            "name": "Relentless Hunter",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-nature-s-veil",
+            "name": "Nature’s Veil",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-feral-senses",
+            "name": "Feral Senses",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-foe-slayer",
+            "name": "Foe Slayer",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "rogue": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-expertise",
+            "name": "Expertise",
+            "type": "class"
+          },
+          {
+            "id": "level-1-sneak-attack",
+            "name": "Sneak Attack",
+            "type": "class"
+          },
+          {
+            "id": "level-1-thieves-cant",
+            "name": "Thieves’ Cant",
+            "type": "class"
+          },
+          {
+            "id": "level-1-weapon-mastery",
+            "name": "Weapon Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-cunning-action",
+            "name": "Cunning Action",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-rogue-subclass",
+            "name": "Rogue Subclass",
+            "type": "subclass"
+          },
+          {
+            "id": "level-3-steady-aim",
+            "name": "Steady Aim",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-cunning-strike",
+            "name": "Cunning Strike",
+            "type": "class"
+          },
+          {
+            "id": "level-5-uncanny-dodge",
+            "name": "Uncanny Dodge",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-expertise",
+            "name": "Expertise",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-evasion",
+            "name": "Evasion",
+            "type": "class"
+          },
+          {
+            "id": "level-7-reliable-talent",
+            "name": "Reliable Talent",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-improved-cunning-strike",
+            "name": "Improved Cunning Strike",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-devious-strikes",
+            "name": "Devious Strikes",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-slippery-mind",
+            "name": "Slippery Mind",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-elusive",
+            "name": "Elusive",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-stroke-of-luck",
+            "name": "Stroke of Luck",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "sorcerer": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-innate-sorcery",
+            "name": "Innate Sorcery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-font-of-magic",
+            "name": "Font of Magic",
+            "type": "class"
+          },
+          {
+            "id": "level-2-metamagic",
+            "name": "Metamagic",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-sorcerer-subclass",
+            "name": "Sorcerer Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-sorcerous-restoration",
+            "name": "Sorcerous Restoration",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "features": [
+          {
+            "id": "level-7-sorcery-incarnate",
+            "name": "Sorcery Incarnate",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-metamagic",
+            "name": "Metamagic",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-metamagic",
+            "name": "Metamagic",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-arcane-apotheosis",
+            "name": "Arcane Apotheosis",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "warlock": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-eldritch-invocations",
+            "name": "Eldritch Invocations",
+            "type": "class"
+          },
+          {
+            "id": "level-1-pact-magic",
+            "name": "Pact Magic",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-magical-cunning",
+            "name": "Magical Cunning",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-warlock-subclass",
+            "name": "Warlock Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "features": [
+          {
+            "id": "level-9-contact-patron",
+            "name": "Contact Patron",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "features": [
+          {
+            "id": "level-11-mystic-arcanum-level-6-spell",
+            "name": "Mystic Arcanum (Level 6 Spell)",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "features": [
+          {
+            "id": "level-13-mystic-arcanum-level-7-spell",
+            "name": "Mystic Arcanum (Level 7 Spell)",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "features": [
+          {
+            "id": "level-15-mystic-arcanum-level-8-spell",
+            "name": "Mystic Arcanum (Level 8 Spell)",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "features": [
+          {
+            "id": "level-17-mystic-arcanum-level-9-spell",
+            "name": "Mystic Arcanum (Level 9 Spell)",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-eldritch-master",
+            "name": "Eldritch Master",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  },
+  "wizard": {
+    "classFeatures": [
+      {
+        "level": 1,
+        "features": [
+          {
+            "id": "level-1-spellcasting",
+            "name": "Spellcasting",
+            "type": "class"
+          },
+          {
+            "id": "level-1-ritual-adept",
+            "name": "Ritual Adept",
+            "type": "class"
+          },
+          {
+            "id": "level-1-arcane-recovery",
+            "name": "Arcane Recovery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "features": [
+          {
+            "id": "level-2-scholar",
+            "name": "Scholar",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "features": [
+          {
+            "id": "level-3-wizard-subclass",
+            "name": "Wizard Subclass",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "features": [
+          {
+            "id": "level-4-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "features": [
+          {
+            "id": "level-5-memorize-spell",
+            "name": "Memorize Spell",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "features": [
+          {
+            "id": "level-6-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "features": [
+          {
+            "id": "level-8-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "features": [
+          {
+            "id": "level-10-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "features": [
+          {
+            "id": "level-12-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "features": [
+          {
+            "id": "level-14-subclass-feature",
+            "name": "Subclass Feature",
+            "type": "subclass"
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "features": [
+          {
+            "id": "level-16-ability-score-improvement",
+            "name": "Ability Score Improvement",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "features": [
+          {
+            "id": "level-18-spell-mastery",
+            "name": "Spell Mastery",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "features": [
+          {
+            "id": "level-19-epic-boon",
+            "name": "Epic Boon",
+            "type": "class"
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "features": [
+          {
+            "id": "level-20-signature-spells",
+            "name": "Signature Spells",
+            "type": "class"
+          }
+        ]
+      }
+    ]
+  }
+}

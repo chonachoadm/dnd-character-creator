@@ -1,0 +1,456 @@
+{
+  "source": {
+    "edition": "D&D 5e 2024",
+    "basis": "D&D Beyond Basic Rules 2024 / SRD 5.2.1. Descripciones resumidas en español para uso de interfaz; no son transcripciones literales.",
+    "notes": [
+      "Los catálogos se separan para que classChoices.json solo referencie sus IDs mediante la propiedad catalog.",
+      "Fighting Style Feats contiene las opciones del conjunto Basic Rules/SRD 5.2.1; el Player’s Handbook completo puede incluir contenido adicional.",
+      "druidCantrips contiene los cantrips de la lista de Druid 2024. Las opciones son conjuros, por lo que la selección debe integrarse con el futuro catálogo general de spells.",
+      "Prerequisites y repeatable deben validarse al nivel actual del personaje. Las descripciones son resúmenes funcionales."
+    ]
+  },
+  "catalogs": {
+    "fightingStyleFeats": {
+      "type": "feat",
+      "category": "Fighting Style",
+      "description": "Dotes de estilo de combate disponibles para personajes que tengan la característica Fighting Style.",
+      "items": [
+        {
+          "id": "archery",
+          "name": "Archery",
+          "category": "Fighting Style",
+          "prerequisites": [
+            "Fighting Style feature"
+          ],
+          "description": "Obtienes un bonificador de +2 a las tiradas de ataque que hagas con armas a distancia."
+        },
+        {
+          "id": "defense",
+          "name": "Defense",
+          "category": "Fighting Style",
+          "prerequisites": [
+            "Fighting Style feature"
+          ],
+          "description": "Mientras llevás armadura ligera, media o pesada, obtenés +1 a la CA."
+        },
+        {
+          "id": "greatWeaponFighting",
+          "name": "Great Weapon Fighting",
+          "category": "Fighting Style",
+          "prerequisites": [
+            "Fighting Style feature"
+          ],
+          "description": "Cuando tirás daño con un arma cuerpo a cuerpo empuñada con dos manos, podés tratar un 1 o 2 en cualquier dado de daño como un 3. El arma debe tener Two-Handed o Versatile."
+        },
+        {
+          "id": "twoWeaponFighting",
+          "name": "Two-Weapon Fighting",
+          "category": "Fighting Style",
+          "prerequisites": [
+            "Fighting Style feature"
+          ],
+          "description": "Cuando realizás el ataque adicional por usar un arma con Light, podés sumar tu modificador de característica al daño si todavía no lo sumás."
+        }
+      ]
+    },
+    "druidCantrips": {
+      "type": "spell",
+      "spellLevel": 0,
+      "spellList": "druid",
+      "description": "Cantrips de la lista de Druid 2024, usados también por la opción Druidic Warrior del Ranger.",
+      "items": [
+        {
+          "id": "druidcraft",
+          "name": "Druidcraft",
+          "school": "Transmutation",
+          "description": "Manifestás pequeños efectos mágicos relacionados con la naturaleza y el clima."
+        },
+        {
+          "id": "elementalism",
+          "name": "Elementalism",
+          "school": "Transmutation",
+          "description": "Manipulás manifestaciones elementales menores."
+        },
+        {
+          "id": "guidance",
+          "name": "Guidance",
+          "school": "Divination",
+          "concentration": true,
+          "description": "Concentrás magia en una criatura para ayudarla en una prueba de característica."
+        },
+        {
+          "id": "mending",
+          "name": "Mending",
+          "school": "Transmutation",
+          "description": "Reparás una rotura o desgarro en un objeto."
+        },
+        {
+          "id": "message",
+          "name": "Message",
+          "school": "Transmutation",
+          "description": "Susurrás un mensaje a una criatura y recibís una respuesta breve."
+        },
+        {
+          "id": "poisonSpray",
+          "name": "Poison Spray",
+          "school": "Necromancy",
+          "description": "Proyectás energía tóxica contra una criatura."
+        },
+        {
+          "id": "produceFlame",
+          "name": "Produce Flame",
+          "school": "Conjuration",
+          "description": "Creás una llama en tu mano que ilumina y puede usarse para atacar."
+        },
+        {
+          "id": "resistance",
+          "name": "Resistance",
+          "school": "Abjuration",
+          "concentration": true,
+          "description": "Protegés a una criatura y la ayudás a resistir un peligro."
+        },
+        {
+          "id": "shillelagh",
+          "name": "Shillelagh",
+          "school": "Transmutation",
+          "description": "Imbuís un bastón o garrote con poder natural para mejorar sus ataques."
+        },
+        {
+          "id": "spareTheDying",
+          "name": "Spare the Dying",
+          "school": "Necromancy",
+          "description": "Estabilizás a una criatura que tiene 0 puntos de golpe."
+        },
+        {
+          "id": "starryWisp",
+          "name": "Starry Wisp",
+          "school": "Evocation",
+          "description": "Lanzás una chispa de luz estelar que daña y revela la posición del objetivo."
+        },
+        {
+          "id": "thornWhip",
+          "name": "Thorn Whip",
+          "school": "Transmutation",
+          "description": "Atacás con una enredadera espinosa que puede acercar al objetivo."
+        },
+        {
+          "id": "thunderclap",
+          "name": "Thunderclap",
+          "school": "Evocation",
+          "description": "Generás un estallido de trueno alrededor tuyo que puede dañar a criaturas cercanas."
+        }
+      ]
+    },
+    "metamagicOptions": {
+      "type": "metamagic",
+      "description": "Opciones de Metamagic disponibles para Sorcerer. El coste se paga en Sorcery Points.",
+      "items": [
+        {
+          "id": "carefulSpell",
+          "name": "Careful Spell",
+          "costSorceryPoints": 1,
+          "description": "Al lanzar un conjuro que fuerza salvaciones, protegés a una cantidad limitada de criaturas elegidas para que superen automáticamente la salvación y eviten el daño de una salvación exitosa."
+        },
+        {
+          "id": "distantSpell",
+          "name": "Distant Spell",
+          "costSorceryPoints": 1,
+          "description": "Duplicás el alcance de un conjuro con alcance de al menos 5 pies, o convertís Touch en 30 pies."
+        },
+        {
+          "id": "empoweredSpell",
+          "name": "Empowered Spell",
+          "costSorceryPoints": 1,
+          "description": "Cuando tirás el daño de un conjuro, podés volver a tirar una cantidad limitada de dados de daño y usar los nuevos resultados."
+        },
+        {
+          "id": "extendedSpell",
+          "name": "Extended Spell",
+          "costSorceryPoints": 1,
+          "description": "Duplicás la duración de un conjuro con duración de al menos 1 minuto, hasta un máximo de 24 horas; también podés mejorar ciertas tiradas para mantener Concentration."
+        },
+        {
+          "id": "heightenedSpell",
+          "name": "Heightened Spell",
+          "costSorceryPoints": 2,
+          "description": "Imponés desventaja a una criatura en su primera tirada de salvación contra el conjuro que lanzás."
+        },
+        {
+          "id": "quickenedSpell",
+          "name": "Quickened Spell",
+          "costSorceryPoints": 2,
+          "description": "Reducís el tiempo de lanzamiento de un conjuro con acción a una Bonus Action."
+        },
+        {
+          "id": "seekingSpell",
+          "name": "Seeking Spell",
+          "costSorceryPoints": 1,
+          "description": "Si fallás una tirada de ataque de conjuro, podés repetirla contra el mismo objetivo."
+        },
+        {
+          "id": "subtleSpell",
+          "name": "Subtle Spell",
+          "costSorceryPoints": 1,
+          "description": "Lanzás un conjuro sin componentes verbales, somáticos ni materiales, salvo los que tengan coste o se consuman."
+        },
+        {
+          "id": "transmutedSpell",
+          "name": "Transmuted Spell",
+          "costSorceryPoints": 1,
+          "description": "Al lanzar un conjuro que inflige uno de los tipos de daño admitidos, cambiás ese daño por otro tipo permitido."
+        },
+        {
+          "id": "twinnedSpell",
+          "name": "Twinned Spell",
+          "costSorceryPoints": 1,
+          "description": "Cuando lanzás un conjuro que puede elegirse con un nivel superior para afectar a otra criatura, aumentás en uno el nivel efectivo del conjuro sin gastar un espacio adicional."
+        }
+      ]
+    },
+    "eldritchInvocations": {
+      "type": "invocation",
+      "description": "Invocaciones sobrenaturales de Warlock 2024. Los requisitos se expresan como metadatos para validación.",
+      "items": [
+        {
+          "id": "agonizingBlast",
+          "name": "Agonizing Blast",
+          "prerequisites": {
+            "warlockLevel": 2,
+            "condition": "Conocer un cantrip de Warlock que inflija daño"
+          },
+          "repeatable": true,
+          "description": "Elegís un cantrip de Warlock que inflija daño y sumás tu modificador de Carisma a sus tiradas de daño."
+        },
+        {
+          "id": "armorOfShadows",
+          "name": "Armor of Shadows",
+          "prerequisites": {},
+          "description": "Podés lanzar Mage Armor sobre vos mismo sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "ascendantStep",
+          "name": "Ascendant Step",
+          "prerequisites": {
+            "warlockLevel": 5
+          },
+          "description": "Podés lanzar Levitate sobre vos mismo sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "devilsSight",
+          "name": "Devil's Sight",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "description": "Ves normalmente en luz tenue y oscuridad, mágicas o no, hasta 120 pies."
+        },
+        {
+          "id": "devouringBlade",
+          "name": "Devouring Blade",
+          "prerequisites": {
+            "warlockLevel": 12,
+            "invocations": [
+              "thirstingBlade"
+            ]
+          },
+          "description": "Thirsting Blade te permite realizar dos ataques adicionales con tu arma del pacto en lugar de uno."
+        },
+        {
+          "id": "eldritchMind",
+          "name": "Eldritch Mind",
+          "prerequisites": {},
+          "description": "Tenés ventaja en las salvaciones de Constitución que hacés para mantener Concentration."
+        },
+        {
+          "id": "eldritchSmite",
+          "name": "Eldritch Smite",
+          "prerequisites": {
+            "warlockLevel": 5,
+            "invocations": [
+              "pactOfTheBlade"
+            ]
+          },
+          "description": "Una vez por turno al impactar con tu arma del pacto, podés gastar un espacio de Pact Magic para infligir daño de fuerza adicional y derribar a un objetivo Grande o menor."
+        },
+        {
+          "id": "eldritchSpear",
+          "name": "Eldritch Spear",
+          "prerequisites": {
+            "warlockLevel": 2,
+            "condition": "Conocer un cantrip de Warlock que inflija daño y tenga alcance de 10 pies o más"
+          },
+          "repeatable": true,
+          "description": "Elegís un cantrip de Warlock que inflija daño y aumentás su alcance según tu nivel de Warlock."
+        },
+        {
+          "id": "fiendishVigor",
+          "name": "Fiendish Vigor",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "description": "Podés lanzar False Life sobre vos mismo sin gastar un espacio y obtenés el máximo de puntos de golpe temporales del dado."
+        },
+        {
+          "id": "gazeOfTwoMinds",
+          "name": "Gaze of Two Minds",
+          "prerequisites": {
+            "warlockLevel": 5
+          },
+          "description": "Tocás a una criatura voluntaria y percibís a través de sus sentidos; podés mantener el vínculo y lanzar conjuros desde tu espacio o el suyo bajo ciertas condiciones."
+        },
+        {
+          "id": "giftOfTheDepths",
+          "name": "Gift of the Depths",
+          "prerequisites": {
+            "warlockLevel": 5
+          },
+          "description": "Podés respirar bajo el agua, obtenés velocidad de nado igual a tu velocidad y podés lanzar Water Breathing una vez por descanso largo sin gastar espacio."
+        },
+        {
+          "id": "giftOfTheProtectors",
+          "name": "Gift of the Protectors",
+          "prerequisites": {
+            "warlockLevel": 9,
+            "invocations": [
+              "pactOfTheTome"
+            ]
+          },
+          "description": "Tu Book of Shadows puede registrar nombres; una criatura registrada que caiga a 0 PG sin morir instantáneamente queda en 1 PG. Se reactiva tras un descanso largo."
+        },
+        {
+          "id": "investmentOfTheChainMaster",
+          "name": "Investment of the Chain Master",
+          "prerequisites": {
+            "warlockLevel": 5,
+            "invocations": [
+              "pactOfTheChain"
+            ]
+          },
+          "description": "Mejorás a tu familiar: puede obtener vuelo o nado, atacar con tu Bonus Action, usar tu CD de conjuros y recibir resistencia al daño mediante tu reacción."
+        },
+        {
+          "id": "lessonsOfTheFirstOnes",
+          "name": "Lessons of the First Ones",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "repeatable": true,
+          "description": "Obtenés una dote de origen a elección. Podés elegir esta invocación nuevamente, seleccionando una dote de origen diferente."
+        },
+        {
+          "id": "lifedrinker",
+          "name": "Lifedrinker",
+          "prerequisites": {
+            "warlockLevel": 9,
+            "invocations": [
+              "pactOfTheBlade"
+            ]
+          },
+          "description": "Una vez por turno al impactar con tu arma del pacto, infligís daño necrótico, psíquico o radiante adicional y podés gastar un Dado de Golpe para recuperar PG."
+        },
+        {
+          "id": "maskOfManyFaces",
+          "name": "Mask of Many Faces",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "description": "Podés lanzar Disguise Self sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "masterOfMyriadForms",
+          "name": "Master of Myriad Forms",
+          "prerequisites": {
+            "warlockLevel": 5
+          },
+          "description": "Podés lanzar Alter Self sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "mistyVisions",
+          "name": "Misty Visions",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "description": "Podés lanzar Silent Image sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "oneWithShadows",
+          "name": "One with Shadows",
+          "prerequisites": {
+            "warlockLevel": 5
+          },
+          "description": "Mientras estés en luz tenue u oscuridad, podés lanzar Invisibility sobre vos mismo sin gastar un espacio."
+        },
+        {
+          "id": "otherworldlyLeap",
+          "name": "Otherworldly Leap",
+          "prerequisites": {
+            "warlockLevel": 2
+          },
+          "description": "Podés lanzar Jump sobre vos mismo sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "pactOfTheBlade",
+          "name": "Pact of the Blade",
+          "prerequisites": {},
+          "description": "Conjurás o vinculás un arma cuerpo a cuerpo; sos competente con ella, podés usar Carisma para ataque y daño y elegir entre daño normal, necrótico, psíquico o radiante."
+        },
+        {
+          "id": "pactOfTheChain",
+          "name": "Pact of the Chain",
+          "prerequisites": {},
+          "description": "Aprendés Find Familiar y podés lanzarlo sin espacio; además, podés elegir formas especiales y permitir que tu familiar ataque sacrificando uno de tus ataques."
+        },
+        {
+          "id": "pactOfTheTome",
+          "name": "Pact of the Tome",
+          "prerequisites": {},
+          "description": "Conjurás un Book of Shadows que te permite elegir tres cantrips y dos conjuros de nivel 1 con la etiqueta Ritual de cualquier lista; quedan preparados como conjuros de Warlock mientras tengas el libro."
+        },
+        {
+          "id": "repellingBlast",
+          "name": "Repelling Blast",
+          "prerequisites": {
+            "warlockLevel": 2,
+            "condition": "Conocer un cantrip de Warlock que inflija daño mediante una tirada de ataque"
+          },
+          "repeatable": true,
+          "description": "Elegís un cantrip de Warlock que requiera una tirada de ataque; al impactar a una criatura Grande o menor, podés empujarla hasta 10 pies. Cada elección debe aplicarse a un cantrip diferente."
+        },
+        {
+          "id": "thirstingBlade",
+          "name": "Thirsting Blade",
+          "prerequisites": {
+            "warlockLevel": 5,
+            "invocations": [
+              "pactOfTheBlade"
+            ]
+          },
+          "description": "Obtenés Extra Attack, pero solo para tu arma del pacto."
+        },
+        {
+          "id": "visionsOfDistantRealms",
+          "name": "Visions of Distant Realms",
+          "prerequisites": {
+            "warlockLevel": 9
+          },
+          "description": "Podés lanzar Arcane Eye sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "whispersOfTheGrave",
+          "name": "Whispers of the Grave",
+          "prerequisites": {
+            "warlockLevel": 7
+          },
+          "description": "Podés lanzar Speak with Dead sin gastar un espacio de conjuro."
+        },
+        {
+          "id": "witchSight",
+          "name": "Witch Sight",
+          "prerequisites": {
+            "warlockLevel": 15
+          },
+          "description": "Obtenés Truesight con un alcance de 30 pies."
+        }
+      ]
+    }
+  }
+}
