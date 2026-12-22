@@ -621,7 +621,7 @@
       "school": "enchantment",
       "description": "Atacas la mente de una criatura que puedas ver dentro del alcance. El objetivo hace una tirada de salvación de Inteligencia.",
       "range": {
-        "text": "l SO feet"
+        "text": "150 feet"
       },
       "castingTime": "Action",
       "duration": {
@@ -1198,7 +1198,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "a diamond worth l,000+ GP, which the spell consumes, and a sealable vessel worth 2,000+ GP that is large enough to hold the creature being cloned"
+        "materialDescription": "a diamond worth 1,000+ GP, which the spell consumes, and a sealable vessel worth 2,000+ GP that is large enough to hold the creature being cloned"
       },
       "ritual": false,
       "classes": [
@@ -1548,7 +1548,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "a Melee or Ranged weapon worth at least l CP"
+        "materialDescription": "a Melee or Ranged weapon worth at least 1 CP"
       },
       "ritual": false,
       "classes": [
@@ -1640,7 +1640,7 @@
       "school": "conjuration",
       "description": "Blandes el arma utilizada para lanzar el conjuro y eliges un punto dentro del alcance. Cientos de duplicados espectrales del arma (o munición para el tipo de arma correspondiente) caen en una lluvia y luego desaparecen.",
       "range": {
-        "text": "l SO feet"
+        "text": "150 feet"
       },
       "castingTime": "Action",
       "duration": {
@@ -1651,7 +1651,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "a Melee or Ranged weapon worth at least l CP"
+        "materialDescription": "a Melee or Ranged weapon worth at least 1 CP"
       },
       "ritual": false,
       "classes": [
@@ -3284,7 +3284,7 @@
       },
       "castingTime": "1 minute",
       "duration": {
-        "text": "Concentration, up to l day",
+        "text": "Concentration, up to 1 day",
         "concentration": true
       },
       "components": {
@@ -3631,7 +3631,7 @@
       },
       "castingTime": "10 minutes",
       "duration": {
-        "text": "l day",
+        "text": "1 day",
         "concentration": false
       },
       "components": {
@@ -3653,7 +3653,7 @@
       "school": "evocation",
       "description": "Una prisión inmóvil e invisible con forma de cubo y compuesta de fuerza mágica surge en una zona de tu elección dentro del alcance. Puede ser una jaula o una caja de paredes sólidas, según desees.",
       "range": {
-        "text": "l 00 feet"
+        "text": "100 feet"
       },
       "castingTime": "Action",
       "duration": {
@@ -3664,7 +3664,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "ruby dust worth l ,500+ GP, which the spell consumes"
+        "materialDescription": "ruby dust worth 1,500+ GP, which the spell consumes"
       },
       "ritual": false,
       "classes": [
@@ -4180,7 +4180,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "l round",
+        "text": "1 round",
         "concentration": false
       },
       "components": {
@@ -4241,7 +4241,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "incense worth l ,000+ GP, which the spell consumes"
+        "materialDescription": "incense worth 1,000+ GP, which the spell consumes"
       },
       "ritual": false,
       "classes": [
@@ -4453,7 +4453,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "a gem-encrusted bowl worth l ,000+ GP, which the spell consumes"
+        "materialDescription": "a gem-encrusted bowl worth 1,000+ GP, which the spell consumes"
       },
       "ritual": false,
       "classes": [
@@ -5626,7 +5626,7 @@
       "school": "evocation",
       "description": "Unos orbes de fuego abrasador caen en picado en cuatro puntos del suelo distintos que puedas ver dentro del alcance. Todas las criaturas situadas en una esfera de 12 m de radio centrada en cada uno de esos puntos hacen una tirada de salvación de Destreza.",
       "range": {
-        "text": "l mile"
+        "text": "1 mile"
       },
       "castingTime": "Action",
       "duration": {
@@ -7966,8 +7966,8 @@
       "sourcePage": 319
     },
     {
-      "id": "steel-w-ind-strike",
-      "name": "Steel W Ind Strike",
+      "id": "steel-wind-strike",
+      "name": "Steel Wind Strike",
       "level": 5,
       "school": "conjuration",
       "description": "Blandes el arma utilizada al lanzar el conjuro y luego desapareces para golpear como el viento. Elige hasta cinco criaturas que puedas ver dentro del alcance.",
@@ -7983,7 +7983,7 @@
         "verbal": false,
         "somatic": true,
         "material": true,
-        "materialDescription": "a Melee weapon worth l+ SP"
+        "materialDescription": "a Melee weapon worth 1+ SP"
       },
       "ritual": false,
       "classes": [
@@ -8084,7 +8084,7 @@
       "school": "conjuration",
       "description": "Hasta que termine el conjuro, una nube de tormenta se forma centrada en un punto dentro del alcance y se extiende hasta un radio de 90 m. Todas las criaturas que estén debajo de ella cuando aparezca deberán superar una tirada de salvación de Constitución o sufrirán 2d6 de daño de trueno y tendrán el estado de ensordecidas hasta que el conjuro termine.",
       "range": {
-        "text": "l mile"
+        "text": "1 mile"
       },
       "castingTime": "Action",
       "duration": {
@@ -8395,7 +8395,7 @@
         "verbal": true,
         "somatic": true,
         "material": true,
-        "materialDescription": "a Quiver worth l+ GP"
+        "materialDescription": "a Quiver worth 1+ GP"
       },
       "ritual": false,
       "classes": [
@@ -8945,7 +8945,7 @@
         "verbal": false,
         "somatic": true,
         "material": true,
-        "materialDescription": "a weapon with which you have proficiency and that is worth l+ CP"
+        "materialDescription": "a weapon with which you have proficiency and that is worth 1+ CP"
       },
       "ritual": false,
       "classes": [
@@ -8963,7 +8963,7 @@
       "school": "conjuration",
       "description": "Un muro de agua surge de la nada en un punto de tu elección dentro del alcance. Puedes hacerlo de hasta 90 m de longitud, 90 m de alto y 15 m de grosor y durará hasta que termine el conjuro.",
       "range": {
-        "text": "l mile"
+        "text": "1 mile"
       },
       "castingTime": "1 minute",
       "duration": {
