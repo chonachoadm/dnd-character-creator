@@ -1307,6 +1307,22 @@ const getSpeciesOriginPicks = (type) => (getSpeciesConfig()?.choices ?? [])
     }))
     .filter(Boolean);
 
+// Habilidad de lanzamiento de cada conjuro concedido por una dote de origen (Magic Initiate)
+const ORIGIN_ABILITY_KEYS = { intelligence: 'int', wisdom: 'wis', charisma: 'cha' };
+const getSpeciesSpellAbilities = () => new Map((getSpeciesConfig()?.choices ?? [])
+    .filter((choice) => choice.id === 'originFeat')
+    .flatMap((choice) => getSpeciesChoiceValues(choice).flatMap((value) => {
+        const item = getCatalogItem(choice.catalog, getChoiceOptionId(value));
+        if (!item?.choices) return [];
+        const picksBySub = getOriginFeatPicks(item, value);
+        const abilityIndex = item.choices.findIndex((sub) => sub.type === 'ability');
+        const ability = ORIGIN_ABILITY_KEYS[picksBySub[abilityIndex]?.[0]];
+        if (!ability) return [];
+        return item.choices.flatMap((sub, subIndex) => (sub.type === 'spell' ? picksBySub[subIndex] : []))
+            .filter(Boolean)
+            .map((spellId) => [spellId, ability]);
+    })));
+
 const getSpeciesOriginItems = () => (getSpeciesConfig()?.choices ?? [])
     .filter((choice) => choice.id === 'originFeat')
     .flatMap((choice) => getSpeciesChoiceValues(choice).map((value) => getCatalogItem(choice.catalog, getChoiceOptionId(value))))
@@ -1808,10 +1824,8 @@ const prunePreparedSpells = () => {
 // Lista de ataques: armas del inventario y conjuros preparados que causan daño
 const attackList = document.getElementById('attack-list');
 
-const getSpellcastingMod = () => {
-    const ability = classes[classSelect.value]?.spellcastingAbility;
-    return ability ? calculateMod(characteristics[ability]) : 0;
-};
+const getSpellcastingMod = (ability = classes[classSelect.value]?.spellcastingAbility) =>
+    (ability ? calculateMod(characteristics[ability]) : 0);
 
 // Usa el dado del tramo de nivel más alto alcanzado por el personaje
 const getSpellDamageDice = (damage) => damage.scaling
@@ -1830,14 +1844,18 @@ const getAttackRows = () => {
         };
     });
 
-    const spellMod = getSpellcastingMod();
-    const spellAttackBonus = pb + spellMod;
+    const classSpellMod = getSpellcastingMod();
+    const speciesSpellAbilities = getSpeciesSpellAbilities();
     // Los conjuros concedidos por elecciones de clase también cuentan como ataques
     const attackSpellIds = [...new Set([...preparedSpells, ...getGrantedSpellIds()])];
     const spellRows = attackSpellIds
         .map((id) => spellsById[id])
         .filter((spell) => spell?.damage)
         .map((spell) => {
+            // Los conjuros de dotes de origen usan la habilidad elegida en la dote
+            const speciesAbility = speciesSpellAbilities.get(spell.id);
+            const spellMod = speciesAbility ? getSpellcastingMod(speciesAbility) : classSpellMod;
+            const spellAttackBonus = pb + spellMod;
             const { damage } = spell;
             const castingModifier = damage.castingModifier;
             const dice = getSpellDamageDice(damage);
