@@ -17,7 +17,7 @@
     <header class="container">
       <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item" role="presentation">
-          <button type="button" class="nav-link active" data-mode="edit">Modo edición</button>
+          <button type="button" class="nav-link active" data-mode="edit">Modo creación</button>
         </li>
         <li class="nav-item" role="presentation">
           <button type="button" class="nav-link" data-mode="play">Modo juego</button>
@@ -54,32 +54,37 @@
         <div class="col-md-4">
           <div class="form-label">Nivel</div>
           <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-secondary" id="level-down">Bajar nivel</button>
-            <button class="btn btn-secondary" id="level-up">Subir nivel</button>
+            <button class="btn btn-secondary edit-only" id="level-down">Bajar nivel</button>
+            <button class="btn btn-secondary edit-only" id="level-up">Subir nivel</button>
           </div>
         </div>
+      </section>
+
+      <section class="mt-4" data-play-tab="principal">
+        <h2 class="h4">Especie</h2>
+        <label for="species-select" class="form-label">Especie</label>
+        <select class="form-select" name="species-select" id="species-select"></select>
+        <div class="mt-3" id="species-choices"></div>
+        <div class="mt-3" id="species-details"></div>
       </section>
 
       <section class="mt-4" data-play-tab="dotes">
         <h2 class="h4">Elecciones de clase</h2>
         <p class="mb-2" id="class-choices-status"></p>
-        <div id="feat-choices-before"></div>
-
-        <section id="subclass-wrapper" class="mb-4 d-none">
-          <label for="subclass-select" class="form-label" id="subclass-label">Subclase</label>
-          <select class="form-select" name="subclass-select" id="subclass-select"></select>
-          <p class="form-text" id="subclass-status"></p>
-        </section>
-
-        <div id="feat-choices-after"></div>
         <div id="class-choices-list"></div>
       </section>
 
-      <div class="d-flex gap-2 mb-4">
-        <button class="btn btn-primary" id="export-character">Exportar personaje</button>
-        <button class="btn btn-outline-light" id="load-character">Cargar personaje</button>
-        <input type="file" id="character-file" accept=".json,application/json" class="d-none" />
+      <div data-play-tab="principal">
+        <section class="card mb-4 d-none" id="subclass-wrapper">
+          <div class="card-body">
+            <h2 class="h5 card-title">Subclase</h2>
+            <label for="subclass-select" class="visually-hidden" id="subclass-label">Subclase</label>
+            <select class="form-select" name="subclass-select" id="subclass-select"></select>
+            <p class="form-text mb-0" id="subclass-status"></p>
+          </div>
+        </section>
       </div>
+      <div id="feat-choices-after" data-play-tab="dotes"></div>
 
       <div class="d-flex gap-4 mb-4" data-play-tab="principal">
         <div id="pb-container"></div>
@@ -107,7 +112,7 @@
       <section class="mt-4" data-play-tab="inventario">
         <h2 class="h4">Inventario</h2>
         <div class="position-relative mb-3">
-          <input type="search" class="form-control" id="inventory-search" placeholder="Buscar arma..." autocomplete="off">
+          <input type="search" class="form-control edit-only" id="inventory-search" placeholder="Buscar arma..." autocomplete="off">
           <ul class="list-group position-absolute w-100 shadow-sm d-none inventory-suggestions" id="inventory-suggestions"></ul>
         </div>
         <table class="table align-middle">
@@ -117,7 +122,7 @@
               <th scope="col">Características</th>
               <th scope="col">Ataque</th>
               <th scope="col">Daño</th>
-              <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              <th scope="col" class="edit-only"><span class="visually-hidden">Acciones</span></th>
             </tr>
           </thead>
           <tbody id="inventory-list"></tbody>
@@ -128,7 +133,7 @@
         <h2 class="h4">Conjuros</h2>
         <p class="mb-2" id="spell-limits-status"></p>
         <div class="position-relative mb-3">
-          <input type="search" class="form-control" id="spell-search" placeholder="Buscar conjuro..." autocomplete="off">
+          <input type="search" class="form-control edit-only" id="spell-search" placeholder="Buscar conjuro..." autocomplete="off">
           <ul class="list-group position-absolute w-100 shadow-sm d-none inventory-suggestions" id="spell-suggestions"></ul>
         </div>
         <table class="table align-middle">
@@ -136,16 +141,22 @@
             <tr>
               <th scope="col">Conjuro</th>
               <th scope="col">Nivel</th>
-              <th scope="col"><span class="visually-hidden">Acciones</span></th>
+              <th scope="col" class="edit-only"><span class="visually-hidden">Acciones</span></th>
             </tr>
           </thead>
           <tbody id="spell-list"></tbody>
         </table>
       </section>
 
-      <section class="mt-4" data-play-tab="ataques">
+      <div class="d-flex gap-2 mb-4 edit-only">
+        <button class="btn btn-primary" id="export-character">Exportar personaje</button>
+        <button class="btn btn-outline-light" id="load-character">Cargar personaje</button>
+        <input type="file" id="character-file" accept=".json,application/json" class="d-none" />
+      </div>
+
+      <section class="mt-4 play-only" data-play-tab="ataques">
         <h2 class="h4">Ataques</h2>
-        <p class="mb-2 text-body-secondary">Armas del inventario y conjuros preparados que causan daño.</p>
+        <p class="mb-2 text-body-secondary">Armas del inventario y conjuros preparados o concedidos que causan daño.</p>
         <table class="table align-middle">
           <thead>
             <tr>

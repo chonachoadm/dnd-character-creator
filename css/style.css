@@ -12,15 +12,34 @@
     z-index: 10;
 }
 
+/* Modo juego: solo lectura. Los controles se ocultan y sus valores se muestran como texto */
+.play-value {
+    display: none;
+}
+
+body.play-mode .play-value {
+    display: block;
+}
+
+body.play-mode main select,
+body.play-mode main input[type="text"] {
+    display: none !important;
+}
+
+body.play-mode .edit-only {
+    display: none !important;
+}
+
+body:not(.play-mode) .play-only {
+    display: none !important;
+}
+
 .table tr.inventory-proficient > td {
     color: #b8860b;
 }
 
 [data-bs-theme="dark"] .table tr.inventory-proficient > td {
     color: #ffc107;
-}
-
-    transition: border-color 0.15s;
 }
 
 .skill-item:not(.skill-item-unavailable) {
@@ -30,5 +49,10 @@
 .skill-item.skill-item-unavailable {
     cursor: default;
     color: var(--bs-secondary-color);
+    font-style: italic;
+}
+
+.skill-item.skill-item-species {
+    color: #d08c00 !important;
     font-style: italic;
 }

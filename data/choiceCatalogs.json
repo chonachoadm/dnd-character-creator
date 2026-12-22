@@ -53,6 +53,189 @@
         }
       ]
     },
+    "humanOriginFeat": {
+      "type": "feat",
+      "category": "Origin",
+      "description": "Los humanos obtienen una dote de origen adicional a elección, además de la otorgada por su trasfondo.",
+      "choose": 1,
+      "repeatable": false,
+      "prerequisites": [],
+      "items": [
+        {
+          "id": "alert",
+          "name": "Alert",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Sumás tu bonificador de competencia a las tiradas de iniciativa. Inmediatamente después de tirar iniciativa, podés intercambiar tu resultado con el de un aliado voluntario del mismo combate, siempre que ninguno esté incapacitado."
+        },
+        {
+          "id": "crafter",
+          "name": "Crafter",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Obtenés competencia con tres herramientas de artesano diferentes a elección. Al comprar objetos no mágicos recibís un descuento del 20%. Al terminar un descanso largo podés fabricar un objeto de la tabla Fast Crafting si tenés las herramientas correspondientes y competencia con ellas. El objeto dura hasta tu próximo descanso largo.",
+          "choices": [
+            {
+              "id": "artisanTools",
+              "type": "tool",
+              "catalog": "artisanTools",
+              "choose": 3,
+              "description": "Elegí tres tipos diferentes de herramientas de artesano."
+            }
+          ]
+        },
+        {
+          "id": "healer",
+          "name": "Healer",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Podés utilizar un uso de un Healer's Kit para atender a una criatura a 1,5 m o menos. La criatura puede gastar uno de sus dados de golpe y recuperar una cantidad de puntos de golpe igual al resultado del dado más tu bonificador de competencia. Además, cuando tirás dados para determinar los puntos de golpe que recuperás mediante este dote o un conjuro, podés repetir cualquier dado que obtenga un 1, debiendo utilizar el nuevo resultado."
+        },
+        {
+          "id": "lucky",
+          "name": "Lucky",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Obtenés una cantidad de puntos de suerte igual a tu bonificador de competencia, que recuperás al terminar un descanso largo. Podés gastar un punto para obtener ventaja en una tirada de d20 propia o imponer desventaja en una tirada de ataque realizada contra vos."
+        },
+        {
+          "id": "magic-initiate",
+          "name": "Magic Initiate",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Aprendés dos trucos y preparás un conjuro de nivel 1 de la lista de conjuros de Clérigo, Druida o Mago. Podés lanzar el conjuro de nivel 1 una vez sin gastar un espacio de conjuro y recuperás esa capacidad al terminar un descanso largo. También podés lanzarlo utilizando espacios de conjuro. Elegís Inteligencia, Sabiduría o Carisma como característica para lanzar estos conjuros, según la lista seleccionada.",
+          "choices": [
+            {
+              "id": "spellList",
+              "type": "spellList",
+              "choose": 1,
+              "options": [
+                "cleric",
+                "druid",
+                "wizard"
+              ]
+            },
+            {
+              "id": "cantrips",
+              "type": "spell",
+              "choose": 2,
+              "level": 0,
+              "description": "Elegí dos trucos de la lista seleccionada."
+            },
+            {
+              "id": "level1Spell",
+              "type": "spell",
+              "choose": 1,
+              "level": 1,
+              "description": "Elegí un conjuro de nivel 1 de la misma lista."
+            },
+            {
+              "id": "spellcastingAbility",
+              "type": "ability",
+              "choose": 1,
+              "options": [
+                "intelligence",
+                "wisdom",
+                "charisma"
+              ]
+            }
+          ],
+          "repeatable": true
+        },
+        {
+          "id": "musician",
+          "name": "Musician",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Obtenés competencia con tres instrumentos musicales a elección. Al terminar un descanso corto o largo, podés interpretar una canción con un instrumento que domines y otorgar Inspiración Heroica a una cantidad de aliados que puedan escucharte igual a tu bonificador de competencia.",
+          "choices": [
+            {
+              "id": "musicalInstruments",
+              "type": "tool",
+              "catalog": "musicalInstruments",
+              "choose": 3,
+              "description": "Elegí tres instrumentos musicales diferentes."
+            }
+          ]
+        },
+        {
+          "id": "savage-attacker",
+          "name": "Savage Attacker",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Una vez por turno, cuando impactás a un objetivo con un arma, podés tirar dos veces los dados de daño del arma y utilizar cualquiera de los dos resultados."
+        },
+        {
+          "id": "skilled",
+          "name": "Skilled",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Obtenés competencia en tres habilidades o herramientas a elección. Podés elegir este dote más de una vez.",
+          "choices": [
+            {
+              "id": "proficiencies",
+              "type": "proficiency",
+              "choose": 3,
+              "description": "Elegí cualquier combinación de habilidades y herramientas."
+            }
+          ],
+          "repeatable": true
+        },
+        {
+          "id": "tavern-brawler",
+          "name": "Tavern Brawler",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Tus ataques sin armas pueden infligir 1d4 más tu modificador de Fuerza de daño contundente. Cuando tirás un dado de daño de un ataque sin armas y obtenés un 1, podés repetirlo y debés utilizar el nuevo resultado. Además, cuando impactás con un ataque sin armas, podés empujar al objetivo hasta 1,5 m. Obtenés competencia con armas improvisadas."
+        },
+        {
+          "id": "tough",
+          "name": "Tough",
+          "category": "Origin",
+          "prerequisites": [],
+          "description": "Tus puntos de golpe máximos aumentan en una cantidad igual al doble de tu nivel de personaje cuando obtenés este dote. Cada vez que subís de nivel después de eso, tus puntos de golpe máximos aumentan en 2 adicionales."
+        }
+      ]
+    },
+    "artisanTools": {
+      "type": "tool",
+      "description": "Herramientas de artesano del Player's Handbook 2024, usadas por la dote Crafter.",
+      "items": [
+        { "id": "alchemistsSupplies", "name": "Alchemist's Supplies" },
+        { "id": "brewersSupplies", "name": "Brewer's Supplies" },
+        { "id": "calligraphersSupplies", "name": "Calligrapher's Supplies" },
+        { "id": "carpentersTools", "name": "Carpenter's Tools" },
+        { "id": "cartographersTools", "name": "Cartographer's Tools" },
+        { "id": "cobblersTools", "name": "Cobbler's Tools" },
+        { "id": "cooksUtensils", "name": "Cook's Utensils" },
+        { "id": "glassblowersTools", "name": "Glassblower's Tools" },
+        { "id": "jewelersTools", "name": "Jeweler's Tools" },
+        { "id": "leatherworkersTools", "name": "Leatherworker's Tools" },
+        { "id": "masonsTools", "name": "Mason's Tools" },
+        { "id": "paintersSupplies", "name": "Painter's Supplies" },
+        { "id": "pottersTools", "name": "Potter's Tools" },
+        { "id": "smithsTools", "name": "Smith's Tools" },
+        { "id": "tinkersTools", "name": "Tinker's Tools" },
+        { "id": "weaversTools", "name": "Weaver's Tools" },
+        { "id": "woodcarversTools", "name": "Woodcarver's Tools" }
+      ]
+    },
+    "musicalInstruments": {
+      "type": "tool",
+      "description": "Instrumentos musicales del Player's Handbook 2024, usados por la dote Musician.",
+      "items": [
+        { "id": "bagpipes", "name": "Bagpipes" },
+        { "id": "drum", "name": "Drum" },
+        { "id": "dulcimer", "name": "Dulcimer" },
+        { "id": "flute", "name": "Flute" },
+        { "id": "horn", "name": "Horn" },
+        { "id": "lute", "name": "Lute" },
+        { "id": "lyre", "name": "Lyre" },
+        { "id": "panFlute", "name": "Pan Flute" },
+        { "id": "shawm", "name": "Shawm" },
+        { "id": "viol", "name": "Viol" }
+      ]
+    },
     "druidCantrips": {
       "type": "spell",
       "spellLevel": 0,

@@ -1,0 +1,398 @@
+{
+  "source": "D&D 5e Player’s Handbook 2024; Player’s Handbook 2014 for Half-Elf and Half-Orc",
+  "edition": "2024 with legacy species",
+  "species": [
+    {
+      "id": "aasimar",
+      "name": "Aasimar",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": [
+        "Small",
+        "Medium"
+      ],
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Celestial Resistance: Resistencia al daño necrótico y radiante.",
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Healing Hands: Acción mágica para curar una cantidad de PG igual a una tirada de d4 por bonificador de competencia; recupera el uso con descanso largo.",
+        "Light Bearer: Conocés el truco Light; Carisma es tu aptitud mágica.",
+        "Celestial Revelation: Desde nivel 3, transformación de 1 minuto; una vez por turno agregás daño radiante o necrótico igual a tu bonificador de competencia."
+      ],
+      "choices": [
+        {
+          "id": "size",
+          "choose": 1,
+          "options": [
+            "Small",
+            "Medium"
+          ]
+        },
+        {
+          "id": "celestialRevelation",
+          "choose": 1,
+          "options": [
+            "Heavenly Wings",
+            "Inner Radiance",
+            "Necrotic Shroud"
+          ],
+          "level": 3
+        }
+      ],
+      "description": "Mortales con una chispa de los Planos Superiores en el alma. Su herencia celestial puede manifestarse en rasgos luminosos, halos o tonos de piel sobrenaturales."
+    },
+    {
+      "id": "dragonborn",
+      "name": "Dragonborn",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Draconic Ancestry: Elegís un linaje de dragón que determina el tipo de daño.",
+        "Breath Weapon: Reemplazás un ataque de la acción Atacar por un aliento en cono de 15 pies o línea de 30 por 5 pies; salvación de Destreza, daño 1d10 que aumenta en niveles 5, 11 y 17; usos iguales al bonificador de competencia por descanso largo.",
+        "Damage Resistance: Resistencia al daño del linaje.",
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Draconic Flight: Desde nivel 5, alas espectrales y velocidad de vuelo igual a tu velocidad durante 10 minutos, una vez por descanso largo."
+      ],
+      "choices": [
+        {
+          "id": "draconicAncestry",
+          "choose": 1,
+          "options": [
+            "Black (Acid)",
+            "Blue (Lightning)",
+            "Brass (Fire)",
+            "Bronze (Lightning)",
+            "Copper (Acid)",
+            "Gold (Fire)",
+            "Green (Poison)",
+            "Red (Fire)",
+            "Silver (Cold)",
+            "White (Cold)"
+          ]
+        },
+        {
+          "id": "breathShape",
+          "choose": 1,
+          "options": [
+            "15-foot Cone",
+            "30-foot Line"
+          ]
+        }
+      ],
+      "description": "Humanoides de aspecto dracónico, descendientes de dragones cromáticos o metálicos. Su linaje determina su aliento y resistencia."
+    },
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 120 pies.",
+        "Dwarven Resilience: Resistencia al daño de veneno y ventaja para evitar o terminar el estado Envenenado.",
+        "Dwarven Toughness: Tus PG máximos aumentan en 1 y vuelven a aumentar en 1 por cada nivel que ganes.",
+        "Stonecunning: Como acción adicional obtenés sentido de las vibraciones a 60 pies durante 10 minutos si estás en contacto con piedra; usos iguales al bonificador de competencia por descanso largo."
+      ],
+      "choices": [],
+      "description": "Pueblo robusto y resistente, asociado tradicionalmente con la piedra, los metales y las fortalezas subterráneas."
+    },
+    {
+      "id": "elf",
+      "name": "Elf",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Elven Lineage: Obtenés los beneficios de un linaje élfico y conjuros adicionales a niveles 3 y 5; elegís Inteligencia, Sabiduría o Carisma como aptitud mágica.",
+        "Fey Ancestry: Ventaja para evitar o terminar el estado Hechizado.",
+        "Keen Senses: Competencia en una habilidad entre Perspicacia, Percepción o Supervivencia.",
+        "Trance: No necesitás dormir; podés completar un descanso largo en 4 horas de meditación."
+      ],
+      "choices": [
+        {
+          "id": "elvenLineage",
+          "choose": 1,
+          "options": [
+            "Drow",
+            "High Elf",
+            "Wood Elf"
+          ]
+        },
+        {
+          "id": "spellcastingAbility",
+          "choose": 1,
+          "options": [
+            "Intelligence",
+            "Wisdom",
+            "Charisma"
+          ]
+        },
+        {
+          "id": "keenSenses",
+          "choose": 1,
+          "options": [
+            "Insight",
+            "Perception",
+            "Survival"
+          ]
+        }
+      ],
+      "description": "Seres longevos de orejas puntiagudas, vinculados a la magia feérica. Su linaje refleja la influencia de distintos entornos y planos."
+    },
+    {
+      "id": "gnome",
+      "name": "Gnome",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Small",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Gnomish Cunning: Ventaja en salvaciones de Inteligencia, Sabiduría y Carisma.",
+        "Gnomish Lineage: Obtenés magia según tu linaje; elegís Inteligencia, Sabiduría o Carisma como aptitud mágica."
+      ],
+      "choices": [
+        {
+          "id": "gnomishLineage",
+          "choose": 1,
+          "options": [
+            "Forest Gnome",
+            "Rock Gnome"
+          ]
+        },
+        {
+          "id": "spellcastingAbility",
+          "choose": 1,
+          "options": [
+            "Intelligence",
+            "Wisdom",
+            "Charisma"
+          ]
+        }
+      ],
+      "description": "Pueblo pequeño, ingenioso y mágico, conocido por su curiosidad, creatividad y afinidad con la ilusión o la invención."
+    },
+    {
+      "id": "goliath",
+      "name": "Goliath",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 35
+      },
+      "feats": [
+        "Giant Ancestry: Elegís un don gigante y podés usarlo un número de veces igual a tu bonificador de competencia por descanso largo.",
+        "Large Form: Desde nivel 5 podés aumentar tu tamaño a Grande durante 10 minutos; ventaja en pruebas de Fuerza y +10 pies de velocidad.",
+        "Powerful Build: Ventaja para terminar el estado Agarrado y contás como una talla más al calcular capacidad de carga."
+      ],
+      "choices": [
+        {
+          "id": "giantAncestry",
+          "choose": 1,
+          "options": [
+            "Cloud Giant: teleport 30 ft",
+            "Fire Giant: +1d10 fire damage",
+            "Frost Giant: +1d6 cold damage and reduce speed",
+            "Hill Giant: knock Large or smaller Prone",
+            "Stone Giant: reaction reduce damage by 1d12 + CON",
+            "Storm Giant: reaction deal 1d8 thunder damage"
+          ]
+        }
+      ],
+      "description": "Descendientes de gigantes, de gran altura y constitución. Su ascendencia se manifiesta en dones sobrenaturales relacionados con distintos linajes gigantes."
+    },
+    {
+      "id": "halfling",
+      "name": "Halfling",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Small",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Brave: Ventaja para evitar o terminar el estado Asustado.",
+        "Halfling Nimbleness: Podés atravesar el espacio de criaturas de una talla mayor, sin terminar allí tu movimiento.",
+        "Luck: Cuando sacás 1 en el d20 de una prueba D20, podés repetirlo y debés usar el nuevo resultado.",
+        "Naturally Stealthy: Podés Esconderte cuando solo estás oculto por una criatura al menos una talla mayor."
+      ],
+      "choices": [],
+      "description": "Pueblo pequeño y sociable, a menudo ligado a comunidades hogareñas, aunque muchos halflings tienen un espíritu valiente y aventurero."
+    },
+    {
+      "id": "human",
+      "name": "Human",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Resourceful: Obtenés Inspiración Heroica al terminar un descanso largo.",
+        "Skillful: Competencia en una habilidad a elección.",
+        "Versatile: Obtenés una dote de origen a elección."
+      ],
+      "choices": [
+        {
+          "id": "skillProficiency",
+          "choose": 1,
+          "catalog": "skills"
+        },
+        {
+          "id": "originFeat",
+          "choose": 1,
+          "catalog": "humanOriginFeat"
+        }
+      ],
+      "description": "Humanos diversos y ambiciosos, extendidos por el multiverso y reconocidos por su adaptabilidad y capacidad para perseguir grandes objetivos."
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Adrenaline Rush: Como acción adicional podés correr y obtener PG temporales; usos iguales al bonificador de competencia por descanso largo.",
+        "Darkvision: Tenés visión en la oscuridad con un rango de 120 pies.",
+        "Relentless Endurance: Cuando quedás en 0 PG sin morir instantáneamente, quedás en 1 PG; una vez por descanso largo."
+      ],
+      "choices": [],
+      "description": "Humanoides de gran fuerza y resistencia, con una presencia imponente y una determinación difícil de quebrar."
+    },
+    {
+      "id": "tiefling",
+      "name": "Tiefling",
+      "sourceEdition": "2024",
+      "compatibleWith": [
+        "2024"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Otherworldly Presence: Conocés Thaumaturgy.",
+        "Fiendish Legacy: Elegís un legado que otorga resistencia y conjuros a niveles 1, 3 y 5; elegís Inteligencia, Sabiduría o Carisma como aptitud mágica."
+      ],
+      "choices": [
+        {
+          "id": "fiendishLegacy",
+          "choose": 1,
+          "options": [
+            "Abyssal",
+            "Chthonic",
+            "Infernal"
+          ]
+        },
+        {
+          "id": "spellcastingAbility",
+          "choose": 1,
+          "options": [
+            "Intelligence",
+            "Wisdom",
+            "Charisma"
+          ]
+        }
+      ],
+      "description": "Humanoides cuya herencia está vinculada a los Planos Inferiores. Su legado infernal o extraplanar se manifiesta en rasgos físicos y magia innata."
+    },
+    {
+      "id": "half-elf",
+      "name": "Half-Elf",
+      "sourceEdition": "2014",
+      "compatibleWith": [
+        "2014"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Fey Ancestry: Ventaja en salvaciones contra el estado Hechizado; la magia no puede dormirte.",
+        "Skill Versatility: Competencia en dos habilidades a elección."
+      ],
+      "choices": [
+        {
+          "id": "skillProficiencies",
+          "choose": 2,
+          "catalog": "skills",
+          "unique": true
+        }
+      ],
+      "description": "Personas de ascendencia humana y élfica que a menudo viven entre dos culturas. Combinan adaptabilidad humana con sentidos y herencia feérica."
+    },
+    {
+      "id": "half-orc",
+      "name": "Half-Orc",
+      "sourceEdition": "2014",
+      "compatibleWith": [
+        "2014"
+      ],
+      "creatureType": "Humanoid",
+      "size": "Medium",
+      "speed": {
+        "walk": 30
+      },
+      "feats": [
+        "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
+        "Menacing: Competencia en Intimidación.",
+        "Relentless Endurance: Cuando quedás en 0 PG sin morir instantáneamente, quedás en 1 PG; una vez por descanso largo.",
+        "Savage Attacks: Al lograr un crítico con un ataque de arma cuerpo a cuerpo, tirás un dado de daño del arma adicional y lo sumás al daño extra del crítico."
+      ],
+      "choices": [],
+      "description": "Personas de ascendencia humana y orca, habitualmente de gran tamaño y fuerza. Suelen apoyarse en su resistencia, determinación y capacidad para imponerse."
+    }
+  ]
+}
