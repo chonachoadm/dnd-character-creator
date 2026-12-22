@@ -12,28 +12,6 @@
     z-index: 10;
 }
 
-/* Modo juego: solo lectura. Los controles se ocultan y sus valores se muestran como texto */
-.play-value {
-    display: none;
-}
-
-body.play-mode .play-value {
-    display: block;
-}
-
-body.play-mode main select,
-body.play-mode main input[type="text"] {
-    display: none !important;
-}
-
-body.play-mode .edit-only {
-    display: none !important;
-}
-
-body:not(.play-mode) .play-only {
-    display: none !important;
-}
-
 .table tr.inventory-proficient > td {
     color: #b8860b;
 }

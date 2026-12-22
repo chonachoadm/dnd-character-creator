@@ -1,0 +1,36 @@
+{
+  "source": {
+    "edition": "D&D 5e 2024",
+    "reference": "D&D Beyond Basic Rules 2024 – Equipment, Armor table",
+    "notes": [
+      "dexCap null: se suma el modificador de Destreza completo.",
+      "dexCap 0: armadura pesada, no se suma el modificador de Destreza.",
+      "dexCap 2: armadura media, se suma como máximo +2 de Destreza.",
+      "shield.bonus se suma a la CA cuando el escudo está equipado.",
+      "unarmoredDefense: CA sin armadura por clase. Si noShield es true, la característica no aplica con escudo."
+    ]
+  },
+  "shield": {
+    "id": "shield",
+    "name": "Escudo",
+    "bonus": 2
+  },
+  "unarmoredDefense": {
+    "barbarian": { "ability": "con" },
+    "monk": { "ability": "wis", "noShield": true }
+  },
+  "armor": [
+    { "id": "padded", "name": "Padded", "category": "light", "baseAC": 11, "dexCap": null, "stealthDisadvantage": true },
+    { "id": "leather", "name": "Leather", "category": "light", "baseAC": 11, "dexCap": null, "stealthDisadvantage": false },
+    { "id": "studded-leather", "name": "Studded Leather", "category": "light", "baseAC": 12, "dexCap": null, "stealthDisadvantage": false },
+    { "id": "hide", "name": "Hide", "category": "medium", "baseAC": 12, "dexCap": 2, "stealthDisadvantage": false },
+    { "id": "chain-shirt", "name": "Chain Shirt", "category": "medium", "baseAC": 13, "dexCap": 2, "stealthDisadvantage": false },
+    { "id": "scale-mail", "name": "Scale Mail", "category": "medium", "baseAC": 14, "dexCap": 2, "stealthDisadvantage": true },
+    { "id": "breastplate", "name": "Breastplate", "category": "medium", "baseAC": 14, "dexCap": 2, "stealthDisadvantage": false },
+    { "id": "half-plate", "name": "Half Plate", "category": "medium", "baseAC": 15, "dexCap": 2, "stealthDisadvantage": true },
+    { "id": "ring-mail", "name": "Ring Mail", "category": "heavy", "baseAC": 14, "dexCap": 0, "stealthDisadvantage": false },
+    { "id": "chain-mail", "name": "Chain Mail", "category": "heavy", "baseAC": 16, "dexCap": 0, "stealthDisadvantage": false },
+    { "id": "splint", "name": "Splint", "category": "heavy", "baseAC": 17, "dexCap": 0, "stealthDisadvantage": true },
+    { "id": "plate", "name": "Plate", "category": "heavy", "baseAC": 18, "dexCap": 0, "stealthDisadvantage": true }
+  ]
+}

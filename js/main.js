@@ -32,6 +32,23 @@ initPrint.classList.add('m-0');
 initContainer.append(initPrint);
 // Iniciativa
 
+// Clase de armadura y puntos de golpe (medias)
+const acPrint = document.createElement('p');
+acPrint.classList.add('m-0');
+document.getElementById('ac-container').append(acPrint);
+const hpPrint = document.createElement('p');
+hpPrint.classList.add('m-0');
+document.getElementById('hp-container').append(hpPrint);
+const speedPrint = document.createElement('p');
+speedPrint.classList.add('m-0');
+document.getElementById('speed-container').append(speedPrint);
+const armorSelect = document.getElementById('armor-select');
+const shieldToggle = document.getElementById('shield-toggle');
+let armorData = { armor: [], shield: { bonus: 0 }, unarmoredDefense: {} };
+let armorById = {};
+let armorId = '';
+let shieldEquipped = false;
+
 // Manejo de niveles
 const levelUp = document.getElementById('level-up');
 const levelDown = document.getElementById('level-down');
@@ -209,6 +226,7 @@ function updateCharList() {
     });
 
     initPrint.textContent = `Iniciativa: ${formatMod(calculateMod(characteristics.dex))}`;
+    updateHpAc();
     updateSavingThrows();
     updateSkills();
     renderInventory();
@@ -289,8 +307,7 @@ const updateSkills = () => {
         const expert = checkbox.checked && expertiseSkills.has(id);
         const mod = calculateMod(characteristics[ability]) + (checkbox.checked ? pb : 0) + (expert ? pb : 0) + getAbilityCheckBonus(id);
         paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}: ${formatMod(mod)}`;
-        const readOnly = document.body.classList.contains('play-mode');
-        checkbox.disabled = readOnly || locked || !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
+        checkbox.disabled = locked || !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
 
         item.classList.toggle('border-warning', checkbox.checked);
         item.classList.toggle('text-warning', checkbox.checked);
@@ -799,8 +816,6 @@ const setClassChoiceValue = (choice, index, value) => {
     saveCharacter();
 };
 
-const isPlayMode = () => document.body.classList.contains('play-mode');
-
 const createOptionDetails = (option) => {
     const details = [];
     if (option.description) {
@@ -821,18 +836,6 @@ const createOptionDetails = (option) => {
 };
 
 const createOptionItem = (name, option, checked, onSelect, extra = []) => {
-    // En modo juego solo se muestra la opción elegida, como subtítulo y descripción
-    if (isPlayMode()) {
-        if (!checked) return null;
-        const playWrapper = document.createElement('div');
-        playWrapper.classList.add('mb-2');
-        const subtitle = document.createElement('p');
-        subtitle.classList.add('fw-semibold', 'mb-1');
-        subtitle.textContent = option.name;
-        playWrapper.append(subtitle, ...createOptionDetails(option), ...extra);
-        return playWrapper;
-    }
-
     const wrapper = document.createElement('div');
     wrapper.classList.add('mb-2');
 
@@ -1040,8 +1043,7 @@ const createClassChoiceCard = (choice, index, slots) => {
     title.classList.add('card-title', 'h6');
     title.textContent = `Selección ${index + 1}`;
 
-    // En modo juego el título de la tarjeta sobra: la sección ya muestra el nombre de la elección
-    cardBody.append(...(isPlayMode() ? [] : [title]), ...createChoiceCardContent(choice, index, slots));
+    cardBody.append(title, ...createChoiceCardContent(choice, index, slots));
     card.append(cardBody);
     col.append(card);
     return col;
@@ -1086,7 +1088,7 @@ const createWeaponMasteryCard = (choice, slots) => {
         if (select.value && index !== -1) setClassChoiceValue(choice, index, select.value);
     });
 
-    if (!isPlayMode()) cardBody.append(label, select);
+    cardBody.append(label, select);
 
     if (chosen.length === 0) {
         cardBody.append(createMessage('Sin armas seleccionadas.'));
@@ -1105,7 +1107,7 @@ const createWeaponMasteryCard = (choice, slots) => {
 
             const remove = document.createElement('button');
             remove.type = 'button';
-            remove.classList.add('btn', 'btn-outline-danger', 'btn-sm', 'edit-only');
+            remove.classList.add('btn', 'btn-outline-danger', 'btn-sm');
             remove.textContent = 'Quitar';
             remove.addEventListener('click', () => removeWeaponMastery(choice, weaponId));
 
@@ -1138,7 +1140,7 @@ const createClassChoiceSection = (choice) => {
     }
 
     section.append(title);
-    if (choice.description && !isPlayMode()) {
+    if (choice.description) {
         const description = document.createElement('p');
         description.classList.add('text-body-secondary', 'small');
         description.textContent = choice.description;
@@ -1356,13 +1358,13 @@ const createOriginFeatDetails = (choice, index, values) => {
 
     const paragraph = document.createElement('p');
     // Modo juego: la descripción y las sub-elecciones quedan ocultas; la dote aparece en la lista de rasgos
-    paragraph.classList.add('small', 'mt-2', 'mb-0', 'edit-only');
+    paragraph.classList.add('small', 'mt-2', 'mb-0');
     paragraph.textContent = item.description;
     if (!item.choices?.length) return [paragraph];
 
     const picksBySub = getOriginFeatPicks(item, values[index]);
     const subChoiceList = document.createElement('div');
-    subChoiceList.classList.add('ms-4', 'edit-only');
+    subChoiceList.classList.add('ms-4');
     item.choices.forEach((subChoice, subIndex) => {
         const pool = getOriginSubChoicePool(item, subChoice, picksBySub);
         picksBySub[subIndex].forEach((pick, pickIndex) => {
@@ -1473,7 +1475,6 @@ const renderSpeciesDetails = (species) => {
 
     const info = document.createElement('ul');
     info.append(
-        createInfoItem('Velocidad', `${species.speed.walk} pies`),
         createInfoItem('Tamaño', size),
         createInfoItem('Tipo', species.creatureType),
     );
@@ -1489,10 +1490,11 @@ const renderSpecies = () => {
     const species = getSpeciesConfig();
     speciesChoicesList.replaceChildren(...(species?.choices ?? []).flatMap(createSpeciesChoice));
     renderSpeciesDetails(species);
+    speedPrint.textContent = species?.speed?.walk ? `Velocidad: ${species.speed.walk} pies` : '';
     renderFeatures();
     updateSkills();
     renderSpells();
-    syncPlayValues();
+    updateHpAc();
 };
 
 const populateSpeciesOptions = () => {
@@ -1604,7 +1606,6 @@ const createInventoryRow = (id, index) => {
     nameCell.append(name);
 
     const removeCell = document.createElement('td');
-    removeCell.classList.add('edit-only');
     const removeButton = document.createElement('button');
     removeButton.type = 'button';
     removeButton.className = 'btn btn-outline-danger btn-sm';
@@ -1637,12 +1638,59 @@ const createCell = (...content) => {
 
 const renderInventory = () => {
     inventoryList.replaceChildren(...inventory.map(createInventoryRow));
-    renderAttacks();
+};
+
+// Clase de armadura: armadura equipada (con límite de Destreza) o sin armadura, más escudo
+const getArmorClass = () => {
+    const dex = calculateMod(characteristics.dex);
+    const armor = armorById[armorId];
+    const shieldBonus = shieldEquipped ? armorData.shield.bonus : 0;
+    if (armor) {
+        const dexBonus = armor.dexCap === null ? dex : Math.min(dex, armor.dexCap);
+        return armor.baseAC + dexBonus + shieldBonus;
+    }
+    const unarmored = armorData.unarmoredDefense[classSelect.value];
+    const unarmoredApplies = unarmored && !(unarmored.noShield && shieldEquipped);
+    const bonus = unarmoredApplies ? calculateMod(characteristics[unarmored.ability]) : 0;
+    return 10 + dex + bonus + shieldBonus;
+};
+
+// Dados de golpe medios: nivel 1 = dado máximo, después (dado / 2 + 1) por nivel; más CON y bonos por nivel
+const HP_PER_LEVEL_BONUS = { tough: 2, dwarf: 1 };
+const getHpPerLevelBonus = () => {
+    const toughBonus = getSpeciesOriginItems().some((item) => item.id === 'tough') ? HP_PER_LEVEL_BONUS.tough : 0;
+    const dwarfBonus = speciesId === 'dwarf' ? HP_PER_LEVEL_BONUS.dwarf : 0;
+    return toughBonus + dwarfBonus;
+};
+
+const getAverageHp = () => {
+    const hitDie = classes[classSelect.value]?.hitDice;
+    if (!hitDie) return null;
+    const con = calculateMod(characteristics.con);
+    const bonus = getHpPerLevelBonus();
+    const averagePerLevel = Math.floor(hitDie / 2) + 1 + con + bonus;
+    return hitDie + con + bonus + (level - 1) * averagePerLevel;
+};
+
+const updateHpAc = () => {
+    acPrint.textContent = `Clase de armadura: ${getArmorClass()}`;
+    const hp = getAverageHp();
+    hpPrint.textContent = `PG medios: ${hp ?? '—'}`;
 };
 
 inventorySearch.addEventListener('focus', renderSuggestions);
 inventorySearch.addEventListener('input', renderSuggestions);
 inventorySearch.addEventListener('blur', hideSuggestions);
+
+armorSelect.addEventListener('change', () => {
+    armorId = armorSelect.value;
+    updateCharList();
+});
+
+shieldToggle.addEventListener('change', () => {
+    shieldEquipped = shieldToggle.checked;
+    updateCharList();
+});
 
 // Conjuros
 const spellSearch = document.getElementById('spell-search');
@@ -1764,7 +1812,6 @@ const createSpellRow = (id, index) => {
     const levelCell = createCell(spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`);
 
     const removeCell = document.createElement('td');
-    removeCell.classList.add('edit-only');
     if (index >= 0) {
         const removeButton = document.createElement('button');
         removeButton.type = 'button';
@@ -1784,7 +1831,6 @@ const renderSpells = () => {
         ...speciesSpells.map((id) => createSpellRow(id, -1)),
         ...preparedSpells.map((id, index) => createSpellRow(id, index)),
     );
-    renderAttacks();
 
     const limits = getSpellLimits();
     spellSearch.disabled = !limits;
@@ -1821,97 +1867,13 @@ const prunePreparedSpells = () => {
     });
 };
 
-// Lista de ataques: armas del inventario y conjuros preparados que causan daño
-const attackList = document.getElementById('attack-list');
-
-const getSpellcastingMod = (ability = classes[classSelect.value]?.spellcastingAbility) =>
-    (ability ? calculateMod(characteristics[ability]) : 0);
-
-// Usa el dado del tramo de nivel más alto alcanzado por el personaje
-const getSpellDamageDice = (damage) => damage.scaling
-    ?.filter((entry) => level >= entry.characterLevel)
-    .at(-1)?.dice ?? damage.dice;
-
-const getAttackRows = () => {
-    const weaponRows = inventory.map((id) => {
-        const weapon = weaponsById[id];
-        const { attackMod, damageMod } = getWeaponRolls(weapon);
-        return {
-            name: weapon.name,
-            type: `Arma (${weapon.category})`,
-            attack: attackMod,
-            damage: [`${weapon.damage.dice} ${damageMod}`, ` (${weapon.damage.type})`],
-        };
-    });
-
-    const classSpellMod = getSpellcastingMod();
-    const speciesSpellAbilities = getSpeciesSpellAbilities();
-    // Los conjuros concedidos por elecciones de clase también cuentan como ataques
-    const attackSpellIds = [...new Set([...preparedSpells, ...getGrantedSpellIds()])];
-    const spellRows = attackSpellIds
-        .map((id) => spellsById[id])
-        .filter((spell) => spell?.damage)
-        .map((spell) => {
-            // Los conjuros de dotes de origen usan la habilidad elegida en la dote
-            const speciesAbility = speciesSpellAbilities.get(spell.id);
-            const spellMod = speciesAbility ? getSpellcastingMod(speciesAbility) : classSpellMod;
-            const spellAttackBonus = pb + spellMod;
-            const { damage } = spell;
-            const castingModifier = damage.castingModifier;
-            const dice = getSpellDamageDice(damage);
-            const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';
-
-            // En tiradas de salvación, la habilidad del objetivo se muestra junto a la CD
-            const attack = castingModifier.type === 'save'
-                ? `CD ${8 + spellAttackBonus}${castingModifier.ability ? ` (${abilityNames[castingModifier.ability]})` : ''}`
-                : formatMod(spellAttackBonus);
-
-            return {
-                name: spell.name,
-                type: `Conjuro (${spell.level === 0 ? 'truco' : `nivel ${spell.level}`})`,
-                attack,
-                damage: [`${dice}${modifierText}`, ` (${damage.type})`],
-            };
-        });
-
-    return [...weaponRows, ...spellRows];
-};
-
-const renderAttacks = () => {
-    const rows = getAttackRows();
-    if (rows.length === 0) {
-        const row = document.createElement('tr');
-        const cell = document.createElement('td');
-        cell.colSpan = 4;
-        cell.className = 'text-body-secondary';
-        cell.textContent = 'Añade armas o conjuros con daño para verlos aquí.';
-        row.append(cell);
-        attackList.replaceChildren(row);
-        return;
-    }
-
-    attackList.replaceChildren(...rows.map((attack) => {
-        const row = document.createElement('tr');
-        const nameCell = document.createElement('td');
-        const name = document.createElement('strong');
-        name.textContent = attack.name;
-        nameCell.append(name);
-
-        const damageDice = document.createElement('strong');
-        damageDice.textContent = attack.damage[0];
-
-        row.append(nameCell, createCell(attack.type), createCell(attack.attack), createCell(damageDice, attack.damage[1]));
-        return row;
-    }));
-};
-
 spellSearch.addEventListener('focus', renderSpellSuggestions);
 spellSearch.addEventListener('input', renderSpellSuggestions);
 spellSearch.addEventListener('blur', hideSpellSuggestions);
 
 // Funciones
 async function loadClassesJSON() {
-    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, spellProgressionResponse, weaponsResponse, speciesResponse] = await Promise.all([
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, spellProgressionResponse, weaponsResponse, speciesResponse, armorResponse] = await Promise.all([
         fetch('./data/classes.json'),
         fetch('./data/skills.json'),
         fetch('./data/subclasses.json'),
@@ -1922,6 +1884,7 @@ async function loadClassesJSON() {
         fetch('./data/spellProgression.json'),
         fetch('./data/weapons.json'),
         fetch('./data/species.json'),
+        fetch('./data/armor.json'),
     ]);
     classes = await classesResponse.json();
     skills = await skillsResponse.json();
@@ -1935,6 +1898,10 @@ async function loadClassesJSON() {
     const weaponsData = await weaponsResponse.json();
     weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
     speciesList = (await speciesResponse.json()).species;
+    armorData = await armorResponse.json();
+    armorById = Object.fromEntries(armorData.armor.map((armor) => [armor.id, armor]));
+    armorSelect.append(new Option('Sin armadura', ''));
+    armorData.armor.forEach((armor) => armorSelect.append(new Option(`${armor.name} (${armor.category})`, armor.id)));
     populateSpeciesOptions();
     buildSkillsList();
 
@@ -1989,6 +1956,8 @@ const getCharacterData = () => ({
         .map(([id]) => id),
     classChoices: { ...classChoiceState },
     inventory: [...inventory],
+    armorId,
+    shieldEquipped,
     spells: [...preparedSpells],
 });
 
@@ -2018,6 +1987,8 @@ const normalizeCharacter = (data) => {
         skillProficiencies: stringArray(data.skillProficiencies),
         classChoices: Object.fromEntries(Object.entries(savedChoices).map(([id, values]) => [id, stringArray(values)])),
         inventory: stringArray(data.inventory),
+        armorId: typeof data.armorId === 'string' ? data.armorId : '',
+        shieldEquipped: data.shieldEquipped === true,
         spells: stringArray(data.spells),
     };
 };
@@ -2053,6 +2024,12 @@ const applyCharacter = (data) => {
 
     // Descarta armas que ya no existen en weapons.json
     inventory = saved.inventory.filter((id) => weaponsById[id]);
+
+    // Descarta una armadura que ya no existe en armor.json
+    armorId = armorById[saved.armorId] ? saved.armorId : '';
+    armorSelect.value = armorId;
+    shieldEquipped = saved.shieldEquipped;
+    shieldToggle.checked = shieldEquipped;
 
     // Descarta conjuros que no existen o que la clase cargada no puede elegir
     preparedSpells = saved.spells.filter((id) => spellsById[id]?.classes?.includes(classSelect.value));
@@ -2096,61 +2073,6 @@ characterFileInput.addEventListener('change', async () => {
     characterFileInput.value = '';
 });
 // Persistencia y personajes
-
-// Modos de la página: edición (creación) y juego (solo lectura)
-const modeButtons = document.querySelectorAll('[data-mode]');
-const playLinks = document.querySelectorAll('[data-play-link]');
-const playTabs = document.querySelectorAll('[data-play-tab]');
-const playNav = document.getElementById('play-nav');
-const savedPlayTab = localStorage.getItem('activePlayTab');
-
-let viewMode = localStorage.getItem('viewMode') === 'play' ? 'play' : 'edit';
-let activePlayTab = [...playLinks].some((link) => link.dataset.playLink === savedPlayTab) ? savedPlayTab : 'principal';
-
-// En modo juego, cada campo se muestra como texto de solo lectura con su valor actual
-const syncPlayValues = () => {
-    document.querySelectorAll('.play-value').forEach((output) => output.remove());
-    document.querySelectorAll('main select:not(.edit-only), main input[type="text"]:not(.edit-only)').forEach((control) => {
-        const isSelect = control.tagName === 'SELECT';
-        const text = control.value ? (isSelect ? control.selectedOptions[0]?.textContent : control.value) : '';
-        const output = document.createElement('p');
-        output.className = 'form-control-plaintext play-value';
-        output.textContent = text || '—';
-        control.after(output);
-    });
-};
-
-const updateViewMode = () => {
-    const isPlay = viewMode === 'play';
-    document.body.classList.toggle('play-mode', isPlay);
-    updateSkills();
-    renderClassChoices();
-    playNav.classList.toggle('d-none', !isPlay);
-    modeButtons.forEach((button) => button.classList.toggle('active', button.dataset.mode === viewMode));
-    playLinks.forEach((link) => link.classList.toggle('active', link.dataset.playLink === activePlayTab));
-    playTabs.forEach((section) => section.classList.toggle('d-none', isPlay && section.dataset.playTab !== activePlayTab));
-    syncPlayValues();
-    localStorage.setItem('viewMode', viewMode);
-    localStorage.setItem('activePlayTab', activePlayTab);
-};
-
-// En modo juego las elecciones de la pestaña "main" son solo de lectura: se bloquean los clics en inputs
-document.addEventListener('click', (event) => {
-    if (document.body.classList.contains('play-mode') && event.target.matches('main input')) {
-        event.preventDefault();
-    }
-}, true);
-
-modeButtons.forEach((button) => button.addEventListener('click', () => {
-    viewMode = button.dataset.mode;
-    updateViewMode();
-}));
-playLinks.forEach((link) => link.addEventListener('click', () => {
-    activePlayTab = link.dataset.playLink;
-    updateViewMode();
-}));
-updateViewMode();
-
 
 loadClassesJSON();
 updateCharList();
