@@ -67,7 +67,8 @@ const setLevel = (newLevel) => {
     updateSubclassControls();
     renderFeatures();
     renderClassChoices();
-    // Manejo del Proficiency Bonus (PB)
+    prunePreparedSpells();
+    renderSpells();
 
     saveCharacter();
 };
@@ -190,6 +191,7 @@ function updateCharList() {
     updateSavingThrows();
     updateSkills();
     renderInventory();
+    renderSpells();
     saveCharacter();
 }
 // Manejo de caracteristicas
@@ -460,6 +462,7 @@ classSelect.addEventListener('change', () => {
     classInfoTitle.textContent = ''
 
     classChoiceState = {};
+    preparedSpells = [];
     Object.keys(characteristics).forEach((key) => {
         characteristics[key] = ABILITY_MIN;
     });
@@ -612,10 +615,13 @@ const renderFeatures = () => {
 
 // Elecciones de clase
 const classChoicesList = document.getElementById('class-choices-list');
+const featChoicesBefore = document.getElementById('feat-choices-before');
+const featChoicesAfter = document.getElementById('feat-choices-after');
 const classChoicesStatus = document.getElementById('class-choices-status');
 let classChoices = {};
 let choiceCatalogs = {};
 let spellcastingData = {};
+let spellProgression = {};
 // Forma: { [choiceId]: [valor de cada tarjeta] }
 let classChoiceState = {};
 
@@ -1115,7 +1121,14 @@ const renderClassChoices = () => {
         .filter(Boolean));
     updateSkills();
 
-    classChoicesList.replaceChildren(...visibleChoices.map(createClassChoiceSection));
+    // Las elecciones de dote van junto al campo de subclase: antes del nivel 3 arriba, desde el nivel 3 debajo
+    const isFeatChoice = (choice) => choice.selection === 'feat' || (choice.options ?? []).some((option) => option.selection === 'feat');
+    const featChoices = visibleChoices.filter(isFeatChoice);
+    const otherChoices = visibleChoices.filter((choice) => !isFeatChoice(choice));
+    featChoicesBefore.replaceChildren(...featChoices.filter((choice) => choice.featureLevel < 3).map(createClassChoiceSection));
+    featChoicesAfter.replaceChildren(...featChoices.filter((choice) => choice.featureLevel >= 3).map(createClassChoiceSection));
+
+    classChoicesList.replaceChildren(...otherChoices.map(createClassChoiceSection));
     updateClassChoicesStatus(visibleChoices);
 };
 // Elecciones de clase
@@ -1189,13 +1202,19 @@ const removeWeaponFromInventory = (index) => {
     saveCharacter();
 };
 
-const createInventoryRow = (id, index) => {
-    const weapon = weaponsById[id];
+const getWeaponRolls = (weapon) => {
     const attackKey = weapon.attackAbility.default.toLowerCase();
     const damageKey = weapon.damageAbility === 'sameAsAttackAbility' ? attackKey : weapon.damageAbility.toLowerCase();
     const attackBonus = isWeaponProficient(weapon) ? pb : 0;
-    const attackMod = formatMod(calculateMod(characteristics[attackKey]) + attackBonus);
-    const damageMod = formatMod(calculateMod(characteristics[damageKey]));
+    return {
+        attackMod: formatMod(calculateMod(characteristics[attackKey]) + attackBonus),
+        damageMod: formatMod(calculateMod(characteristics[damageKey])),
+    };
+};
+
+const createInventoryRow = (id, index) => {
+    const weapon = weaponsById[id];
+    const { attackMod, damageMod } = getWeaponRolls(weapon);
 
     const row = document.createElement('tr');
     // Texto en ámbar si la clase tiene competencia con el arma (el botón Quitar mantiene su color)
@@ -1239,15 +1258,258 @@ const createCell = (...content) => {
 
 const renderInventory = () => {
     inventoryList.replaceChildren(...inventory.map(createInventoryRow));
+    renderAttacks();
 };
 
 inventorySearch.addEventListener('focus', renderSuggestions);
 inventorySearch.addEventListener('input', renderSuggestions);
 inventorySearch.addEventListener('blur', hideSuggestions);
 
+// Conjuros
+const spellSearch = document.getElementById('spell-search');
+const spellSuggestions = document.getElementById('spell-suggestions');
+const spellList = document.getElementById('spell-list');
+const spellLimitsStatus = document.getElementById('spell-limits-status');
+let spellsById = {};
+let preparedSpells = [];
+
+// Semilanzadores (paladín, explorador): el nivel de conjuro máximo es el de su espacio más alto
+const getMaxSpellLevel = (progression) => (progression.spellLevelRule === 'halfCaster'
+    ? Math.min(5, Math.floor((level + 3) / 4))
+    : Math.min(9, Math.ceil(level / 2)));
+
+const getSpellLimits = () => {
+    const progression = spellProgression.classes?.[classSelect.value];
+    const row = progression?.levels.find((entry) => entry.level === level);
+    return progression && row
+        ? { ...row, limitKind: progression.limitKind, maxSpellLevel: getMaxSpellLevel(progression) }
+        : null;
+};
+
+// Los trucos concedidos por elecciones de clase no cuentan para el límite ni se pueden añadir de nuevo
+const getGrantedSpellIds = () => new Set(getClassChoiceList()
+    .filter(isClassChoiceVisible)
+    .flatMap((choice) => getClassChoiceSlots(choice).flatMap((value) => {
+        const option = getChoiceOption(choice, getChoiceOptionId(value));
+        if (!option || !(option.selection === 'spells' || option.grants?.extraCantrips)) return [];
+        return getOptionPicks(value, getOptionPickCount(option));
+    }))
+    .filter(Boolean));
+
+const getClassSpells = () => Object.values(spellsById)
+    .filter((spell) => spell.classes?.includes(classSelect.value));
+
+const getPreparedSpellCounts = () => {
+    const chosen = preparedSpells.map((id) => spellsById[id]);
+    const cantrips = chosen.filter((spell) => spell.level === 0).length;
+    return { cantrips, leveled: chosen.length - cantrips };
+};
+
+const canAddSpell = (spell, limits, counts) => {
+    if (preparedSpells.includes(spell.id) || getGrantedSpellIds().has(spell.id)) return false;
+    if (spell.level === 0) return counts.cantrips < limits.cantrips;
+    return spell.level <= limits.maxSpellLevel && counts.leveled < limits.limit;
+};
+
+const hideSpellSuggestions = () => spellSuggestions.classList.add('d-none');
+
+const renderSpellSuggestions = () => {
+    const limits = getSpellLimits();
+    if (!limits) {
+        hideSpellSuggestions();
+        return;
+    }
+
+    const counts = getPreparedSpellCounts();
+    const search = spellSearch.value.trim().toLowerCase();
+    const suggestions = getClassSpells()
+        .filter((spell) => spell.name.toLowerCase().includes(search) && canAddSpell(spell, limits, counts))
+        .sort((a, b) => a.level - b.level || a.name.localeCompare(b.name, 'es'))
+        .slice(0, SUGGESTION_LIMIT);
+
+    spellSuggestions.replaceChildren(...suggestions.map((spell) => {
+        const option = document.createElement('li');
+        option.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+        option.textContent = spell.name;
+
+        const badge = document.createElement('span');
+        badge.className = 'badge text-bg-secondary';
+        badge.textContent = spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`;
+        option.append(badge);
+
+        // mousedown con preventDefault evita que el input pierda el foco antes de añadir el conjuro
+        option.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            addSpell(spell.id);
+        });
+        return option;
+    }));
+    spellSuggestions.classList.toggle('d-none', suggestions.length === 0);
+};
+
+const addSpell = (id) => {
+    preparedSpells.push(id);
+    spellSearch.value = '';
+    hideSpellSuggestions();
+    renderSpells();
+    saveCharacter();
+};
+
+const removeSpell = (index) => {
+    preparedSpells.splice(index, 1);
+    renderSpells();
+    saveCharacter();
+};
+
+const createSpellRow = (id, index) => {
+    const spell = spellsById[id];
+    const row = document.createElement('tr');
+
+    const nameCell = document.createElement('td');
+    const name = document.createElement('strong');
+    name.textContent = spell.name;
+    nameCell.append(name);
+
+    const levelCell = createCell(spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`);
+
+    const removeCell = document.createElement('td');
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.className = 'btn btn-outline-danger btn-sm';
+    removeButton.textContent = 'Quitar';
+    removeButton.addEventListener('click', () => removeSpell(index));
+    removeCell.append(removeButton);
+
+    row.append(nameCell, levelCell, removeCell);
+    return row;
+};
+
+const renderSpells = () => {
+    spellList.replaceChildren(...preparedSpells.map(createSpellRow));
+    renderAttacks();
+
+    const limits = getSpellLimits();
+    spellSearch.disabled = !limits;
+    if (!limits) {
+        spellLimitsStatus.textContent = classSelect.value === '0'
+            ? 'Selecciona una clase para añadir conjuros.'
+            : 'La clase seleccionada no lanza conjuros.';
+        hideSpellSuggestions();
+        return;
+    }
+
+    const counts = getPreparedSpellCounts();
+    const knownLabel = limits.limitKind === 'known' ? 'conocidos' : 'preparados';
+    spellLimitsStatus.textContent = `Trucos: ${counts.cantrips}/${limits.cantrips} · Conjuros ${knownLabel}: ${counts.leveled}/${limits.limit}`;
+};
+
+// Al bajar de nivel se quitan los conjuros que superan el nuevo límite, conservando el orden de la lista
+const prunePreparedSpells = () => {
+    const limits = getSpellLimits();
+    const granted = getGrantedSpellIds();
+    const counts = { cantrips: 0, leveled: 0 };
+
+    preparedSpells = preparedSpells.filter((id) => {
+        const spell = spellsById[id];
+        if (!spell || !limits || granted.has(id)) return false;
+        if (spell.level === 0) {
+            if (counts.cantrips >= limits.cantrips) return false;
+            counts.cantrips += 1;
+            return true;
+        }
+        if (spell.level > limits.maxSpellLevel || counts.leveled >= limits.limit) return false;
+        counts.leveled += 1;
+        return true;
+    });
+};
+
+// Lista de ataques: armas del inventario y conjuros preparados que causan daño
+const attackList = document.getElementById('attack-list');
+
+const getSpellcastingMod = () => {
+    const ability = classes[classSelect.value]?.spellcastingAbility;
+    return ability ? calculateMod(characteristics[ability]) : 0;
+};
+
+// Usa el dado del tramo de nivel más alto alcanzado por el personaje
+const getSpellDamageDice = (damage) => damage.scaling
+    ?.filter((entry) => level >= entry.characterLevel)
+    .at(-1)?.dice ?? damage.dice;
+
+const getAttackRows = () => {
+    const weaponRows = inventory.map((id) => {
+        const weapon = weaponsById[id];
+        const { attackMod, damageMod } = getWeaponRolls(weapon);
+        return {
+            name: weapon.name,
+            type: `Arma (${weapon.category})`,
+            attack: attackMod,
+            damage: [`${weapon.damage.dice} ${damageMod}`, ` (${weapon.damage.type})`],
+        };
+    });
+
+    const spellMod = getSpellcastingMod();
+    const spellAttackBonus = pb + spellMod;
+    const spellRows = preparedSpells
+        .map((id) => spellsById[id])
+        .filter((spell) => spell?.damage)
+        .map((spell) => {
+            const { damage } = spell;
+            const castingModifier = damage.castingModifier;
+            const dice = getSpellDamageDice(damage);
+            const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';
+
+            // En tiradas de salvación, la habilidad del objetivo se muestra junto a la CD
+            const attack = castingModifier.type === 'save'
+                ? `CD ${8 + spellAttackBonus}${castingModifier.ability ? ` (${abilityNames[castingModifier.ability]})` : ''}`
+                : formatMod(spellAttackBonus);
+
+            return {
+                name: spell.name,
+                type: `Conjuro (${spell.level === 0 ? 'truco' : `nivel ${spell.level}`})`,
+                attack,
+                damage: [`${dice}${modifierText}`, ` (${damage.type})`],
+            };
+        });
+
+    return [...weaponRows, ...spellRows];
+};
+
+const renderAttacks = () => {
+    const rows = getAttackRows();
+    if (rows.length === 0) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 4;
+        cell.className = 'text-body-secondary';
+        cell.textContent = 'Añade armas o conjuros con daño para verlos aquí.';
+        row.append(cell);
+        attackList.replaceChildren(row);
+        return;
+    }
+
+    attackList.replaceChildren(...rows.map((attack) => {
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('td');
+        const name = document.createElement('strong');
+        name.textContent = attack.name;
+        nameCell.append(name);
+
+        const damageDice = document.createElement('strong');
+        damageDice.textContent = attack.damage[0];
+
+        row.append(nameCell, createCell(attack.type), createCell(attack.attack), createCell(damageDice, attack.damage[1]));
+        return row;
+    }));
+};
+
+spellSearch.addEventListener('focus', renderSpellSuggestions);
+spellSearch.addEventListener('input', renderSpellSuggestions);
+spellSearch.addEventListener('blur', hideSpellSuggestions);
+
 // Funciones
 async function loadClassesJSON() {
-    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, weaponsResponse] = await Promise.all([
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, spellProgressionResponse, weaponsResponse] = await Promise.all([
         fetch('./data/classes.json'),
         fetch('./data/skills.json'),
         fetch('./data/subclasses.json'),
@@ -1255,6 +1517,7 @@ async function loadClassesJSON() {
         fetch('./data/classFeatures.json'),
         fetch('./data/choiceCatalogs.json'),
         fetch('./data/spellcasting.json'),
+        fetch('./data/spellProgression.json'),
         fetch('./data/weapons.json'),
     ]);
     classes = await classesResponse.json();
@@ -1264,6 +1527,8 @@ async function loadClassesJSON() {
     classFeatures = await classFeaturesResponse.json();
     choiceCatalogs = await choiceCatalogsResponse.json();
     spellcastingData = await spellcastingResponse.json();
+    spellProgression = await spellProgressionResponse.json();
+    spellsById = Object.fromEntries((spellcastingData.spells ?? []).map((spell) => [spell.id, spell]));
     const weaponsData = await weaponsResponse.json();
     weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
     buildSkillsList();
@@ -1286,7 +1551,7 @@ async function loadClassesJSON() {
 
 // Persistencia y personajes
 const STORAGE_KEY = 'dnd-character';
-const CHARACTER_VERSION = 3;
+const CHARACTER_VERSION = 4;
 const nameInput = document.getElementById('char-name');
 const exportButton = document.getElementById('export-character');
 const loadButton = document.getElementById('load-character');
@@ -1317,6 +1582,7 @@ const getCharacterData = () => ({
         .map(([id]) => id),
     classChoices: { ...classChoiceState },
     inventory: [...inventory],
+    spells: [...preparedSpells],
 });
 
 const saveCharacter = () => {
@@ -1343,6 +1609,7 @@ const normalizeCharacter = (data) => {
         skillProficiencies: stringArray(data.skillProficiencies),
         classChoices: Object.fromEntries(Object.entries(savedChoices).map(([id, values]) => [id, stringArray(values)])),
         inventory: stringArray(data.inventory),
+        spells: stringArray(data.spells),
     };
 };
 
@@ -1371,6 +1638,10 @@ const applyCharacter = (data) => {
 
     // Descarta armas que ya no existen en weapons.json
     inventory = saved.inventory.filter((id) => weaponsById[id]);
+
+    // Descarta conjuros que no existen o que la clase cargada no puede elegir
+    preparedSpells = saved.spells.filter((id) => spellsById[id]?.classes?.includes(classSelect.value));
+    prunePreparedSpells();
     updateCharList();
 };
 
@@ -1410,6 +1681,32 @@ characterFileInput.addEventListener('change', async () => {
     characterFileInput.value = '';
 });
 // Persistencia y personajes
+
+// Modos de la página: edición (creación) y juego
+let viewMode = 'edit';
+let activePlayTab = 'principal';
+const modeButtons = document.querySelectorAll('[data-mode]');
+const playLinks = document.querySelectorAll('[data-play-link]');
+const playTabs = document.querySelectorAll('[data-play-tab]');
+const playNav = document.getElementById('play-nav');
+
+const updateViewMode = () => {
+    const isPlay = viewMode === 'play';
+    playNav.classList.toggle('d-none', !isPlay);
+    modeButtons.forEach((button) => button.classList.toggle('active', button.dataset.mode === viewMode));
+    playLinks.forEach((link) => link.classList.toggle('active', link.dataset.playLink === activePlayTab));
+    playTabs.forEach((section) => section.classList.toggle('d-none', isPlay && section.dataset.playTab !== activePlayTab));
+};
+
+modeButtons.forEach((button) => button.addEventListener('click', () => {
+    viewMode = button.dataset.mode;
+    updateViewMode();
+}));
+playLinks.forEach((link) => link.addEventListener('click', () => {
+    activePlayTab = link.dataset.playLink;
+    updateViewMode();
+}));
+updateViewMode();
 
 loadClassesJSON();
 updateCharList();

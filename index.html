@@ -14,10 +14,28 @@
     <title>Document</title>
   </head>
   <body class="my-5">
-    <header>
+    <header class="container">
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link active" data-mode="edit">Modo edición</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link" data-mode="play">Modo juego</button>
+        </li>
+      </ul>
     </header>
     <main class="container py-4">
-      <section class="card mb-4">
+      <ul class="nav nav-pills flex-wrap gap-2 mb-4 d-none" id="play-nav">
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="principal">Principal</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="caracteristicas">Características y salvaciones</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="habilidades">Habilidades</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="dotes">Dotes y rasgos</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="conjuros">Conjuros</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="inventario">Inventario</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-play-link="ataques">Ataques</button></li>
+      </ul>
+
+      <section class="card mb-4" data-play-tab="principal">
         <div class="card-body">
           <label for="class-select" class="form-label">Clase</label>
           <select class="form-select" name="class-select" id="class-select">
@@ -28,7 +46,7 @@
         </div>
       </section>
 
-      <section class="row g-3 align-items-end mb-4">
+      <section class="row g-3 align-items-end mb-4" data-play-tab="principal">
         <div class="col-md-8">
           <label for="char-name" class="form-label">Nombre</label>
           <input type="text" class="form-control" id="char-name" placeholder="Nombre del personaje" />
@@ -42,10 +60,19 @@
         </div>
       </section>
 
-      <section id="subclass-wrapper" class="mb-4 d-none">
-        <label for="subclass-select" class="form-label" id="subclass-label">Subclase</label>
-        <select class="form-select" name="subclass-select" id="subclass-select"></select>
-        <p class="form-text" id="subclass-status"></p>
+      <section class="mt-4" data-play-tab="dotes">
+        <h2 class="h4">Elecciones de clase</h2>
+        <p class="mb-2" id="class-choices-status"></p>
+        <div id="feat-choices-before"></div>
+
+        <section id="subclass-wrapper" class="mb-4 d-none">
+          <label for="subclass-select" class="form-label" id="subclass-label">Subclase</label>
+          <select class="form-select" name="subclass-select" id="subclass-select"></select>
+          <p class="form-text" id="subclass-status"></p>
+        </section>
+
+        <div id="feat-choices-after"></div>
+        <div id="class-choices-list"></div>
       </section>
 
       <div class="d-flex gap-2 mb-4">
@@ -54,36 +81,30 @@
         <input type="file" id="character-file" accept=".json,application/json" class="d-none" />
       </div>
 
-      <div class="d-flex gap-4 mb-4">
+      <div class="d-flex gap-4 mb-4" data-play-tab="principal">
         <div id="pb-container"></div>
         <div id="init-container"></div>
       </div>
 
-      <section class="mb-4">
+      <section class="mb-4" data-play-tab="caracteristicas">
         <h2 class="h4">Características</h2>
         <div class="row g-3" id="char-list"></div>
         <h3 class="h5 mt-3">Saving Throws</h3>
         <div class="row g-2" id="saving-list"></div>
       </section>
 
-      <section>
+      <section data-play-tab="habilidades">
         <h2 class="h4">Habilidades</h2>
         <p class="mb-2" id="skills-remaining"></p>
         <ul class="row row-cols-1 row-cols-md-3 g-3 list-unstyled" id="skills-list"></ul>
       </section>
 
-      <section class="mt-4">
-        <h2 class="h4">Elecciones de clase</h2>
-        <p class="mb-2" id="class-choices-status"></p>
-        <div id="class-choices-list"></div>
-      </section>
-
-      <section class="mt-4">
+      <section class="mt-4" data-play-tab="dotes">
         <h2 class="h4">Rasgos y características</h2>
         <div id="features-list"></div>
       </section>
 
-      <section class="mt-4">
+      <section class="mt-4" data-play-tab="inventario">
         <h2 class="h4">Inventario</h2>
         <div class="position-relative mb-3">
           <input type="search" class="form-control" id="inventory-search" placeholder="Buscar arma..." autocomplete="off">
@@ -100,6 +121,41 @@
             </tr>
           </thead>
           <tbody id="inventory-list"></tbody>
+        </table>
+      </section>
+
+      <section class="mt-4" data-play-tab="conjuros">
+        <h2 class="h4">Conjuros</h2>
+        <p class="mb-2" id="spell-limits-status"></p>
+        <div class="position-relative mb-3">
+          <input type="search" class="form-control" id="spell-search" placeholder="Buscar conjuro..." autocomplete="off">
+          <ul class="list-group position-absolute w-100 shadow-sm d-none inventory-suggestions" id="spell-suggestions"></ul>
+        </div>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Conjuro</th>
+              <th scope="col">Nivel</th>
+              <th scope="col"><span class="visually-hidden">Acciones</span></th>
+            </tr>
+          </thead>
+          <tbody id="spell-list"></tbody>
+        </table>
+      </section>
+
+      <section class="mt-4" data-play-tab="ataques">
+        <h2 class="h4">Ataques</h2>
+        <p class="mb-2 text-body-secondary">Armas del inventario y conjuros preparados que causan daño.</p>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Ataque / CD</th>
+              <th scope="col">Daño</th>
+            </tr>
+          </thead>
+          <tbody id="attack-list"></tbody>
         </table>
       </section>
     </main>
