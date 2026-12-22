@@ -7,17 +7,20 @@
           {
             "id": "level-1-rage",
             "name": "Rage",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, entrás en un estado de furia que potencia tus ataques cuerpo a cuerpo basados en Fuerza, mejora tu resistencia al daño y puede otorgarte ventajas adicionales. Tiene usos limitados y dura hasta que se cumplan las condiciones de finalización."
           },
           {
             "id": "level-1-unarmored-defense",
             "name": "Unarmored Defense",
-            "type": "class"
+            "type": "class",
+            "description": "Mientras no lleves armadura, tu Clase de Armadura se calcula usando tu Constitución además de tu Destreza."
           },
           {
             "id": "level-1-weapon-mastery",
             "name": "Weapon Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar las propiedades de maestría de un número determinado de armas con las que tengas competencia. Podés cambiar las armas elegidas al terminar un descanso largo."
           }
         ]
       },
@@ -27,12 +30,14 @@
           {
             "id": "level-2-danger-sense",
             "name": "Danger Sense",
-            "type": "class"
+            "type": "class",
+            "description": "Tenés una percepción sobrenatural del peligro que te ayuda a evitar ciertos efectos que requieren una tirada de salvación de Destreza, siempre que no estés incapacitado."
           },
           {
             "id": "level-2-reckless-attack",
             "name": "Reckless Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Al hacer tu primer ataque en tu turno usando Fuerza, podés atacar imprudentemente para obtener ventaja en tus tiradas de ataque cuerpo a cuerpo basadas en Fuerza durante ese turno; los ataques contra vos también tienen ventaja hasta tu próximo turno."
           }
         ]
       },
@@ -42,12 +47,14 @@
           {
             "id": "level-3-barbarian-subclass",
             "name": "Barbarian Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           },
           {
             "id": "level-3-primal-knowledge",
             "name": "Primal Knowledge",
-            "type": "class"
+            "type": "class",
+            "description": "Mientras estás en Furia, podés usar Fuerza en determinadas pruebas de habilidad y aplicar tu poder físico a tareas normalmente asociadas con otras características."
           }
         ]
       },
@@ -57,7 +64,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -67,12 +75,14 @@
           {
             "id": "level-5-extra-attack",
             "name": "Extra Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar dos ataques en lugar de uno."
           },
           {
             "id": "level-5-fast-movement",
             "name": "Fast Movement",
-            "type": "class"
+            "type": "class",
+            "description": "Tu velocidad aumenta mientras no lleves armadura pesada."
           }
         ]
       },
@@ -82,7 +92,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -92,12 +103,14 @@
           {
             "id": "level-7-feral-instinct",
             "name": "Feral Instinct",
-            "type": "class"
+            "type": "class",
+            "description": "Tenés ventaja en las tiradas de iniciativa. Además, si al tirar iniciativa estás sorprendido, podés actuar normalmente si entrás en Furia antes de hacer cualquier otra cosa en tu turno."
           },
           {
             "id": "level-7-instinctive-pounce",
             "name": "Instinctive Pounce",
-            "type": "class"
+            "type": "class",
+            "description": "Como parte de la acción adicional que usás para entrar en Furia, podés moverte hasta la mitad de tu velocidad."
           }
         ]
       },
@@ -107,7 +120,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -117,7 +131,8 @@
           {
             "id": "level-9-brutal-strike",
             "name": "Brutal Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando atacás imprudentemente y acertás con un ataque cuerpo a cuerpo usando Fuerza, podés renunciar a la ventaja de ese ataque para añadir daño y aplicar un efecto táctico adicional."
           }
         ]
       },
@@ -127,7 +142,8 @@
           {
             "id": "level-10-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -137,7 +153,8 @@
           {
             "id": "level-11-relentless-rage",
             "name": "Relentless Rage",
-            "type": "class"
+            "type": "class",
+            "description": "Si tus puntos de golpe llegan a 0 mientras estás en Furia y no morís instantáneamente, podés hacer una salvación de Constitución para quedarte con 1 punto de golpe."
           }
         ]
       },
@@ -147,7 +164,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -157,7 +175,8 @@
           {
             "id": "level-13-improved-brutal-strike",
             "name": "Improved Brutal Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Tus Golpes Brutales mejoran y obtenés opciones adicionales de efectos que podés aplicar al impactar."
           }
         ]
       },
@@ -167,7 +186,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -177,7 +197,8 @@
           {
             "id": "level-15-persistent-rage",
             "name": "Persistent Rage",
-            "type": "class"
+            "type": "class",
+            "description": "Tu Furia se mantiene durante más tiempo y es más difícil que termine prematuramente."
           }
         ]
       },
@@ -187,7 +208,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -197,7 +219,8 @@
           {
             "id": "level-17-improved-brutal-strike",
             "name": "Improved Brutal Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Tus Golpes Brutales mejoran y obtenés opciones adicionales de efectos que podés aplicar al impactar."
           }
         ]
       },
@@ -207,7 +230,8 @@
           {
             "id": "level-18-indomitable-might",
             "name": "Indomitable Might",
-            "type": "class"
+            "type": "class",
+            "description": "Si el resultado de una prueba de Fuerza es menor que tu puntuación de Fuerza, podés usar tu puntuación de Fuerza en su lugar."
           }
         ]
       },
@@ -217,7 +241,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -227,7 +252,8 @@
           {
             "id": "level-20-primal-champion",
             "name": "Primal Champion",
-            "type": "class"
+            "type": "class",
+            "description": "Tus puntuaciones de Fuerza y Constitución aumentan, y sus máximos también aumentan."
           }
         ]
       }
@@ -241,12 +267,14 @@
           {
             "id": "level-1-bardic-inspiration",
             "name": "Bardic Inspiration",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, inspirás a otra criatura con una palabra o melodía. Puede gastar tu dado de Inspiración Bárdica para añadirlo a una prueba, tirada de ataque o tirada de salvación, según corresponda."
           },
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           }
         ]
       },
@@ -256,12 +284,14 @@
           {
             "id": "level-2-expertise",
             "name": "Expertise",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís habilidades en las que ya tenés competencia y duplicás tu bonificador por competencia para las pruebas que hagas con ellas."
           },
           {
             "id": "level-2-jack-of-all-trades",
             "name": "Jack of All Trades",
-            "type": "class"
+            "type": "class",
+            "description": "Añadís la mitad de tu bonificador por competencia, redondeada hacia abajo, a las pruebas de característica que hagas y que no incluyan ya tu bonificador por competencia."
           }
         ]
       },
@@ -271,7 +301,8 @@
           {
             "id": "level-3-bard-subclass",
             "name": "Bard Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -281,7 +312,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -291,7 +323,8 @@
           {
             "id": "level-5-font-of-inspiration",
             "name": "Font of Inspiration",
-            "type": "class"
+            "type": "class",
+            "description": "Recuperás los usos de Inspiración Bárdica al terminar un descanso corto o largo. También podés recuperar un uso gastando un espacio de conjuro."
           }
         ]
       },
@@ -301,7 +334,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -311,7 +345,8 @@
           {
             "id": "level-7-countercharm",
             "name": "Countercharm",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar una actuación para dar ventaja a criaturas cercanas en ciertas salvaciones contra los estados asustado o hechizado."
           }
         ]
       },
@@ -321,7 +356,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -331,7 +367,8 @@
           {
             "id": "level-9-expertise",
             "name": "Expertise",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís habilidades en las que ya tenés competencia y duplicás tu bonificador por competencia para las pruebas que hagas con ellas."
           }
         ]
       },
@@ -341,7 +378,8 @@
           {
             "id": "level-10-magical-secrets",
             "name": "Magical Secrets",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís conjuros de listas de otras clases que pasan a estar disponibles para vos y cuentan como conjuros de tu clase."
           }
         ]
       },
@@ -351,7 +389,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -361,7 +400,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -371,7 +411,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -381,7 +422,8 @@
           {
             "id": "level-18-superior-inspiration",
             "name": "Superior Inspiration",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando tirás iniciativa y no te quedan usos de Inspiración Bárdica, recuperás un uso."
           }
         ]
       },
@@ -391,7 +433,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -401,7 +444,8 @@
           {
             "id": "level-20-words-of-creation",
             "name": "Words of Creation",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés a usar palabras primordiales de creación para potenciar determinados conjuros y efectos vinculados con tus capacidades bárdicas."
           }
         ]
       }
@@ -415,12 +459,14 @@
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-divine-order",
             "name": "Divine Order",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una vocación sagrada que te concede beneficios: Protector mejora tu capacidad marcial y Thaumaturge potencia tu aptitud mágica y conocimiento divino."
           }
         ]
       },
@@ -430,7 +476,8 @@
           {
             "id": "level-2-channel-divinity",
             "name": "Channel Divinity",
-            "type": "class"
+            "type": "class",
+            "description": "Canalizás energía divina para producir efectos sobrenaturales. Obtenés usos limitados y recuperás algunos al terminar un descanso corto o largo."
           }
         ]
       },
@@ -440,7 +487,8 @@
           {
             "id": "level-3-cleric-subclass",
             "name": "Cleric Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -450,7 +498,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -460,7 +509,8 @@
           {
             "id": "level-5-sear-undead",
             "name": "Sear Undead",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando usás tu Canalizar Divinidad para expulsar muertos vivientes, podés dañar a los que fallen la salvación en lugar de limitarte a ahuyentarlos."
           }
         ]
       },
@@ -470,7 +520,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -480,7 +531,8 @@
           {
             "id": "level-7-blessed-strikes",
             "name": "Blessed Strikes",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís cómo canalizar energía divina en tus ataques o conjuros, añadiendo daño radiante o necrótico cuando se cumplen las condiciones de la opción elegida."
           }
         ]
       },
@@ -490,7 +542,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -500,7 +553,8 @@
           {
             "id": "level-10-divine-intervention",
             "name": "Divine Intervention",
-            "type": "class"
+            "type": "class",
+            "description": "Podés invocar a tu deidad para que intervenga mediante un conjuro divino. El uso está limitado y se recupera según las reglas de la característica."
           }
         ]
       },
@@ -510,7 +564,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -520,7 +575,8 @@
           {
             "id": "level-14-improved-blessed-strikes",
             "name": "Improved Blessed Strikes",
-            "type": "class"
+            "type": "class",
+            "description": "El daño adicional de tus Golpes Benditos aumenta."
           }
         ]
       },
@@ -530,7 +586,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -540,7 +597,8 @@
           {
             "id": "level-18-greater-divine-intervention",
             "name": "Greater Divine Intervention",
-            "type": "class"
+            "type": "class",
+            "description": "Tu intervención divina alcanza un poder excepcional y puede producir un efecto milagroso de mayor alcance."
           }
         ]
       },
@@ -550,7 +608,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -560,7 +619,8 @@
           {
             "id": "level-20-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       }
@@ -574,17 +634,20 @@
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-druidic",
             "name": "Druidic",
-            "type": "class"
+            "type": "class",
+            "description": "Conocés el idioma secreto de los druidas y podés dejar mensajes ocultos que otros druidas reconocen."
           },
           {
             "id": "level-1-primal-order",
             "name": "Primal Order",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís Magician o Warden. Magician mejora tu aptitud mágica y conocimiento natural; Warden te concede entrenamiento marcial y defensivo."
           }
         ]
       },
@@ -594,12 +657,14 @@
           {
             "id": "level-2-wild-shape",
             "name": "Wild Shape",
-            "type": "class"
+            "type": "class",
+            "description": "Podés transformarte mágicamente en formas de bestias que hayas aprendido, usando usos limitados y respetando las restricciones de tamaño y desafío de la característica."
           },
           {
             "id": "level-2-wild-companion",
             "name": "Wild Companion",
-            "type": "class"
+            "type": "class",
+            "description": "Podés gastar un uso de Forma Salvaje para lanzar Find Familiar sin componentes materiales, invocando un espíritu con forma animal."
           }
         ]
       },
@@ -609,7 +674,8 @@
           {
             "id": "level-3-druid-subclass",
             "name": "Druid Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -619,7 +685,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -629,7 +696,8 @@
           {
             "id": "level-5-wild-resurgence",
             "name": "Wild Resurgence",
-            "type": "class"
+            "type": "class",
+            "description": "Podés convertir espacios de conjuro en usos de Forma Salvaje y, bajo las condiciones indicadas, convertir usos de Forma Salvaje en un espacio de conjuro."
           }
         ]
       },
@@ -639,7 +707,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -649,7 +718,8 @@
           {
             "id": "level-7-elemental-fury",
             "name": "Elemental Fury",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís potenciar tus ataques mágicos o tus ataques en forma salvaje con energía elemental, obteniendo el beneficio correspondiente."
           }
         ]
       },
@@ -659,7 +729,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -669,7 +740,8 @@
           {
             "id": "level-10-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -679,7 +751,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -689,7 +762,8 @@
           {
             "id": "level-15-improved-elemental-fury",
             "name": "Improved Elemental Fury",
-            "type": "class"
+            "type": "class",
+            "description": "El beneficio elemental que elegiste con Furia Elemental se vuelve más poderoso."
           }
         ]
       },
@@ -699,7 +773,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -709,7 +784,8 @@
           {
             "id": "level-18-beast-spells",
             "name": "Beast Spells",
-            "type": "class"
+            "type": "class",
+            "description": "Podés lanzar muchos de tus conjuros de druida mientras estás transformado mediante Forma Salvaje, con las limitaciones indicadas."
           }
         ]
       },
@@ -719,7 +795,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -729,7 +806,8 @@
           {
             "id": "level-20-archdruid",
             "name": "Archdruid",
-            "type": "class"
+            "type": "class",
+            "description": "Tu vínculo con la naturaleza alcanza su máximo potencial: podés usar Forma Salvaje con mayor flexibilidad y obtener beneficios adicionales para tus formas y magia."
           }
         ]
       }
@@ -743,17 +821,20 @@
           {
             "id": "level-1-fighting-style",
             "name": "Fighting Style",
-            "type": "class"
+            "type": "class",
+            "description": "Adquirís una dote de Estilo de Combate para especializarte en una forma particular de luchar."
           },
           {
             "id": "level-1-second-wind",
             "name": "Second Wind",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, recuperás puntos de golpe. Tenés un número limitado de usos y recuperás usos al descansar."
           },
           {
             "id": "level-1-weapon-mastery",
             "name": "Weapon Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar las propiedades de maestría de un número determinado de armas con las que tengas competencia. Podés cambiar las armas elegidas al terminar un descanso largo."
           }
         ]
       },
@@ -763,12 +844,14 @@
           {
             "id": "level-2-action-surge",
             "name": "Action Surge",
-            "type": "class"
+            "type": "class",
+            "description": "En tu turno, podés realizar una acción adicional, excepto la acción de magia. Recuperás el uso al terminar un descanso corto o largo."
           },
           {
             "id": "level-2-tactical-mind",
             "name": "Tactical Mind",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando fallás una prueba de característica, podés gastar un uso de Segundo Aliento para añadir 1d10 al resultado y posiblemente convertir el fallo en éxito."
           }
         ]
       },
@@ -778,7 +861,8 @@
           {
             "id": "level-3-fighter-subclass",
             "name": "Fighter Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -788,7 +872,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -798,12 +883,14 @@
           {
             "id": "level-5-extra-attack",
             "name": "Extra Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar dos ataques en lugar de uno."
           },
           {
             "id": "level-5-tactical-shift",
             "name": "Tactical Shift",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando usás Segundo Aliento, podés moverte sin provocar ataques de oportunidad hasta una distancia determinada."
           }
         ]
       },
@@ -813,7 +900,8 @@
           {
             "id": "level-6-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -823,7 +911,8 @@
           {
             "id": "level-7-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -833,7 +922,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -843,12 +933,14 @@
           {
             "id": "level-9-indomitable",
             "name": "Indomitable",
-            "type": "class"
+            "type": "class",
+            "description": "Podés repetir una tirada de salvación que hayas fallado y añadir un bonificador al nuevo resultado."
           },
           {
             "id": "level-9-tactical-master",
             "name": "Tactical Master",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando usás la maestría de un arma, podés sustituir su propiedad de maestría por otra de una lista permitida."
           }
         ]
       },
@@ -858,7 +950,8 @@
           {
             "id": "level-10-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -868,7 +961,8 @@
           {
             "id": "level-11-two-extra-attacks",
             "name": "Two Extra Attacks",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar tres ataques en lugar de uno."
           }
         ]
       },
@@ -878,7 +972,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -888,12 +983,14 @@
           {
             "id": "level-13-indomitable",
             "name": "Indomitable",
-            "type": "class"
+            "type": "class",
+            "description": "Podés repetir una tirada de salvación que hayas fallado y añadir un bonificador al nuevo resultado."
           },
           {
             "id": "level-13-studied-attacks",
             "name": "Studied Attacks",
-            "type": "class"
+            "type": "class",
+            "description": "Si fallás un ataque contra una criatura, obtenés ventaja en tu siguiente tirada de ataque contra ella antes del final de tu próximo turno."
           }
         ]
       },
@@ -903,7 +1000,8 @@
           {
             "id": "level-14-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -913,7 +1011,8 @@
           {
             "id": "level-15-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -923,7 +1022,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -933,12 +1033,14 @@
           {
             "id": "level-17-action-surge",
             "name": "Action Surge",
-            "type": "class"
+            "type": "class",
+            "description": "En tu turno, podés realizar una acción adicional, excepto la acción de magia. Recuperás el uso al terminar un descanso corto o largo."
           },
           {
             "id": "level-17-indomitable",
             "name": "Indomitable",
-            "type": "class"
+            "type": "class",
+            "description": "Podés repetir una tirada de salvación que hayas fallado y añadir un bonificador al nuevo resultado."
           }
         ]
       },
@@ -948,7 +1050,8 @@
           {
             "id": "level-18-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -958,7 +1061,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -968,7 +1072,8 @@
           {
             "id": "level-20-three-extra-attacks",
             "name": "Three Extra Attacks",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar cuatro ataques en lugar de uno."
           }
         ]
       }
@@ -982,12 +1087,14 @@
           {
             "id": "level-1-martial-arts",
             "name": "Martial Arts",
-            "type": "class"
+            "type": "class",
+            "description": "Tus técnicas marciales te permiten usar Destreza en lugar de Fuerza para ataques y daño sin armas o con armas de monje, y realizar ataques sin armas adicionales bajo ciertas condiciones."
           },
           {
             "id": "level-1-unarmored-defense",
             "name": "Unarmored Defense",
-            "type": "class"
+            "type": "class",
+            "description": "Mientras no lleves armadura, tu Clase de Armadura se calcula usando tu Constitución además de tu Destreza."
           }
         ]
       },
@@ -997,17 +1104,20 @@
           {
             "id": "level-2-monk-s-focus",
             "name": "Monk’s Focus",
-            "type": "class"
+            "type": "class",
+            "description": "Tus puntos de foco alimentan técnicas especiales de monje, como Ráfaga de Golpes, Defensa Paciente y Paso del Viento."
           },
           {
             "id": "level-2-unarmored-movement",
             "name": "Unarmored Movement",
-            "type": "class"
+            "type": "class",
+            "description": "Tu velocidad aumenta mientras no lleves armadura ni escudo."
           },
           {
             "id": "level-2-uncanny-metabolism",
             "name": "Uncanny Metabolism",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando tirás iniciativa y no tenés puntos de foco, recuperás una cantidad de puntos de foco y podés recuperar puntos de golpe."
           }
         ]
       },
@@ -1017,12 +1127,14 @@
           {
             "id": "level-3-deflect-attacks",
             "name": "Deflect Attacks",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando recibís un ataque, podés usar tu reacción para reducir el daño. Si lo reducís a 0, podés redirigir parte de la fuerza del ataque."
           },
           {
             "id": "level-3-monk-subclass",
             "name": "Monk Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1032,12 +1144,14 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           },
           {
             "id": "level-4-slow-fall",
             "name": "Slow Fall",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar tu reacción al caer para reducir el daño por caída que recibís."
           }
         ]
       },
@@ -1047,12 +1161,14 @@
           {
             "id": "level-5-extra-attack",
             "name": "Extra Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar dos ataques en lugar de uno."
           },
           {
             "id": "level-5-stunning-strike",
             "name": "Stunning Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Una vez por turno, cuando impactás con un ataque cuerpo a cuerpo, podés gastar un punto de foco para intentar aturdir al objetivo."
           }
         ]
       },
@@ -1062,12 +1178,14 @@
           {
             "id": "level-6-empowered-strikes",
             "name": "Empowered Strikes",
-            "type": "class"
+            "type": "class",
+            "description": "Tus ataques sin armas pueden infligir daño de Fuerza en lugar de su tipo normal."
           },
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1077,7 +1195,8 @@
           {
             "id": "level-7-evasion",
             "name": "Evasion",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando un efecto te permite hacer una salvación de Destreza para recibir la mitad del daño, no recibís daño si la superás y solo la mitad si la fallás."
           }
         ]
       },
@@ -1087,7 +1206,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1097,7 +1217,8 @@
           {
             "id": "level-9-acrobatic-movement",
             "name": "Acrobatic Movement",
-            "type": "class"
+            "type": "class",
+            "description": "Podés desplazarte por superficies verticales y sobre líquidos durante tu turno sin caer durante el movimiento."
           }
         ]
       },
@@ -1107,12 +1228,14 @@
           {
             "id": "level-10-heightened-focus",
             "name": "Heightened Focus",
-            "type": "class"
+            "type": "class",
+            "description": "Tus técnicas de foco mejoran y obtenés beneficios adicionales al usar tus opciones de foco."
           },
           {
             "id": "level-10-self-restoration",
             "name": "Self-Restoration",
-            "type": "class"
+            "type": "class",
+            "description": "Al final de tu turno, podés eliminar de vos ciertas condiciones, y ya no necesitás comida ni bebida."
           }
         ]
       },
@@ -1122,7 +1245,8 @@
           {
             "id": "level-11-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1132,7 +1256,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1142,7 +1267,8 @@
           {
             "id": "level-13-deflect-energy",
             "name": "Deflect Energy",
-            "type": "class"
+            "type": "class",
+            "description": "Tu capacidad para desviar ataques también se aplica a determinados ataques de energía y daño a distancia."
           }
         ]
       },
@@ -1152,7 +1278,8 @@
           {
             "id": "level-14-disciplined-survivor",
             "name": "Disciplined Survivor",
-            "type": "class"
+            "type": "class",
+            "description": "Mejorás tus salvaciones y tu capacidad para resistir efectos debilitantes."
           }
         ]
       },
@@ -1162,7 +1289,8 @@
           {
             "id": "level-15-perfect-focus",
             "name": "Perfect Focus",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando tirás iniciativa y te quedan pocos puntos de foco, recuperás puntos de foco."
           }
         ]
       },
@@ -1172,7 +1300,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1182,7 +1311,8 @@
           {
             "id": "level-17-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1192,7 +1322,8 @@
           {
             "id": "level-18-superior-defense",
             "name": "Superior Defense",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar puntos de foco para obtener resistencia a todo el daño excepto Fuerza durante un período breve."
           }
         ]
       },
@@ -1202,7 +1333,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -1212,7 +1344,8 @@
           {
             "id": "level-20-body-and-mind",
             "name": "Body and Mind",
-            "type": "class"
+            "type": "class",
+            "description": "Tus puntuaciones de Destreza y Sabiduría aumentan, y sus máximos también aumentan."
           }
         ]
       }
@@ -1226,17 +1359,20 @@
           {
             "id": "level-1-lay-on-hands",
             "name": "Lay On Hands",
-            "type": "class"
+            "type": "class",
+            "description": "Tenés una reserva de poder curativo que podés usar para restaurar puntos de golpe o eliminar ciertas enfermedades y venenos mediante el contacto."
           },
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-weapon-mastery",
             "name": "Weapon Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar las propiedades de maestría de un número determinado de armas con las que tengas competencia. Podés cambiar las armas elegidas al terminar un descanso largo."
           }
         ]
       },
@@ -1246,12 +1382,14 @@
           {
             "id": "level-2-fighting-style",
             "name": "Fighting Style",
-            "type": "class"
+            "type": "class",
+            "description": "Adquirís una dote de Estilo de Combate para especializarte en una forma particular de luchar."
           },
           {
             "id": "level-2-paladin-s-smite",
             "name": "Paladin’s Smite",
-            "type": "class"
+            "type": "class",
+            "description": "Siempre tenés preparado el conjuro Divine Smite y podés lanzarlo sin gastar un espacio de conjuro una vez por descanso largo."
           }
         ]
       },
@@ -1261,12 +1399,14 @@
           {
             "id": "level-3-channel-divinity",
             "name": "Channel Divinity",
-            "type": "class"
+            "type": "class",
+            "description": "Canalizás energía divina para producir efectos sobrenaturales. Obtenés usos limitados y recuperás algunos al terminar un descanso corto o largo."
           },
           {
             "id": "level-3-paladin-subclass",
             "name": "Paladin Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1276,7 +1416,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1286,12 +1427,14 @@
           {
             "id": "level-5-extra-attack",
             "name": "Extra Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar dos ataques en lugar de uno."
           },
           {
             "id": "level-5-faithful-steed",
             "name": "Faithful Steed",
-            "type": "class"
+            "type": "class",
+            "description": "Siempre tenés preparado Find Steed y podés lanzarlo sin gastar un espacio de conjuro una vez por descanso largo."
           }
         ]
       },
@@ -1301,7 +1444,8 @@
           {
             "id": "level-6-aura-of-protection",
             "name": "Aura of Protection",
-            "type": "class"
+            "type": "class",
+            "description": "Vos y tus aliados cercanos añadís tu modificador de Carisma a las tiradas de salvación mientras estés consciente."
           }
         ]
       },
@@ -1311,7 +1455,8 @@
           {
             "id": "level-7-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1321,7 +1466,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1331,7 +1477,8 @@
           {
             "id": "level-9-abjure-foes",
             "name": "Abjure Foes",
-            "type": "class"
+            "type": "class",
+            "description": "Podés gastar Canalizar Divinidad para intimidar sobrenaturalmente a enemigos cercanos, imponiéndoles una condición si fallan la salvación."
           }
         ]
       },
@@ -1341,7 +1488,8 @@
           {
             "id": "level-10-aura-of-courage",
             "name": "Aura of Courage",
-            "type": "class"
+            "type": "class",
+            "description": "Vos y tus aliados cercanos no pueden quedar asustados mientras estés consciente."
           }
         ]
       },
@@ -1351,7 +1499,8 @@
           {
             "id": "level-11-radiant-strikes",
             "name": "Radiant Strikes",
-            "type": "class"
+            "type": "class",
+            "description": "Tus ataques con armas infligen daño radiante adicional."
           }
         ]
       },
@@ -1361,7 +1510,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1371,7 +1521,8 @@
           {
             "id": "level-14-restoring-touch",
             "name": "Restoring Touch",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando usás Imposición de Manos, también podés terminar ciertas condiciones en el objetivo gastando puntos de tu reserva."
           }
         ]
       },
@@ -1381,7 +1532,8 @@
           {
             "id": "level-15-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1391,7 +1543,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1401,7 +1554,8 @@
           {
             "id": "level-18-aura-expansion",
             "name": "Aura Expansion",
-            "type": "class"
+            "type": "class",
+            "description": "El alcance de tus auras de paladín aumenta."
           }
         ]
       },
@@ -1411,7 +1565,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -1421,7 +1576,8 @@
           {
             "id": "level-20-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       }
@@ -1435,17 +1591,20 @@
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-favored-enemy",
             "name": "Favored Enemy",
-            "type": "class"
+            "type": "class",
+            "description": "Siempre tenés preparado Hunter’s Mark y podés lanzarlo sin gastar un espacio de conjuro un número limitado de veces por descanso largo."
           },
           {
             "id": "level-1-weapon-mastery",
             "name": "Weapon Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar las propiedades de maestría de un número determinado de armas con las que tengas competencia. Podés cambiar las armas elegidas al terminar un descanso largo."
           }
         ]
       },
@@ -1455,12 +1614,14 @@
           {
             "id": "level-2-deft-explorer",
             "name": "Deft Explorer",
-            "type": "class"
+            "type": "class",
+            "description": "Obtenés Expertise en una habilidad y aprendés idiomas adicionales según la característica."
           },
           {
             "id": "level-2-fighting-style",
             "name": "Fighting Style",
-            "type": "class"
+            "type": "class",
+            "description": "Adquirís una dote de Estilo de Combate para especializarte en una forma particular de luchar."
           }
         ]
       },
@@ -1470,7 +1631,8 @@
           {
             "id": "level-3-ranger-subclass",
             "name": "Ranger Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1480,7 +1642,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1490,7 +1653,8 @@
           {
             "id": "level-5-extra-attack",
             "name": "Extra Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando realizás la acción de Atacar en tu turno, podés realizar dos ataques en lugar de uno."
           }
         ]
       },
@@ -1500,7 +1664,8 @@
           {
             "id": "level-6-roving",
             "name": "Roving",
-            "type": "class"
+            "type": "class",
+            "description": "Tu velocidad aumenta y obtenés velocidades de trepar y nadar iguales a tu velocidad."
           }
         ]
       },
@@ -1510,7 +1675,8 @@
           {
             "id": "level-7-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1520,7 +1686,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1530,7 +1697,8 @@
           {
             "id": "level-9-expertise",
             "name": "Expertise",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís habilidades en las que ya tenés competencia y duplicás tu bonificador por competencia para las pruebas que hagas con ellas."
           }
         ]
       },
@@ -1540,7 +1708,8 @@
           {
             "id": "level-10-tireless",
             "name": "Tireless",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción, podés darte puntos de golpe temporales; además, reducís el agotamiento al terminar un descanso corto."
           }
         ]
       },
@@ -1550,7 +1719,8 @@
           {
             "id": "level-11-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1560,7 +1730,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1570,7 +1741,8 @@
           {
             "id": "level-13-relentless-hunter",
             "name": "Relentless Hunter",
-            "type": "class"
+            "type": "class",
+            "description": "Concentrarte en Hunter’s Mark se vuelve más fiable y es más difícil que ciertos daños interrumpan tu concentración."
           }
         ]
       },
@@ -1580,7 +1752,8 @@
           {
             "id": "level-14-nature-s-veil",
             "name": "Nature’s Veil",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, podés volverte invisible hasta el comienzo de tu próximo turno. Tenés usos limitados."
           }
         ]
       },
@@ -1590,7 +1763,8 @@
           {
             "id": "level-15-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1600,7 +1774,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1610,7 +1785,8 @@
           {
             "id": "level-18-feral-senses",
             "name": "Feral Senses",
-            "type": "class"
+            "type": "class",
+            "description": "Tenés percepción sobrenatural que te permite detectar criaturas invisibles cercanas bajo las condiciones indicadas."
           }
         ]
       },
@@ -1620,7 +1796,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -1630,7 +1807,8 @@
           {
             "id": "level-20-foe-slayer",
             "name": "Foe Slayer",
-            "type": "class"
+            "type": "class",
+            "description": "El daño adicional de Hunter’s Mark aumenta y podés usarlo para mejorar una tirada de ataque contra el objetivo marcado."
           }
         ]
       }
@@ -1644,22 +1822,26 @@
           {
             "id": "level-1-expertise",
             "name": "Expertise",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís habilidades en las que ya tenés competencia y duplicás tu bonificador por competencia para las pruebas que hagas con ellas."
           },
           {
             "id": "level-1-sneak-attack",
             "name": "Sneak Attack",
-            "type": "class"
+            "type": "class",
+            "description": "Una vez por turno, infligís daño adicional al impactar con un arma con sutileza o a distancia si tenés ventaja o se cumple otra condición de ataque furtivo."
           },
           {
             "id": "level-1-thieves-cant",
             "name": "Thieves’ Cant",
-            "type": "class"
+            "type": "class",
+            "description": "Conocés una mezcla secreta de dialecto, jerga y códigos que te permite comunicar mensajes ocultos y comprender señales de ladrones."
           },
           {
             "id": "level-1-weapon-mastery",
             "name": "Weapon Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Podés usar las propiedades de maestría de un número determinado de armas con las que tengas competencia. Podés cambiar las armas elegidas al terminar un descanso largo."
           }
         ]
       },
@@ -1669,7 +1851,8 @@
           {
             "id": "level-2-cunning-action",
             "name": "Cunning Action",
-            "type": "class"
+            "type": "class",
+            "description": "En cada uno de tus turnos, podés usar una acción adicional para Correr, Retirarte o Esconderte."
           }
         ]
       },
@@ -1679,12 +1862,14 @@
           {
             "id": "level-3-rogue-subclass",
             "name": "Rogue Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           },
           {
             "id": "level-3-steady-aim",
             "name": "Steady Aim",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, obtenés ventaja en tu siguiente tirada de ataque durante el turno actual, siempre que no te hayas movido y aceptes no moverte después."
           }
         ]
       },
@@ -1694,7 +1879,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1704,12 +1890,14 @@
           {
             "id": "level-5-cunning-strike",
             "name": "Cunning Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando aplicás Ataque Furtivo, podés renunciar a parte de su daño para añadir un efecto táctico especial."
           },
           {
             "id": "level-5-uncanny-dodge",
             "name": "Uncanny Dodge",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando un atacante que podés ver te impacta, podés usar tu reacción para reducir a la mitad el daño del ataque."
           }
         ]
       },
@@ -1719,7 +1907,8 @@
           {
             "id": "level-6-expertise",
             "name": "Expertise",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís habilidades en las que ya tenés competencia y duplicás tu bonificador por competencia para las pruebas que hagas con ellas."
           }
         ]
       },
@@ -1729,12 +1918,14 @@
           {
             "id": "level-7-evasion",
             "name": "Evasion",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando un efecto te permite hacer una salvación de Destreza para recibir la mitad del daño, no recibís daño si la superás y solo la mitad si la fallás."
           },
           {
             "id": "level-7-reliable-talent",
             "name": "Reliable Talent",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando hacés una prueba de característica que incluye tu bonificador por competencia, tratás los resultados bajos del d20 como un 10."
           }
         ]
       },
@@ -1744,7 +1935,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1754,7 +1946,8 @@
           {
             "id": "level-9-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1764,7 +1957,8 @@
           {
             "id": "level-10-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1774,7 +1968,8 @@
           {
             "id": "level-11-improved-cunning-strike",
             "name": "Improved Cunning Strike",
-            "type": "class"
+            "type": "class",
+            "description": "Tus opciones de Golpe Astuto mejoran y podés aplicar efectos adicionales."
           }
         ]
       },
@@ -1784,7 +1979,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1794,7 +1990,8 @@
           {
             "id": "level-13-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1804,7 +2001,8 @@
           {
             "id": "level-14-devious-strikes",
             "name": "Devious Strikes",
-            "type": "class"
+            "type": "class",
+            "description": "Tus Golpes Astutos obtienen opciones más poderosas para debilitar o controlar a tus enemigos."
           }
         ]
       },
@@ -1814,7 +2012,8 @@
           {
             "id": "level-15-slippery-mind",
             "name": "Slippery Mind",
-            "type": "class"
+            "type": "class",
+            "description": "Obtenés competencia en tiradas de salvación de Sabiduría y Carisma."
           }
         ]
       },
@@ -1824,7 +2023,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1834,7 +2034,8 @@
           {
             "id": "level-17-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1844,7 +2045,8 @@
           {
             "id": "level-18-elusive",
             "name": "Elusive",
-            "type": "class"
+            "type": "class",
+            "description": "Ninguna tirada de ataque contra vos puede tener ventaja mientras no estés incapacitado."
           }
         ]
       },
@@ -1854,7 +2056,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -1864,7 +2067,8 @@
           {
             "id": "level-20-stroke-of-luck",
             "name": "Stroke of Luck",
-            "type": "class"
+            "type": "class",
+            "description": "Cuando fallás una prueba de característica, podés convertir el resultado del d20 en un 20. También podés convertir un ataque fallido contra un objetivo válido en un impacto."
           }
         ]
       }
@@ -1878,12 +2082,14 @@
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-innate-sorcery",
             "name": "Innate Sorcery",
-            "type": "class"
+            "type": "class",
+            "description": "Como acción adicional, desatás tu magia innata durante un tiempo limitado, mejorando la CD de tus conjuros de hechicero y obteniendo ventaja en sus tiradas de ataque."
           }
         ]
       },
@@ -1893,12 +2099,14 @@
           {
             "id": "level-2-font-of-magic",
             "name": "Font of Magic",
-            "type": "class"
+            "type": "class",
+            "description": "Tenés puntos de hechicería que podés gastar para crear espacios de conjuro o convertir espacios de conjuro en puntos de hechicería."
           },
           {
             "id": "level-2-metamagic",
             "name": "Metamagic",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés opciones que te permiten modificar la forma en que lanzás tus conjuros gastando puntos de hechicería."
           }
         ]
       },
@@ -1908,7 +2116,8 @@
           {
             "id": "level-3-sorcerer-subclass",
             "name": "Sorcerer Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1918,7 +2127,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1928,7 +2138,8 @@
           {
             "id": "level-5-sorcerous-restoration",
             "name": "Sorcerous Restoration",
-            "type": "class"
+            "type": "class",
+            "description": "Recuperás puntos de hechicería al terminar un descanso corto."
           }
         ]
       },
@@ -1938,7 +2149,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1948,7 +2160,8 @@
           {
             "id": "level-7-sorcery-incarnate",
             "name": "Sorcery Incarnate",
-            "type": "class"
+            "type": "class",
+            "description": "Mientras tu Hechicería Innata está activa, podés usar más opciones de Metamagia y potenciar tus conjuros."
           }
         ]
       },
@@ -1958,7 +2171,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1968,7 +2182,8 @@
           {
             "id": "level-10-metamagic",
             "name": "Metamagic",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés opciones que te permiten modificar la forma en que lanzás tus conjuros gastando puntos de hechicería."
           }
         ]
       },
@@ -1978,7 +2193,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -1988,7 +2204,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -1998,7 +2215,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2008,7 +2226,8 @@
           {
             "id": "level-17-metamagic",
             "name": "Metamagic",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés opciones que te permiten modificar la forma en que lanzás tus conjuros gastando puntos de hechicería."
           }
         ]
       },
@@ -2018,7 +2237,8 @@
           {
             "id": "level-18-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2028,7 +2248,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -2038,7 +2259,8 @@
           {
             "id": "level-20-arcane-apotheosis",
             "name": "Arcane Apotheosis",
-            "type": "class"
+            "type": "class",
+            "description": "Tu magia alcanza su apogeo y podés aplicar una opción de Metamagia sin gastar puntos de hechicería bajo las condiciones indicadas."
           }
         ]
       }
@@ -2052,12 +2274,14 @@
           {
             "id": "level-1-eldritch-invocations",
             "name": "Eldritch Invocations",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés invocaciones sobrenaturales que te conceden capacidades mágicas, mejoras y otros dones. Algunas tienen requisitos de nivel o de otras invocaciones."
           },
           {
             "id": "level-1-pact-magic",
             "name": "Pact Magic",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés conjuros arcanos mediante un pacto sobrenatural. Recuperás tus espacios de conjuro al terminar un descanso corto o largo."
           }
         ]
       },
@@ -2067,7 +2291,8 @@
           {
             "id": "level-2-magical-cunning",
             "name": "Magical Cunning",
-            "type": "class"
+            "type": "class",
+            "description": "Podés realizar un ritual para recuperar parte de tus espacios de conjuro de Pacto."
           }
         ]
       },
@@ -2077,7 +2302,8 @@
           {
             "id": "level-3-warlock-subclass",
             "name": "Warlock Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2087,7 +2313,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2097,7 +2324,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2107,7 +2335,8 @@
           {
             "id": "level-9-contact-patron",
             "name": "Contact Patron",
-            "type": "class"
+            "type": "class",
+            "description": "Podés comunicarte sobrenaturalmente con tu patrón para pedir conocimiento o asistencia mediante un ritual."
           }
         ]
       },
@@ -2117,7 +2346,8 @@
           {
             "id": "level-10-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2127,7 +2357,8 @@
           {
             "id": "level-11-mystic-arcanum-level-6-spell",
             "name": "Mystic Arcanum (Level 6 Spell)",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís un conjuro de nivel 6 de brujo que podés lanzar una vez sin gastar un espacio de conjuro. Recuperás el uso al terminar un descanso largo."
           }
         ]
       },
@@ -2137,7 +2368,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2147,7 +2379,8 @@
           {
             "id": "level-13-mystic-arcanum-level-7-spell",
             "name": "Mystic Arcanum (Level 7 Spell)",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís un conjuro de nivel 7 de brujo que podés lanzar una vez sin gastar un espacio de conjuro. Recuperás el uso al terminar un descanso largo."
           }
         ]
       },
@@ -2157,7 +2390,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2167,7 +2401,8 @@
           {
             "id": "level-15-mystic-arcanum-level-8-spell",
             "name": "Mystic Arcanum (Level 8 Spell)",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís un conjuro de nivel 8 de brujo que podés lanzar una vez sin gastar un espacio de conjuro. Recuperás el uso al terminar un descanso largo."
           }
         ]
       },
@@ -2177,7 +2412,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2187,7 +2423,8 @@
           {
             "id": "level-17-mystic-arcanum-level-9-spell",
             "name": "Mystic Arcanum (Level 9 Spell)",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís un conjuro de nivel 9 de brujo que podés lanzar una vez sin gastar un espacio de conjuro. Recuperás el uso al terminar un descanso largo."
           }
         ]
       },
@@ -2197,7 +2434,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -2207,7 +2445,8 @@
           {
             "id": "level-20-eldritch-master",
             "name": "Eldritch Master",
-            "type": "class"
+            "type": "class",
+            "description": "Podés realizar un ritual breve para recuperar todos tus espacios de conjuro de Pacto."
           }
         ]
       }
@@ -2221,17 +2460,20 @@
           {
             "id": "level-1-spellcasting",
             "name": "Spellcasting",
-            "type": "class"
+            "type": "class",
+            "description": "Aprendés y lanzás conjuros de tu lista de clase usando la característica de lanzamiento indicada. La cantidad de trucos, conjuros preparados y espacios disponibles depende de tu nivel."
           },
           {
             "id": "level-1-ritual-adept",
             "name": "Ritual Adept",
-            "type": "class"
+            "type": "class",
+            "description": "Podés lanzar como ritual los conjuros de mago que tengas en tu libro de conjuros y que tengan la etiqueta de ritual."
           },
           {
             "id": "level-1-arcane-recovery",
             "name": "Arcane Recovery",
-            "type": "class"
+            "type": "class",
+            "description": "Una vez al día, al terminar un descanso corto, recuperás espacios de conjuro gastados cuyo nivel total no supere el límite indicado."
           }
         ]
       },
@@ -2241,7 +2483,8 @@
           {
             "id": "level-2-scholar",
             "name": "Scholar",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una habilidad asociada con el estudio y obtenés Expertise en ella."
           }
         ]
       },
@@ -2251,7 +2494,8 @@
           {
             "id": "level-3-wizard-subclass",
             "name": "Wizard Subclass",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2261,7 +2505,8 @@
           {
             "id": "level-4-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2271,7 +2516,8 @@
           {
             "id": "level-5-memorize-spell",
             "name": "Memorize Spell",
-            "type": "class"
+            "type": "class",
+            "description": "Al terminar un descanso corto, podés estudiar tu libro de conjuros y reemplazar un conjuro preparado por otro de tu libro."
           }
         ]
       },
@@ -2281,7 +2527,8 @@
           {
             "id": "level-6-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2291,7 +2538,8 @@
           {
             "id": "level-8-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2301,7 +2549,8 @@
           {
             "id": "level-10-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2311,7 +2560,8 @@
           {
             "id": "level-12-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2321,7 +2571,8 @@
           {
             "id": "level-14-subclass-feature",
             "name": "Subclass Feature",
-            "type": "subclass"
+            "type": "subclass",
+            "description": "En este nivel obtenés una característica de tu subclase. El efecto concreto depende de la subclase que hayas elegido."
           }
         ]
       },
@@ -2331,7 +2582,8 @@
           {
             "id": "level-16-ability-score-improvement",
             "name": "Ability Score Improvement",
-            "type": "class"
+            "type": "class",
+            "description": "Aumentás una o más puntuaciones de característica, o elegís una dote para la que cumplas los requisitos, según las reglas de mejora de característica."
           }
         ]
       },
@@ -2341,7 +2593,8 @@
           {
             "id": "level-18-spell-mastery",
             "name": "Spell Mastery",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís un conjuro de nivel 1 y uno de nivel 2 de tu libro. Mientras los tengas preparados, podés lanzarlos a su nivel más bajo sin gastar espacios de conjuro."
           }
         ]
       },
@@ -2351,7 +2604,8 @@
           {
             "id": "level-19-epic-boon",
             "name": "Epic Boon",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís una dote de Don Épico para la que cumplas los requisitos."
           }
         ]
       },
@@ -2361,7 +2615,8 @@
           {
             "id": "level-20-signature-spells",
             "name": "Signature Spells",
-            "type": "class"
+            "type": "class",
+            "description": "Elegís dos conjuros de nivel 3 de tu libro. Siempre los tenés preparados y podés lanzar cada uno una vez sin gastar un espacio de conjuro por descanso corto o largo."
           }
         ]
       }

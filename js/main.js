@@ -230,6 +230,14 @@ const getSubclassSkillRule = () => {
     return rule;
 };
 
+// Bonificador de pruebas de Thaumaturge / Magician: suma el modificador de WIS (mínimo +1) a las habilidades indicadas
+const getAbilityCheckBonus = (skillId) => getClassChoiceList()
+    .filter((choice) => isClassChoiceVisible(choice) && choice.options)
+    .flatMap((choice) => getClassChoiceSlots(choice).map((value) => getChoiceOption(choice, getChoiceOptionId(value))))
+    .map((option) => option?.grants?.abilityCheckBonus)
+    .filter((bonus) => bonus?.skills.includes(skillId))
+    .reduce((sum, bonus) => sum + Math.max(calculateMod(characteristics[bonus.bonusFrom.toLowerCase()]), bonus.minimum ?? 0), 0);
+
 const updateSkills = () => {
     const subclassRule = getSubclassSkillRule();
     skillChoiceLimit = classSkillRule.choose + subclassRule.choose;
@@ -248,7 +256,7 @@ const updateSkills = () => {
 
     Object.entries(skillControls).forEach(([id, { name, ability, paragraph, item, checkbox }]) => {
         const expert = checkbox.checked && expertiseSkills.has(id);
-        const mod = calculateMod(characteristics[ability]) + (checkbox.checked ? pb : 0) + (expert ? pb : 0);
+        const mod = calculateMod(characteristics[ability]) + (checkbox.checked ? pb : 0) + (expert ? pb : 0) + getAbilityCheckBonus(id);
         paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}: ${formatMod(mod)}`;
         checkbox.disabled = !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
 
@@ -607,6 +615,7 @@ const classChoicesList = document.getElementById('class-choices-list');
 const classChoicesStatus = document.getElementById('class-choices-status');
 let classChoices = {};
 let choiceCatalogs = {};
+let spellcastingData = {};
 // Forma: { [choiceId]: [valor de cada tarjeta] }
 let classChoiceState = {};
 
@@ -629,15 +638,39 @@ const getFeatCandidates = (catalogId, constraints) => getCatalogItems(catalogId)
 
 const getChoiceOption = (choice, optionId) => (choice.options ?? []).find((option) => option.id === optionId);
 
-// Una opción de tipo feat guarda "optionId:featId"; ningún ID contiene ":"
+// Una opción guarda "optionId" o "optionId:pick1,pick2"; ningún ID contiene ":" ni ","
 const getChoiceOptionId = (value) => (value ?? '').split(':')[0];
 const getChoiceFeatId = (value) => (value ?? '').split(':')[1] ?? '';
 
+// Cuántas elecciones pide la opción: feat (1), spells (choose) o cantrips extra (grants.extraCantrips)
+const getOptionPickCount = (option) => {
+    if (!option) return 0;
+    if (option.selection === 'feat') return 1;
+    if (option.selection === 'spells') return option.choose ?? 0;
+    return option.grants?.extraCantrips ?? 0;
+};
+
+const getClassCantrips = () => (spellcastingData.spells ?? [])
+    .filter((spell) => spell.level === 0 && spell.classes?.includes(classSelect.value));
+
+const getOptionPickPool = (option) => {
+    if (option.selection === 'feat') return getFeatCandidates(option.catalog, option.constraints);
+    if (option.selection === 'spells') return getCatalogItems(option.catalog);
+    return getClassCantrips();
+};
+
+const getOptionPicks = (value, count) => {
+    const picks = getChoiceFeatId(value).split(',');
+    return Array.from({ length: count }, (_, index) => picks[index] ?? '');
+};
+
+const buildOptionValue = (optionId, picks) => (picks.some(Boolean) ? `${optionId}:${picks.join(',')}` : optionId);
+
 const isChoiceSlotComplete = (choice, value) => {
     if (!value) return false;
-    if (choice.selection !== 'choice') return true;
+    if (choice.selection !== 'choice' && choice.selection !== 'oneOf') return true;
     const option = getChoiceOption(choice, getChoiceOptionId(value));
-    return option?.selection !== 'feat' || Boolean(getChoiceFeatId(value));
+    return getOptionPicks(value, getOptionPickCount(option)).every(Boolean);
 };
 
 const getChosenInvocationIds = () => getClassChoiceList()
@@ -660,15 +693,14 @@ const getSkillCandidates = (choice) => {
 };
 
 const isValidClassChoiceValue = (choice, value, previousValues) => {
-    if (choice.selection === 'oneOf') {
-        return (choice.options ?? []).some((option) => option.id === value);
-    }
-    if (choice.selection === 'choice') {
-        const [optionId, featId] = value.split(':');
-        const option = getChoiceOption(choice, optionId);
+    if (choice.selection === 'oneOf' || choice.selection === 'choice') {
+        const option = getChoiceOption(choice, getChoiceOptionId(value));
         if (!option) return false;
-        if (option.selection !== 'feat') return !featId;
-        return !featId || getFeatCandidates(option.catalog, option.constraints).some((item) => item.id === featId);
+        const count = getOptionPickCount(option);
+        if (!count) return !value.includes(':');
+        const filled = getOptionPicks(value, count).filter(Boolean);
+        const pool = getOptionPickPool(option);
+        return filled.every((id) => pool.some((item) => item.id === id)) && new Set(filled).size === filled.length;
     }
     if (choice.selection === 'skill' || choice.selection === 'skillExpertise') {
         if (!getSkillCandidates(choice).includes(value)) return false;
@@ -732,12 +764,14 @@ const createOptionDetails = (option) => {
         paragraph.textContent = option.description;
         details.push(paragraph);
     }
-    if (option.selection && option.selection !== 'feat') {
+    if (option.selection && option.selection !== 'feat' && option.selection !== 'spells') {
         details.push(createMessage(`TODO: Implement ${option.selection} selection`));
     }
-    Object.keys(option.grants ?? {}).forEach((grant) => {
-        details.push(createMessage(`TODO: Implement ${grant} grant`));
-    });
+    Object.keys(option.grants ?? {})
+        .filter((grant) => grant !== 'extraCantrips' && grant !== 'abilityCheckBonus')
+        .forEach((grant) => {
+            details.push(createMessage(`TODO: Implement ${grant} grant`));
+        });
     return details;
 };
 
@@ -839,36 +873,61 @@ const createCatalogSelect = (choice, index, slots, candidates, labelText, format
     return [label, select, ...details];
 };
 
+// Elecciones anidadas de una opción: radios para feats, selects para cantrips o conjuros
+const createOptionPicks = (choice, index, slots, option, count) => {
+    const picks = getOptionPicks(slots[index], count);
+    if (option.selection === 'feat') {
+        return createFeatOptions(
+            `class-choice-${choice.id}-${index}-${option.id}-feat`,
+            option.catalog,
+            option.constraints,
+            picks[0],
+            (featId) => setClassChoiceValue(choice, index, buildOptionValue(option.id, [featId])),
+        );
+    }
+    const pool = getOptionPickPool(option);
+    return picks.flatMap((pick, pickIndex) => {
+        const taken = picks.filter((id, i) => i !== pickIndex && id);
+        const selectId = `class-choice-${choice.id}-${index}-${option.id}-${pickIndex}`;
+
+        const label = document.createElement('label');
+        label.htmlFor = selectId;
+        label.classList.add('form-label');
+        label.textContent = `Truco ${pickIndex + 1}`;
+
+        const select = document.createElement('select');
+        select.id = selectId;
+        select.classList.add('form-select');
+        select.append(new Option('-- Seleccionar --', ''));
+        pool
+            .filter((item) => !taken.includes(item.id))
+            .forEach((item) => select.append(new Option(item.name, item.id)));
+        select.value = pick;
+        select.addEventListener('change', () => {
+            const next = [...picks];
+            next[pickIndex] = select.value;
+            setClassChoiceValue(choice, index, buildOptionValue(option.id, next));
+        });
+
+        return [label, select];
+    });
+};
+
 const createChoiceCardContent = (choice, index, slots) => {
     if (choice.selection === 'oneOf' || choice.selection === 'choice') {
         const name = `class-choice-${choice.id}-${index}`;
         const selectedOptionId = getChoiceOptionId(slots[index]);
         return (choice.options ?? []).map((option) => {
-            if (option.selection !== 'feat') {
-                return createOptionItem(
-                    name,
-                    option,
-                    selectedOptionId === option.id,
-                    (value) => setClassChoiceValue(choice, index, value),
-                );
-            }
-            // Opción con feat anidado: al elegirla se muestra la lista de feats y el valor guardado es "optionId:featId"
-            const nested = selectedOptionId === option.id
-                ? createFeatOptions(
-                    `${name}-${option.id}-feat`,
-                    option.catalog,
-                    option.constraints,
-                    getChoiceFeatId(slots[index]),
-                    (featId) => setClassChoiceValue(choice, index, `${option.id}:${featId}`),
-                )
-                : [];
+            const selected = selectedOptionId === option.id;
+            const count = getOptionPickCount(option);
+            const nested = selected && count ? createOptionPicks(choice, index, slots, option, count) : [];
             const nestedList = document.createElement('div');
             nestedList.classList.add('ms-4');
             nestedList.append(...nested);
             return createOptionItem(
                 name,
                 option,
-                selectedOptionId === option.id,
+                selected,
                 (value) => setClassChoiceValue(choice, index, value),
                 nested.length ? [nestedList] : [],
             );
@@ -1188,13 +1247,14 @@ inventorySearch.addEventListener('blur', hideSuggestions);
 
 // Funciones
 async function loadClassesJSON() {
-    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, weaponsResponse] = await Promise.all([
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, weaponsResponse] = await Promise.all([
         fetch('./data/classes.json'),
         fetch('./data/skills.json'),
         fetch('./data/subclasses.json'),
         fetch('./data/classChoices.json'),
         fetch('./data/classFeatures.json'),
         fetch('./data/choiceCatalogs.json'),
+        fetch('./data/spellcasting.json'),
         fetch('./data/weapons.json'),
     ]);
     classes = await classesResponse.json();
@@ -1203,6 +1263,7 @@ async function loadClassesJSON() {
     classChoices = await classChoicesResponse.json();
     classFeatures = await classFeaturesResponse.json();
     choiceCatalogs = await choiceCatalogsResponse.json();
+    spellcastingData = await spellcastingResponse.json();
     const weaponsData = await weaponsResponse.json();
     weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
     buildSkillsList();
