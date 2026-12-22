@@ -3333,7 +3333,7 @@
       "name": "Finger Of Death",
       "level": 7,
       "school": "necromancy",
-      "description": "Desatas una energía negativa hacia una criatura que puedas ver dentro del alcance. El objetivo hace una tirada de salvación de Constitución; sufrirá 748 + 30 de daño necrótico si la falla o la mitad del daño si la supera.",
+      "description": "Desatas una energía negativa hacia una criatura que puedas ver dentro del alcance. El objetivo hace una tirada de salvación de Constitución; sufrirá 7d8 + 30 de daño necrótico si la falla o la mitad del daño si la supera.",
       "range": {
         "text": "60 feet"
       },
@@ -3629,7 +3629,7 @@
       "range": {
         "text": "Touch"
       },
-      "castingTime": "l O minutes",
+      "castingTime": "10 minutes",
       "duration": {
         "text": "l day",
         "concentration": false
@@ -4419,9 +4419,9 @@
       "range": {
         "text": "60 feet"
       },
-      "castingTime": "Reaction , which yo u ta ke in res ponse to taki ng damage from a creature that you can see withi n 60 feet of yourself",
+      "castingTime": "Reaction , which you take in response to taking damage from a creature that you can see within 60 feet of yourself",
       "duration": {
-        "text": "Instanta neous",
+        "text": "Instantaneous",
         "concentration": false
       },
       "components": {
@@ -4691,7 +4691,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Instan taneous",
+        "text": "Instantaneous",
         "concentration": false
       },
       "components": {
@@ -5073,7 +5073,7 @@
       "range": {
         "text": "Self"
       },
-      "castingTime": "Bonus Action, which you take immedi- ately after hitting or missing a target with a ranged attack using a weapon",
+      "castingTime": "Bonus Action, which you take immediately after hitting or missing a target with a ranged attack using a weapon",
       "duration": {
         "text": "Instantaneous",
         "concentration": false
@@ -5601,7 +5601,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "l round",
+        "text": "1 round",
         "concentration": false
       },
       "components": {
@@ -5765,7 +5765,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "l m inute",
+        "text": "1 minute",
         "concentration": false
       },
       "components": {
@@ -6296,7 +6296,7 @@
       },
       "castingTime": "1 hour",
       "duration": {
-        "text": "24 hou rs",
+        "text": "24 hours",
         "concentration": false
       },
       "components": {
@@ -6674,7 +6674,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Concentration, up to l day",
+        "text": "Concentration, up to 1 day",
         "concentration": true
       },
       "components": {
@@ -7156,7 +7156,7 @@
       },
       "castingTime": "Bonus Action",
       "duration": {
-        "text": "1 min ute",
+        "text": "1 minute",
         "concentration": false
       },
       "components": {
@@ -7236,7 +7236,7 @@
       "range": {
         "text": "Self"
       },
-      "castingTime": "Bonus Action, which you take immedi- ately after hitting a target with a Melee weapon or an Unarmed Strike",
+      "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
       "duration": {
         "text": "1 minute",
         "concentration": false
@@ -7433,7 +7433,7 @@
       },
       "castingTime": "Reaction, which you take when you are hit by an attack roll or targeted by the Magic Missile spell",
       "duration": {
-        "text": "l round",
+        "text": "1 round",
         "concentration": false
       },
       "components": {
@@ -7510,7 +7510,7 @@
       "range": {
         "text": "Self"
       },
-      "castingTime": "Bonus Action, which you take immedi- ately after hitting a creature with a Melee weapon or an Unarmed Strike",
+      "castingTime": "Bonus Action, which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike",
       "duration": {
         "text": "Concentration, up to 1 minute",
         "concentration": true
@@ -7923,7 +7923,7 @@
       "range": {
         "text": "Self"
       },
-      "castingTime": "Bonus Action, which you take immedi- ately after hitting a creature with a Melee weapon or an Unarmed Strike",
+      "castingTime": "Bonus Action, which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike",
       "duration": {
         "text": "Instantaneous",
         "concentration": false
@@ -8520,7 +8520,7 @@
       "school": "divination",
       "description": "Creas un enlace telepático entre tú y una criatura voluntaria que conozcas. El objetivo puede estar en cualquier lugar del mismo plano de existencia que tú, pero el conjuro terminará si dejáis de estar en el mismo plano.",
       "range": {
-        "text": "Unlimited Comp_onents: V, S, M (a pair of linked silver rings)"
+        "text": "Unlimited Components: V, S, M (a pair of linked silver rings)"
       },
       "castingTime": "Action",
       "duration": {
@@ -8576,7 +8576,7 @@
       },
       "castingTime": "1 minute",
       "duration": {
-        "text": "l round",
+        "text": "1 round",
         "concentration": false
       },
       "components": {
@@ -8680,7 +8680,7 @@
       "range": {
         "text": "Self"
       },
-      "castingTime": "Bonus Action, which you take immedi- ately after hitting a target with a Melee weapon or an Unarmed Strike",
+      "castingTime": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
       "duration": {
         "text": "Instantaneous",
         "concentration": false
