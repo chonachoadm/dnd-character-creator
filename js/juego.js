@@ -149,8 +149,8 @@ const renderSkills = (s) => {
     elements.skillsList.replaceChildren(...Object.entries(data.skills).map(([id, skill]) => {
         const item = el('li', 'col');
         const isProficient = s.skillProficiencies.includes(id);
-        const label = `${skill.name}${expertise.has(id) ? ' (experto)' : ''}`;
-        const row = el('div', `d-flex justify-content-between align-items-center border rounded-2 px-3 py-2 ${isProficient ? 'border-warning text-warning fw-semibold' : ''}`);
+        const label = `${skill.name}${expertise.has(id) ? ' (experto)' : ''}:`;
+        const row = el('div', `d-flex align-items-center gap-1 border rounded-2 px-3 py-2 ${isProficient ? 'border-warning text-warning fw-semibold' : ''}`);
         row.append(el('span', '', label), el('span', '', formatMod(getSkillMod(s, id, expertise.has(id)))));
         item.append(row);
         return item;
