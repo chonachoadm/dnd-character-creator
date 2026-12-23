@@ -287,14 +287,15 @@ const updateSkills = () => {
     updateSelectionWarnings(Math.max(skillChoiceLimit - checkedCount, 0));
 
     const jackBonus = hasClassFeature('Jack of All Trades') ? Math.floor(pb / 2) : 0;
-    Object.entries(skillControls).forEach(([id, { name, ability, paragraph, item, checkbox }]) => {
+    Object.entries(skillControls).forEach(([id, { name, ability, paragraph, modifier, item, checkbox }]) => {
         const locked = speciesSkillIds.has(id);
         const expert = checkbox.checked && expertiseSkills.has(id);
         const mod = calculateMod(characteristics[ability])
             + (checkbox.checked ? pb : jackBonus)
             + (expert ? pb : 0)
             + getAbilityCheckBonus(id);
-        paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}: ${formatMod(mod)}`;
+        paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}`;
+        modifier.textContent = formatMod(mod);
         checkbox.disabled = locked || !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
 
         item.classList.toggle('border-warning', checkbox.checked);
@@ -340,6 +341,9 @@ const buildSkillsList = () => {
         const skillParaph = document.createElement('p');
         skillParaph.classList.add('m-0');
 
+        const skillModifier = document.createElement('p');
+        skillModifier.classList.add('m-0', 'fw-semibold');
+
         const checkbox = createProficiencyCheckbox(`skill-prof-${id}`);
         checkbox.addEventListener('change', () => {
             renderClassChoices();
@@ -349,8 +353,8 @@ const buildSkillsList = () => {
             if (!checkbox.disabled) checkbox.click();
         });
 
-        skillControls[id] = { name: skill.name, ability: skill.ability, paragraph: skillParaph, item: skillCard, checkbox };
-        skillCard.append(skillParaph, checkbox);
+        skillControls[id] = { name: skill.name, ability: skill.ability, paragraph: skillParaph, modifier: skillModifier, item: skillCard, checkbox };
+        skillCard.append(skillParaph, skillModifier, checkbox);
         skillsListItem.append(skillCard);
         skillsList.append(skillsListItem);
     });
