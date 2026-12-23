@@ -20,6 +20,45 @@
     color: #ffc107;
 }
 
+/* En pantallas pequeñas cada fila se apila en bloque, sin scroll horizontal */
+@media (max-width: 575.98px) {
+    .table-stack-mobile thead {
+        display: none;
+    }
+
+    .table-stack-mobile,
+    .table-stack-mobile tbody,
+    .table-stack-mobile tr,
+    .table-stack-mobile td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-stack-mobile tr {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+    }
+
+    .table-stack-mobile td {
+        padding: 0.25rem 0;
+        border: 0;
+    }
+
+    /* Nombre y categoría del arma comparten fila */
+    .table-stack-pair tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 0.75rem;
+    }
+
+    .table-stack-pair td:nth-child(-n+2) {
+        width: auto;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
 .skill-item:not(.skill-item-unavailable) {
     border-color: color-mix(in srgb, var(--bs-border-color) 50%, transparent);
 }
@@ -49,6 +88,30 @@
 .nav-pills .show > .nav-link {
     background-color: var(--class-color, var(--bs-primary));
     color: var(--class-text, #fff);
+}
+
+.btn-class {
+    --bs-btn-color: var(--class-text, #fff);
+    --bs-btn-bg: var(--class-color, var(--bs-primary));
+    --bs-btn-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-hover-color: var(--class-text, #fff);
+    --bs-btn-hover-bg: var(--class-light, var(--bs-primary));
+    --bs-btn-hover-border-color: var(--class-light, var(--bs-primary));
+    --bs-btn-active-color: var(--class-text, #fff);
+    --bs-btn-active-bg: var(--class-light, var(--bs-primary));
+    --bs-btn-active-border-color: var(--class-light, var(--bs-primary));
+}
+
+.btn-class-outline {
+    --bs-btn-color: var(--class-color, var(--bs-primary));
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-hover-color: var(--class-text, #fff);
+    --bs-btn-hover-bg: var(--class-color, var(--bs-primary));
+    --bs-btn-hover-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-active-color: var(--class-text, #fff);
+    --bs-btn-active-bg: var(--class-color, var(--bs-primary));
+    --bs-btn-active-border-color: var(--class-color, var(--bs-primary));
 }
 
 .skill-item.skill-item-species {

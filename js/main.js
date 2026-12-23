@@ -1782,6 +1782,22 @@ const removeSpell = (index) => {
     saveCharacter();
 };
 
+// Bonificador de ataque y daño de un conjuro; los de tirada de salvación muestran la CD
+const getSpellAttackInfo = (spell) => {
+    const { damage } = spell;
+    if (!damage) return null;
+    const ability = getSpeciesSpellAbilities().get(spell.id) ?? classes[classSelect.value]?.spellcastingAbility;
+    const spellMod = ability ? calculateMod(characteristics[ability]) : 0;
+    const spellAttackBonus = pb + spellMod;
+    const dice = damage.scaling?.filter((entry) => level >= entry.characterLevel).at(-1)?.dice ?? damage.dice;
+    const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';
+    const { castingModifier } = damage;
+    const attack = castingModifier.type === 'save'
+        ? `CD ${8 + spellAttackBonus}${castingModifier.ability ? ` (${abilityNames[castingModifier.ability]})` : ''}`
+        : formatMod(spellAttackBonus);
+    return { attack, damage: `${dice}${modifierText} ${damage.type}` };
+};
+
 // Un índice negativo marca un conjuro de especie (dote de origen): siempre está concedido y no se quita
 const createSpellRow = (id, index) => {
     const spell = spellsById[id];
@@ -1798,6 +1814,9 @@ const createSpellRow = (id, index) => {
     }
 
     const levelCell = createCell(spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`);
+    const info = getSpellAttackInfo(spell);
+    const attackCell = createCell(info?.attack ?? '—');
+    const damageCell = createCell(info?.damage ?? '—');
 
     const removeCell = document.createElement('td');
     if (index >= 0) {
@@ -1809,7 +1828,7 @@ const createSpellRow = (id, index) => {
         removeCell.append(removeButton);
     }
 
-    row.append(nameCell, levelCell, removeCell);
+    row.append(nameCell, levelCell, attackCell, damageCell, removeCell);
     return row;
 };
 

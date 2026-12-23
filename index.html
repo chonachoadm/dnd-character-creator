@@ -100,11 +100,6 @@
       </section>
 
       <section class="mt-4">
-        <h2 class="h4">Rasgos y características</h2>
-        <div id="features-list"></div>
-      </section>
-
-      <section class="mt-4">
         <h2 class="h4">Inventario</h2>
         <div class="row g-2 align-items-center mb-3">
           <div class="col-md-6">
@@ -122,7 +117,7 @@
           <input type="search" class="form-control" id="inventory-search" placeholder="Buscar arma..." autocomplete="off">
           <ul class="list-group position-absolute w-100 shadow-sm d-none inventory-suggestions" id="inventory-suggestions"></ul>
         </div>
-        <table class="table align-middle">
+        <table class="table align-middle table-stack-mobile table-stack-pair">
           <thead>
             <tr>
               <th scope="col">Arma</th>
@@ -143,11 +138,13 @@
           <input type="search" class="form-control" id="spell-search" placeholder="Buscar conjuro..." autocomplete="off">
           <ul class="list-group position-absolute w-100 shadow-sm d-none inventory-suggestions" id="spell-suggestions"></ul>
         </div>
-        <table class="table align-middle">
+        <table class="table align-middle table-stack-mobile">
           <thead>
             <tr>
               <th scope="col">Conjuro</th>
               <th scope="col">Nivel</th>
+              <th scope="col">Ataque</th>
+              <th scope="col">Daño</th>
               <th scope="col"><span class="visually-hidden">Acciones</span></th>
             </tr>
           </thead>
@@ -155,11 +152,16 @@
         </table>
       </section>
 
-      <div class="d-flex gap-2 mb-4">
-        <button class="btn btn-primary" id="export-character">Exportar personaje</button>
-        <button class="btn btn-outline-light" id="load-character">Cargar personaje</button>
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-class" id="export-character">Exportar personaje</button>
+        <button class="btn btn-class-outline" id="load-character">Cargar personaje</button>
         <input type="file" id="character-file" accept=".json,application/json" class="d-none" />
       </div>
+
+      <section class="mt-4 mb-4">
+        <h2 class="h4">Rasgos y características</h2>
+        <div id="features-list"></div>
+      </section>
     </main>
     <footer></footer>
     <script

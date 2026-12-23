@@ -7,6 +7,7 @@ import {
     formatMod,
     getArmorClass,
     getAttackRows,
+    getSpellAttackInfo,
     getAverageHp,
     getCatalogItem,
     getChoiceOption,
@@ -208,9 +209,12 @@ const renderSpells = (s) => {
     ];
     elements.spellList.replaceChildren(...rows.map(({ spell, origin }) => {
         const row = el('tr');
+        const info = getSpellAttackInfo(s, spell);
         row.append(
             el('td', '', spell.name),
             el('td', '', spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`),
+            el('td', '', info?.attack ?? '—'),
+            el('td', '', info ? `${info.damage} ${info.damageType ?? ''}`.trim() : '—'),
             el('td', '', origin),
         );
         return row;

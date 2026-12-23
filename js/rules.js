@@ -475,38 +475,44 @@ export const getAttackRows = (s) => {
         };
     });
 
-    const classSpellMod = getSpellcastingMod(s);
-    const speciesSpellAbilities = getSpeciesSpellAbilities(s);
     // Los conjuros concedidos por elecciones de clase también cuentan como ataques
     const attackSpellIds = [...new Set([...s.spells, ...getGrantedSpellIds(s)])];
     const spellRows = attackSpellIds
         .map((id) => data.spellsById[id])
         .filter((spell) => spell?.damage)
         .map((spell) => {
-            // Los conjuros de dotes de origen usan la habilidad elegida en la dote
-            const speciesAbility = speciesSpellAbilities.get(spell.id);
-            const spellMod = speciesAbility ? getSpellcastingMod(s, speciesAbility) : classSpellMod;
-            const spellAttackBonus = calculatePb(s.level) + spellMod;
-            const { damage } = spell;
-            const castingModifier = damage.castingModifier;
-            const dice = getSpellDamageDice(s, damage);
-            const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';
-
-            // En tiradas de salvación, la habilidad del objetivo se muestra junto a la CD
-            const attack = castingModifier.type === 'save'
-                ? `CD ${8 + spellAttackBonus}${castingModifier.ability ? ` (${abilityNames[castingModifier.ability]})` : ''}`
-                : formatMod(spellAttackBonus);
-
+            const { attack, damage, damageType } = getSpellAttackInfo(s, spell);
             return {
                 name: spell.name,
                 type: `Conjuro (${spell.level === 0 ? 'truco' : `nivel ${spell.level}`})`,
                 attack,
-                damage: `${dice}${modifierText}`,
-                damageType: damage.type,
+                damage,
+                damageType,
             };
         });
 
     return [...weaponRows, ...spellRows];
+};
+
+// Bonificador de ataque y daño de un conjuro; null si el conjuro no causa daño
+export const getSpellAttackInfo = (s, spell) => {
+    const { damage } = spell ?? {};
+    if (!damage) return null;
+
+    // Los conjuros de dotes de origen usan la habilidad elegida en la dote
+    const speciesAbility = getSpeciesSpellAbilities(s).get(spell.id);
+    const spellMod = speciesAbility ? getSpellcastingMod(s, speciesAbility) : getSpellcastingMod(s);
+    const spellAttackBonus = calculatePb(s.level) + spellMod;
+    const castingModifier = damage.castingModifier;
+    const dice = getSpellDamageDice(s, damage);
+    const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';
+
+    // En tiradas de salvación, la habilidad del objetivo se muestra junto a la CD
+    const attack = castingModifier.type === 'save'
+        ? `CD ${8 + spellAttackBonus}${castingModifier.ability ? ` (${abilityNames[castingModifier.ability]})` : ''}`
+        : formatMod(spellAttackBonus);
+
+    return { attack, damage: `${dice}${modifierText}`, damageType: damage.type };
 };
 
 export const getArmorClass = (s) => {
