@@ -10,7 +10,8 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js" defer></script>
+    <script src="js/class-theme.js"></script>
+    <script src="js/main.js" type="module"></script>
     <title>Document</title>
   </head>
   <body class="my-5">
@@ -33,18 +34,18 @@
         <div class="col-md-3">
           <div class="form-label">Nivel</div>
           <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-secondary" id="level-down">Bajar nivel</button>
-            <button class="btn btn-secondary" id="level-up">Subir nivel</button>
+            <button class="btn btn-secondary" id="level-down" aria-label="Bajar nivel">-</button>
+            <button class="btn btn-secondary" id="level-up" aria-label="Subir nivel">+</button>
           </div>
         </div>
-        <div class="col-md-3" id="hp-container"></div>
       </section>
 
-      <div class="d-flex flex-wrap gap-4 mb-4">
-        <div id="ac-container"></div>
-        <div id="pb-container"></div>
+      <div class="d-flex flex-wrap gap-3 mb-4">
         <div id="init-container"></div>
+        <div id="pb-container"></div>
         <div id="speed-container"></div>
+        <div id="ac-container"></div>
+        <div id="hp-container"></div>
       </div>
 
       <section class="mt-4">

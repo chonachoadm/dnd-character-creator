@@ -21,13 +21,34 @@
 }
 
 .skill-item:not(.skill-item-unavailable) {
-    border-color: rgba(211, 211, 211, 0.5);
+    border-color: color-mix(in srgb, var(--bs-border-color) 50%, transparent);
 }
 
 .skill-item.skill-item-unavailable {
     cursor: default;
     color: var(--bs-secondary-color);
     font-style: italic;
+}
+
+.nav-tabs .nav-link {
+    color: var(--class-light, #fff);
+}
+
+.nav-pills .nav-link {
+    color: var(--class-light, var(--bs-nav-link-color));
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+    color: var(--class-light, var(--bs-emphasis-color));
+    font-weight: 700;
+    border-color: var(--class-color, var(--bs-border-color)) var(--class-color, var(--bs-border-color)) var(--bs-body-bg);
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+    background-color: var(--class-color, var(--bs-primary));
+    color: var(--class-text, #fff);
 }
 
 .skill-item.skill-item-species {

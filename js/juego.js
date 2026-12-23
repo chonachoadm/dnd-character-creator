@@ -28,15 +28,10 @@ import {
     isSubclassAvailable,
 } from './rules.js';
 import { abilityNames } from './names.js';
+import { el, createStatBox, applyClassBorderColor } from './ui.js';
 
 const STORAGE_KEY = 'dnd-character';
 const $ = (id) => document.getElementById(id);
-const el = (tag, className, text) => {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    return node;
-};
 
 const elements = {
     noCharacter: $('no-character'),
@@ -46,9 +41,8 @@ const elements = {
     subclass: $('char-subclass'),
     species: $('char-species'),
     mainStats: $('main-stats'),
-    secondaryStats: $('secondary-stats'),
-    charList: $('char-list'),
-    savingList: $('saving-list'),
+    principalAbilities: $('principal-abilities'),
+    principalSaves: $('principal-saves'),
     skillsList: $('skills-list'),
     featuresList: $('features-list'),
     classChoicesList: $('class-choices-list'),
@@ -99,12 +93,6 @@ const buildState = (saved) => {
     return s;
 };
 
-const createStatBox = (value, label) => {
-    const box = el('div', 'border rounded-2 px-3 py-2 text-center');
-    box.append(el('div', 'fs-2 fw-bold', value), el('div', 'small', label));
-    return box;
-};
-
 const renderPrincipal = (s, name) => {
     const cls = getClass(s);
     const subclass = getSelectedSubclass(s);
@@ -123,26 +111,33 @@ const renderPrincipal = (s, name) => {
     elements.species.hidden = !species;
 
     elements.mainStats.replaceChildren(
-        createStatBox(getArmorClass(s), 'Armor Class'),
-        createStatBox(hp ?? '—', 'Hit Points'),
-    );
-    elements.secondaryStats.replaceChildren(
-        createStatBox(formatMod(calculatePb(s.level)), 'Proficiency Bonus'),
-        createStatBox(formatMod(calculateMod(s.characteristics.dex)), 'Initiative'),
-        createStatBox(speed === null ? '—' : `${speed} ft.`, 'Speed'),
+        createStatBox(formatMod(calculateMod(s.characteristics.dex)), 'Initiative', { valueClass: 'fs-5', bordered: false }),
+        createStatBox(formatMod(calculatePb(s.level)), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }),
+        createStatBox(speed === null ? '—' : `${speed} ft.`, 'Speed', { valueClass: 'fs-5', bordered: false }),
+        createStatBox(getArmorClass(s), 'Armor Class', { valueClass: 'fs-5', accent: 'info' }),
+        createStatBox(hp ?? '—', 'Hit Points', { valueClass: 'fs-5', accent: 'danger' }),
     );
 };
 
-const renderCharacteristics = (s) => {
-    elements.charList.replaceChildren(...ABILITY_KEYS.map((key) => {
-        const col = el('div', 'col-6 col-md-4');
-        col.append(createStatBox(`${s.characteristics[key]} (${formatMod(calculateMod(s.characteristics[key]))})`, abilityNames[key]));
+const renderAbilities = (s) => {
+    elements.principalAbilities.replaceChildren(...ABILITY_KEYS.map((key) => {
+        const col = el('div', 'col');
+        col.append(createStatBox(
+            formatMod(calculateMod(s.characteristics[key])),
+            `${abilityNames[key]} · ${s.characteristics[key]}`,
+            { valueClass: 'fs-3', fill: true },
+        ));
         return col;
     }));
-    elements.savingList.replaceChildren(...ABILITY_KEYS.map((key) => {
-        const row = el('div', 'col-6 col-md-4 d-flex justify-content-between border-bottom py-1');
-        row.append(el('span', '', abilityNames[key]), el('span', 'fw-bold', formatMod(getSavingThrowMod(s, key))));
-        return row;
+    const classSaves = getClass(s)?.savingThrows ?? [];
+    elements.principalSaves.replaceChildren(...ABILITY_KEYS.map((key) => {
+        const col = el('div', 'col');
+        col.append(createStatBox(
+            formatMod(getSavingThrowMod(s, key)),
+            abilityNames[key],
+            { valueClass: 'fs-3', proficient: classSaves.includes(key), fill: true },
+        ));
+        return col;
     }));
 };
 
@@ -152,7 +147,7 @@ const renderSkills = (s) => {
         const item = el('li', 'col');
         const isProficient = s.skillProficiencies.includes(id);
         const label = `${skill.name}${expertise.has(id) ? ' (experto)' : ''}`;
-        const row = el('div', `d-flex justify-content-between border-bottom py-1 ${isProficient ? 'fw-semibold' : ''}`);
+        const row = el('div', `d-flex justify-content-between align-items-center border rounded-2 px-3 py-2 ${isProficient ? 'border-warning text-warning fw-semibold' : ''}`);
         row.append(el('span', '', label), el('span', '', formatMod(getSkillMod(s, id, expertise.has(id)))));
         item.append(row);
         return item;
@@ -162,8 +157,8 @@ const renderSkills = (s) => {
 const createFeatureCard = (feature) => {
     const card = el('article', 'mb-3');
     card.append(
-        el('h3', 'h5', feature.name),
-        el('h4', 'h6 text-secondary', feature.subtitle ?? `Nivel ${feature.level} · ${feature.source}`),
+        el('h3', 'h5 mb-1', feature.name),
+        el('h4', 'h6 text-secondary mb-2', feature.subtitle ?? `Nivel ${feature.level} · ${feature.source}`),
         el('p', 'small', feature.description),
     );
     return card;
@@ -253,8 +248,9 @@ const refresh = () => {
     if (!saved) return;
 
     const s = buildState(saved);
+    applyClassBorderColor(s.classId);
     renderPrincipal(s, typeof saved.name === 'string' ? saved.name : '');
-    renderCharacteristics(s);
+    renderAbilities(s);
     renderSkills(s);
     renderFeatures(s);
     renderSpells(s);

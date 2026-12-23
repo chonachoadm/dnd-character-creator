@@ -10,6 +10,7 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <script src="js/class-theme.js"></script>
     <script src="js/juego.js" type="module"></script>
     <title>Modo juego</title>
   </head>
@@ -35,9 +36,6 @@
             <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-principal" type="button" role="tab">Principal</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-caracteristicas" type="button" role="tab">Características</button>
-          </li>
-          <li class="nav-item" role="presentation">
             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-habilidades" type="button" role="tab">Habilidades</button>
           </li>
           <li class="nav-item" role="presentation">
@@ -55,34 +53,30 @@
         </ul>
         <div class="tab-content">
           <div class="tab-pane fade show active" id="tab-principal" role="tabpanel">
-            <section class="d-flex flex-wrap align-items-center gap-4 mb-4">
+            <section class="d-flex flex-wrap align-items-center gap-3 mb-5">
               <div class="flex-grow-1">
-                <h1 class="display-6 mb-1" id="char-name"></h1>
-                <p class="mb-0" id="char-class"></p>
+                <h1 class="display-6 mb-1 text-nowrap" id="char-name"></h1>
+                <p class="fs-5 mb-0" id="char-class"></p>
                 <p class="mb-0" id="char-subclass"></p>
                 <p class="mb-0" id="char-species"></p>
               </div>
-              <div id="main-stats" class="d-flex gap-3"></div>
+              <div id="main-stats" class="d-flex gap-3 mx-auto"></div>
             </section>
-            <section class="d-flex flex-wrap gap-3">
-              <div id="secondary-stats" class="d-flex flex-wrap gap-3"></div>
+            <section class="mb-4">
+              <h2 class="h5">Características</h2>
+              <div class="row row-cols-3 row-cols-md-6 g-2 mb-4" id="principal-abilities"></div>
+              <h3 class="h6">Tiradas de salvación</h3>
+              <div class="row row-cols-3 row-cols-md-6 g-2" id="principal-saves"></div>
             </section>
-          </div>
-
-          <div class="tab-pane fade" id="tab-caracteristicas" role="tabpanel">
-            <h2 class="h4">Características</h2>
-            <div class="row g-3 mb-4" id="char-list"></div>
-            <h3 class="h5">Saving Throws</h3>
-            <div class="row g-2" id="saving-list"></div>
           </div>
 
           <div class="tab-pane fade" id="tab-habilidades" role="tabpanel">
-            <h2 class="h4">Habilidades</h2>
+            <h2 class="h4 mb-4">Habilidades</h2>
             <ul class="row row-cols-1 row-cols-md-3 g-3 list-unstyled" id="skills-list"></ul>
           </div>
 
           <div class="tab-pane fade" id="tab-dotes" role="tabpanel">
-            <h2 class="h4">Rasgos y características</h2>
+            <h2 class="h4 mb-2">Rasgos y características</h2>
             <div id="features-list" class="mb-4"></div>
             <h2 class="h4">Elecciones de clase</h2>
             <div id="class-choices-list"></div>

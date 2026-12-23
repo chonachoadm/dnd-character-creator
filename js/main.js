@@ -1,3 +1,5 @@
+import { applyClassBorderColor, createStatBox } from './ui.js';
+
 // Valores iniciales
 let level = 1;
 let pb = 2;
@@ -25,23 +27,11 @@ const formatMod = (mod) => mod >= 0 ? `+${mod}` : mod;
 
 // Valores iniciales
 
-// Iniciativa
+// Cajas de estadísticas: iniciativa, PB, velocidad, CA y PG (se redibujan en renderStatBoxes)
 const initContainer = document.getElementById('init-container');
-const initPrint = document.createElement('p');
-initPrint.classList.add('m-0');
-initContainer.append(initPrint);
-// Iniciativa
-
-// Clase de armadura y puntos de golpe (medias)
-const acPrint = document.createElement('p');
-acPrint.classList.add('m-0');
-document.getElementById('ac-container').append(acPrint);
-const hpPrint = document.createElement('p');
-hpPrint.classList.add('m-0');
-document.getElementById('hp-container').append(hpPrint);
-const speedPrint = document.createElement('p');
-speedPrint.classList.add('m-0');
-document.getElementById('speed-container').append(speedPrint);
+const speedContainer = document.getElementById('speed-container');
+const acContainer = document.getElementById('ac-container');
+const hpContainer = document.getElementById('hp-container');
 const armorSelect = document.getElementById('armor-select');
 const shieldToggle = document.getElementById('shield-toggle');
 let armorData = { armor: [], shield: { bonus: 0 }, unarmoredDefense: {} };
@@ -63,10 +53,6 @@ const updateLevelControls = () => {
 updateLevelControls();
 
 const pbContainer = document.getElementById('pb-container');
-const pbPrint = document.createElement('p');
-pbPrint.classList.add('m-0');
-pbPrint.textContent = `Proficiency Bonus (PB): ${pb}`;
-pbContainer.append(pbPrint);
 
 
 const calculatePb = (currentLevel) => Math.floor((currentLevel - 1) / 4) + 2;
@@ -88,7 +74,6 @@ const setLevel = (newLevel) => {
 
     // Manejo del Proficiency Bonus (PB)
     pb = calculatePb(level);
-    pbPrint.textContent = `Proficiency Bonus (PB): ${pb}`;
     updateSavingThrows();
     updateSkills();
     updateSubclassControls();
@@ -132,7 +117,7 @@ charList.before(pointsRemainingPrint);
 const charControls = {};
 Object.keys(characteristics).forEach((key) => {
     const col = document.createElement('div');
-    col.classList.add('col-12', 'col-md-2');
+    col.classList.add('col-6', 'col-md-4', 'col-xl-2');
 
     const card = document.createElement('div');
     card.classList.add('card', 'h-100');
@@ -225,8 +210,7 @@ function updateCharList() {
         modParagraph.textContent = formatMod(mod);
     });
 
-    initPrint.textContent = `Iniciativa: ${formatMod(calculateMod(characteristics.dex))}`;
-    updateHpAc();
+    renderStatBoxes();
     updateSavingThrows();
     updateSkills();
     renderInventory();
@@ -518,6 +502,7 @@ classSelect.addEventListener('change', () => {
     });
 
     const classId = classSelect.value;
+    applyClassBorderColor(classId);
     if (classSelect.value === '0') {
         classInfoTitle.textContent = 'No hay clase seleccionada';
         classInfoTitle.classList.add('fst-italic')
@@ -1490,11 +1475,10 @@ const renderSpecies = () => {
     const species = getSpeciesConfig();
     speciesChoicesList.replaceChildren(...(species?.choices ?? []).flatMap(createSpeciesChoice));
     renderSpeciesDetails(species);
-    speedPrint.textContent = species?.speed?.walk ? `Velocidad: ${species.speed.walk} pies` : '';
     renderFeatures();
     updateSkills();
     renderSpells();
-    updateHpAc();
+    renderStatBoxes();
 };
 
 const populateSpeciesOptions = () => {
@@ -1672,10 +1656,14 @@ const getAverageHp = () => {
     return hitDie + con + bonus + (level - 1) * averagePerLevel;
 };
 
-const updateHpAc = () => {
-    acPrint.textContent = `Clase de armadura: ${getArmorClass()}`;
+const renderStatBoxes = () => {
+    const speed = getSpeciesConfig()?.speed?.walk;
     const hp = getAverageHp();
-    hpPrint.textContent = `PG medios: ${hp ?? '—'}`;
+    initContainer.replaceChildren(createStatBox(formatMod(calculateMod(characteristics.dex)), 'Initiative', { valueClass: 'fs-5', bordered: false }));
+    pbContainer.replaceChildren(createStatBox(formatMod(pb), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }));
+    speedContainer.replaceChildren(createStatBox(speed ? `${speed} ft.` : '—', 'Speed', { valueClass: 'fs-5', bordered: false }));
+    acContainer.replaceChildren(createStatBox(getArmorClass(), 'Armor Class', { valueClass: 'fs-5', accent: 'info' }));
+    hpContainer.replaceChildren(createStatBox(hp ?? '—', 'Hit Points', { valueClass: 'fs-5', accent: 'danger' }));
 };
 
 inventorySearch.addEventListener('focus', renderSuggestions);
