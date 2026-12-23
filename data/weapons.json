@@ -69,6 +69,27 @@
       "cost": "2 gp"
     },
     {
+      "id": "unarmed-strike",
+      "name": "Unarmed Strike",
+      "category": "unarmed",
+      "type": "melee",
+      "damage": {
+        "dice": "1",
+        "type": "bludgeoning"
+      },
+      "attackAbility": {
+        "default": "STR",
+        "choices": [
+          "STR"
+        ]
+      },
+      "damageAbility": "STR",
+      "properties": [],
+      "mastery": null,
+      "weightLb": 0,
+      "cost": "—"
+    },
+    {
       "id": "greatclub",
       "name": "Greatclub",
       "category": "simple",

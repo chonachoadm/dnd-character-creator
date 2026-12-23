@@ -1074,6 +1074,54 @@
             ]
           }
         },
+        "soulknife": {
+          "name": "Soulknife",
+          "features": {
+            "3": [
+              {
+                "id": "psionicPower",
+                "name": "Psionic Power",
+                "description": "Tienes dados de energía psiónica que alimentan tus poderes de esta subclase. Su cantidad y tamaño dependen de tu nivel de Pícaro: nivel 3 → 4 dados d6; nivel 5 → 6 dados d8; nivel 9 → 8 dados d8; nivel 11 → 8 dados d10; nivel 13 → 10 dados d10; nivel 17 → 12 dados d12. Recuperas un dado al terminar un descanso corto y todos al terminar un descanso largo."
+              },
+              {
+                "id": "psiBolsteredKnack",
+                "name": "Psi-Bolstered Knack",
+                "description": "Si fallas una prueba de característica con una habilidad o herramienta en la que tienes competencia, puedes tirar un dado de energía psiónica y sumarlo a la prueba. El dado solo se gasta si la tirada entonces tiene éxito."
+              },
+              {
+                "id": "psychicWhispers",
+                "name": "Psychic Whispers",
+                "description": "Como acción de Magia, eliges una o más criaturas visibles (hasta tu bonificador de competencia) y tiras un dado de energía psiónica: durante tantas horas como indique el resultado podéis hablaros telepáticamente (a menos de 1 milla). La primera vez tras cada descanso largo no gastas el dado; las siguientes sí."
+              },
+              {
+                "id": "psychicBlades",
+                "name": "Psychic Blades",
+                "description": "Al realizar la acción Atacar o un ataque de oportunidad, puedes manifestar una hoja psíquica en tu mano libre y atacar con ella: arma cuerpo a cuerpo simple, 1d6 de daño psíquico más el modificador de característica usado, con propiedades sutil y arrojadiza (alcance 60/120 pies) y maestría Vex. La hoja desaparece tras atacar. Tras atacar en tu turno, puedes usar una acción adicional para atacar con una segunda hoja (1d4 de daño) si tienes la otra mano libre."
+              }
+            ],
+            "9": [
+              {
+                "id": "soulBlades",
+                "name": "Soul Blades",
+                "description": "Puedes usar con tus hojas psíquicas los siguientes poderes. Homing Strikes: si fallas un ataque con la hoja, puedes tirar un dado de energía psiónica y sumarlo a la tirada; si con eso aciertas, gastas el dado. Psychic Teleportation: como acción adicional, manifiestas una hoja, gastas un dado de energía psiónica, lo tiras y lanzas la hoja a un espacio visible a hasta 10 pies × el resultado; luego te teleportas a ese espacio y la hoja desaparece."
+              }
+            ],
+            "13": [
+              {
+                "id": "psychicVeil",
+                "name": "Psychic Veil",
+                "description": "Como acción de Magia, obtienes la condición Invisible durante 1 hora o hasta que la termines (sin acción). La invisibilidad termina antes si infliges daño a una criatura o obligas a una criatura a hacer una tirada de salvación. Tras usarla, no puedes volver a hacerlo hasta un descanso largo, salvo que gastes un dado de energía psiónica (sin acción) para recuperar su uso."
+              }
+            ],
+            "17": [
+              {
+                "id": "rendMind",
+                "name": "Rend Mind",
+                "description": "Cuando usas tus hojas psíquicas para infligir daño furtivo a una criatura, puedes obligarla a superar una tirada de salvación de Sabiduría (CD 8 + modificador de Destreza + bonificador de competencia). Si falla, queda aturdida durante 1 minuto y repite la salvación al final de cada uno de sus turnos. Tras usarla, no puedes volver a hacerlo hasta un descanso largo, salvo que gastes tres dados de energía psiónica (sin acción)."
+              }
+            ]
+          }
+        },
         "arcaneTrickster": {
           "name": "Arcane Trickster",
           "features": {

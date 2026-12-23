@@ -286,10 +286,14 @@ const updateSkills = () => {
     const checkedCount = countClassSkills();
     updateSelectionWarnings(Math.max(skillChoiceLimit - checkedCount, 0));
 
+    const jackBonus = hasClassFeature('Jack of All Trades') ? Math.floor(pb / 2) : 0;
     Object.entries(skillControls).forEach(([id, { name, ability, paragraph, item, checkbox }]) => {
         const locked = speciesSkillIds.has(id);
         const expert = checkbox.checked && expertiseSkills.has(id);
-        const mod = calculateMod(characteristics[ability]) + (checkbox.checked ? pb : 0) + (expert ? pb : 0) + getAbilityCheckBonus(id);
+        const mod = calculateMod(characteristics[ability])
+            + (checkbox.checked ? pb : jackBonus)
+            + (expert ? pb : 0)
+            + getAbilityCheckBonus(id);
         paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}: ${formatMod(mod)}`;
         checkbox.disabled = locked || !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
 
@@ -620,6 +624,19 @@ const getClassFeatures = () => (classFeatures[classSelect.value]?.classFeatures 
 const getAbilityScoreImprovementPoints = () => ASI_POINTS * getClassFeatures()
     .filter((feature) => feature.name === 'Ability Score Improvement' && feature.level <= level).length;
 
+const hasClassFeature = (name) => getClassFeatures().some((feature) => feature.name === name && feature.level <= level);
+
+const hasSubclassFeature = (featureId) => {
+    const subclass = getSubclassConfig()?.subclasses?.[subclassSelect.value];
+    return isSubclassAvailable() && Boolean(subclass)
+        && getSubclassFeatures(subclass).some((feature) => feature.id === featureId && feature.level <= level);
+};
+
+// Velocidad extra de Movimiento sin armadura del monje según su nivel
+const UNARMORED_MOVEMENT_BONUS = [[18, 30], [14, 25], [10, 20], [6, 15], [2, 10]];
+const FAST_MOVEMENT_BONUS = 10;
+const getUnarmoredMovementBonus = () => UNARMORED_MOVEMENT_BONUS.find(([minLevel]) => level >= minLevel)?.[1] ?? 0;
+
 const renderFeatures = () => {
     const speciesElements = getSpeciesFeatures().map(createFeatureElement);
     if (!classSelect.value) {
@@ -656,6 +673,7 @@ const renderFeatures = () => {
 // Elecciones de clase
 const classChoicesList = document.getElementById('class-choices-list');
 const featChoicesAfter = document.getElementById('feat-choices-after');
+const expertiseChoicesAfter = document.getElementById('expertise-choices-after');
 const classChoicesStatus = document.getElementById('class-choices-status');
 let classChoices = {};
 let choiceCatalogs = {};
@@ -710,6 +728,18 @@ const getOptionPicks = (value, count) => {
 };
 
 const buildOptionValue = (optionId, picks) => (picks.some(Boolean) ? `${optionId}:${picks.join(',')}` : optionId);
+
+// Ids de dotes elegidas en elecciones de clase (estilos de combate, dotes generales) y en dotes de origen
+const getClassChoiceFeatIds = (choice) => getClassChoiceSlots(choice).map((value) => {
+    if (choice.selection === 'feat') return value;
+    const option = getChoiceOption(choice, getChoiceOptionId(value));
+    return option?.selection === 'feat' ? getOptionPicks(value, 1)[0] : '';
+});
+
+const getTakenFeatIds = () => new Set([
+    ...getSpeciesOriginItems().map((item) => item.id),
+    ...getClassChoiceList().filter(isClassChoiceVisible).flatMap(getClassChoiceFeatIds),
+].filter(Boolean));
 
 const isChoiceSlotComplete = (choice, value) => {
     if (!value) return false;
@@ -1155,17 +1185,19 @@ const renderClassChoices = () => {
     const visibleChoices = getClassChoiceList().filter(isClassChoiceVisible);
     sanitizeClassChoices(visibleChoices);
 
+    const isExpertiseChoice = (choice) => choice.selection === 'skillExpertise' || (choice.selection === 'skill' && choice.id === 'expertise');
     expertiseSkills = new Set(visibleChoices
-        .filter((choice) => choice.selection === 'skillExpertise' || (choice.selection === 'skill' && choice.id === 'expertise'))
+        .filter(isExpertiseChoice)
         .flatMap((choice) => getClassChoiceSlots(choice))
         .filter(Boolean));
     updateSkills();
 
-    // Las elecciones de dote desde el nivel 3 van debajo del campo de subclase; el resto va con las elecciones de clase
+    // Las elecciones de dote desde el nivel 3 van debajo del campo de subclase; la experiencia va debajo de las habilidades; el resto va con las elecciones de clase
     const isFeatChoice = (choice) => choice.selection === 'feat' || (choice.options ?? []).some((option) => option.selection === 'feat');
     const isAfterSubclass = (choice) => isFeatChoice(choice) && choice.featureLevel >= 3;
     featChoicesAfter.replaceChildren(...visibleChoices.filter(isAfterSubclass).map(createClassChoiceSection));
-    classChoicesList.replaceChildren(...visibleChoices.filter((choice) => !isAfterSubclass(choice)).map(createClassChoiceSection));
+    expertiseChoicesAfter.replaceChildren(...visibleChoices.filter(isExpertiseChoice).map(createClassChoiceSection));
+    classChoicesList.replaceChildren(...visibleChoices.filter((choice) => !isAfterSubclass(choice) && !isExpertiseChoice(choice)).map(createClassChoiceSection));
     updateClassChoicesStatus(visibleChoices);
 };
 // Elecciones de clase
@@ -1506,6 +1538,8 @@ let weaponsById = {};
 let inventory = [];
 
 const isWeaponProficient = (weapon) => {
+    // El golpe sin armas no requiere competencia
+    if (weapon.category === 'unarmed') return true;
     const weaponProficiencies = classes[classSelect.value]?.proficiencies?.weapons ?? [];
     return [weapon.id, weapon.category, weapon.type].some((key) => weaponProficiencies.includes(key));
 };
@@ -1569,7 +1603,9 @@ const removeWeaponFromInventory = (index) => {
 const getWeaponRolls = (weapon) => {
     const attackKey = weapon.attackAbility.default.toLowerCase();
     const damageKey = weapon.damageAbility === 'sameAsAttackAbility' ? attackKey : weapon.damageAbility.toLowerCase();
-    const attackBonus = isWeaponProficient(weapon) ? pb : 0;
+    const taken = getTakenFeatIds();
+    const archeryBonus = weapon.type === 'ranged' && taken.has('archery') ? 2 : 0;
+    const attackBonus = (isWeaponProficient(weapon) ? pb : 0) + archeryBonus;
     return {
         attackMod: formatMod(calculateMod(characteristics[attackKey]) + attackBonus),
         damageMod: formatMod(calculateMod(characteristics[damageKey])),
@@ -1631,12 +1667,15 @@ const getArmorClass = () => {
     const shieldBonus = shieldEquipped ? armorData.shield.bonus : 0;
     if (armor) {
         const dexBonus = armor.dexCap === null ? dex : Math.min(dex, armor.dexCap);
-        return armor.baseAC + dexBonus + shieldBonus;
+        const defenseBonus = getTakenFeatIds().has('defense') ? 1 : 0;
+        return armor.baseAC + dexBonus + shieldBonus + defenseBonus;
     }
     const unarmored = armorData.unarmoredDefense[classSelect.value];
     const unarmoredApplies = unarmored && !(unarmored.noShield && shieldEquipped);
     const bonus = unarmoredApplies ? calculateMod(characteristics[unarmored.ability]) : 0;
-    return 10 + dex + bonus + shieldBonus;
+    // Resiliencia dracónica: CA base 13 sin armadura
+    const baseAC = hasSubclassFeature('draconicResilience') ? 13 : 10;
+    return baseAC + dex + bonus + shieldBonus;
 };
 
 // Dados de golpe medios: nivel 1 = dado máximo, después (dado / 2 + 1) por nivel; más CON y bonos por nivel
@@ -1653,13 +1692,24 @@ const getAverageHp = () => {
     const con = calculateMod(characteristics.con);
     const bonus = getHpPerLevelBonus();
     const averagePerLevel = Math.floor(hitDie / 2) + 1 + con + bonus;
-    return hitDie + con + bonus + (level - 1) * averagePerLevel;
+    // Resiliencia dracónica: +1 PV por cada nivel de hechicero
+    const draconicBonus = hasSubclassFeature('draconicResilience') ? level : 0;
+    return hitDie + con + bonus + (level - 1) * averagePerLevel + draconicBonus;
+};
+
+const getSpeedBonus = () => {
+    const armor = armorById[armorId];
+    const unarmoredMovement = hasClassFeature('Unarmored Movement') && !armor && !shieldEquipped ? getUnarmoredMovementBonus() : 0;
+    const fastMovement = hasClassFeature('Fast Movement') && armor?.category !== 'heavy' ? FAST_MOVEMENT_BONUS : 0;
+    return unarmoredMovement + fastMovement;
 };
 
 const renderStatBoxes = () => {
-    const speed = getSpeciesConfig()?.speed?.walk;
+    const baseSpeed = getSpeciesConfig()?.speed?.walk;
+    const speed = baseSpeed ? baseSpeed + getSpeedBonus() : null;
     const hp = getAverageHp();
-    initContainer.replaceChildren(createStatBox(formatMod(calculateMod(characteristics.dex)), 'Initiative', { valueClass: 'fs-5', bordered: false }));
+    const initiativeBonus = getTakenFeatIds().has('alert') ? pb : 0;
+    initContainer.replaceChildren(createStatBox(formatMod(calculateMod(characteristics.dex) + initiativeBonus), 'Initiative', { valueClass: 'fs-5', bordered: false }));
     pbContainer.replaceChildren(createStatBox(formatMod(pb), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }));
     speedContainer.replaceChildren(createStatBox(speed ? `${speed} ft.` : '—', 'Speed', { valueClass: 'fs-5', bordered: false }));
     acContainer.replaceChildren(createStatBox(getArmorClass(), 'Armor Class', { valueClass: 'fs-5', accent: 'info' }));
@@ -1685,6 +1735,7 @@ const spellSearch = document.getElementById('spell-search');
 const spellSuggestions = document.getElementById('spell-suggestions');
 const spellList = document.getElementById('spell-list');
 const spellLimitsStatus = document.getElementById('spell-limits-status');
+const spellsSection = document.getElementById('spells-section');
 let spellsById = {};
 let preparedSpells = [];
 
@@ -1839,7 +1890,9 @@ const renderSpells = () => {
         ...preparedSpells.map((id, index) => createSpellRow(id, index)),
     );
 
+    // Se oculta si la clase no lanza conjuros, salvo que la especie conceda alguno o aún no haya clase
     const limits = getSpellLimits();
+    spellsSection.classList.toggle('d-none', !limits && speciesSpells.length === 0 && classSelect.value !== '0');
     spellSearch.disabled = !limits;
     if (!limits) {
         spellLimitsStatus.textContent = classSelect.value === '0'

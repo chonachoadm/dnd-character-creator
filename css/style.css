@@ -103,9 +103,9 @@
 }
 
 .btn-class-outline {
-    --bs-btn-color: var(--class-color, var(--bs-primary));
+    --bs-btn-color: var(--class-light, var(--bs-primary));
     --bs-btn-bg: transparent;
-    --bs-btn-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-border-color: var(--class-light, var(--bs-primary));
     --bs-btn-hover-color: var(--class-text, #fff);
     --bs-btn-hover-bg: var(--class-color, var(--bs-primary));
     --bs-btn-hover-border-color: var(--class-color, var(--bs-primary));
