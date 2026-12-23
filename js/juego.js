@@ -48,6 +48,8 @@ const elements = {
     featuresList: $('features-list'),
     classChoicesList: $('class-choices-list'),
     spellList: $('spell-list'),
+    spellsNavItem: $('spells-nav-item'),
+    spellsPane: $('tab-conjuros'),
     armorStatus: $('armor-status'),
     inventoryList: $('inventory-list'),
     attackList: $('attack-list'),
@@ -207,6 +209,14 @@ const renderSpells = (s) => {
         ...s.spells.map((id) => ({ spell: data.spellsById[id], origin: 'Elegido' })),
         ...[...granted].filter((id) => data.spellsById[id]).map((id) => ({ spell: data.spellsById[id], origin: 'Concedido' })),
     ];
+    // Sin conjuros elegidos ni concedidos, la pestaña no se muestra
+    const hasSpells = rows.length > 0;
+    elements.spellsNavItem.hidden = !hasSpells;
+    elements.spellsPane.hidden = !hasSpells;
+    if (!hasSpells) {
+        elements.spellList.replaceChildren();
+        return;
+    }
     elements.spellList.replaceChildren(...rows.map(({ spell, origin }) => {
         const row = el('tr');
         const info = getSpellAttackInfo(s, spell);
