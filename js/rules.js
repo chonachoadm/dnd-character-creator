@@ -132,10 +132,14 @@ export const getExpertiseSkills = (s) => new Set(getClassChoiceList(s)
     .flatMap((choice) => getClassChoiceSlots(s, choice))
     .filter(Boolean));
 
+export const hasClassFeature = (s, name) => getClassFeatures(s).some((feature) => feature.name === name && feature.level <= s.level);
+
 export const getSkillMod = (s, id, expertise) => {
     const skill = data.skills[id];
     const checked = s.skillProficiencies.includes(id);
-    const bonus = (checked ? calculatePb(s.level) : 0) + (checked && expertise ? calculatePb(s.level) : 0);
+    // Jack of All Trades suma la mitad del bonificador (redondeada hacia abajo) a las habilidades sin competencia
+    const jackBonus = hasClassFeature(s, 'Jack of All Trades') ? Math.floor(calculatePb(s.level) / 2) : 0;
+    const bonus = (checked ? calculatePb(s.level) : jackBonus) + (checked && expertise ? calculatePb(s.level) : 0);
     return calculateMod(s.characteristics[skill.ability]) + bonus + getAbilityCheckBonus(s, id);
 };
 
