@@ -22,6 +22,7 @@ import {
     getSelectedSubclass,
     getSkillMod,
     getSpecies,
+    getSpeciesAbilityBonuses,
     getSpeciesFeatures,
     getSpeciesSkillIds,
     getSpeed,
@@ -94,6 +95,9 @@ const buildState = (saved) => {
     };
     // Las reglas leen las habilidades de la especie desde skillProficiencies
     s.skillProficiencies = [...new Set([...s.skillProficiencies, ...getSpeciesSkillIds(s)])];
+    // Las características guardadas son base; el bonificador de especie se suma una vez aquí
+    const speciesBonuses = getSpeciesAbilityBonuses(s);
+    ABILITY_KEYS.forEach((key) => { s.characteristics[key] += speciesBonuses[key]; });
     return s;
 };
 

@@ -150,9 +150,21 @@ export const getBonusSpent = (s) => Object.values(s.characteristics).reduce((tot
 export const getSpecies = (s) => data.speciesList.find((species) => species.id === s.speciesId) ?? null;
 
 export const getSpeciesChoiceOptions = (choice) => {
-    if (choice.options) return choice.options.map((option) => ({ id: option, name: option }));
+    if (choice.options) return choice.options.map((option) => ({ id: option, name: abilityNames[option] ?? option }));
     if (choice.catalog === 'skills') return Object.entries(data.skills).map(([id, skill]) => ({ id, name: skill.name }));
     return getCatalogItems(choice.catalog).map((item) => ({ id: item.id, name: item.name }));
+};
+
+// Bonificador de especie por característica: fijo en abilityBonuses y elegido en las elecciones con abilityIncrease
+export const getSpeciesAbilityBonuses = (s) => {
+    const bonuses = Object.fromEntries(Object.keys(abilityNames).map((key) => [key, 0]));
+    const species = getSpecies(s);
+    if (!species) return bonuses;
+    Object.entries(species.abilityBonuses ?? {}).forEach(([key, amount]) => { bonuses[key] += amount; });
+    (species.choices ?? []).filter((choice) => choice.abilityIncrease).forEach((choice) => {
+        getSpeciesChoiceValues(s, choice).forEach((key) => { if (key) bonuses[key] += choice.abilityIncrease; });
+    });
+    return bonuses;
 };
 
 // Valores de una elección; descarta los que ya no existen y rellena hasta "choose"

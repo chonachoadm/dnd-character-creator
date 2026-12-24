@@ -165,12 +165,15 @@ Object.keys(characteristics).forEach((key) => {
     const modParagraph = document.createElement('p');
     modParagraph.classList.add('m-0', 'fs-2', 'fw-bold', 'text-center');
 
-    cardBody.append(title, valueSelect, valueInput, modParagraph);
+    const bonusParagraph = document.createElement('p');
+    bonusParagraph.classList.add('m-0', 'small', 'text-center', 'text-body-secondary');
+
+    cardBody.append(title, valueSelect, valueInput, modParagraph, bonusParagraph);
     card.append(cardBody);
     col.append(card);
     charList.append(col);
 
-    charControls[key] = { value: valueSelect, input: valueInput, mod: modParagraph };
+    charControls[key] = { value: valueSelect, input: valueInput, mod: modParagraph, bonus: bonusParagraph };
 });
 
 const abilityModeButtons = document.querySelectorAll('[data-ability-mode]');
@@ -244,9 +247,12 @@ function updateCharList() {
         pointsRemainingPrint.classList.toggle('text-danger', remaining < 0 || remainingBonus < 0);
     }
 
+    const speciesBonuses = getSpeciesAbilityBonuses();
     Object.entries(characteristics).forEach(([key, value]) => {
-        const mod = calculateMod(value);
-        const { value: valueSelect, input: valueInput, mod: modParagraph } = charControls[key];
+        const bonus = speciesBonuses[key];
+        const mod = calculateMod(value + bonus);
+        const { value: valueSelect, input: valueInput, mod: modParagraph, bonus: bonusParagraph } = charControls[key];
+        bonusParagraph.textContent = bonus ? `+${bonus} de especie` : '';
 
         if (isPointBuy) {
             valueSelect.value = value;
@@ -316,7 +322,7 @@ const getAbilityCheckBonus = (skillId) => getClassChoiceList()
     .flatMap((choice) => getClassChoiceSlots(choice).map((value) => getChoiceOption(choice, getChoiceOptionId(value))))
     .map((option) => option?.grants?.abilityCheckBonus)
     .filter((bonus) => bonus?.skills.includes(skillId))
-    .reduce((sum, bonus) => sum + Math.max(calculateMod(characteristics[bonus.bonusFrom.toLowerCase()]), bonus.minimum ?? 0), 0);
+    .reduce((sum, bonus) => sum + Math.max(calculateMod(getAbilityScore(bonus.bonusFrom.toLowerCase())), bonus.minimum ?? 0), 0);
 
 const updateSkills = () => {
     const subclassRule = getSubclassSkillRule();
@@ -344,7 +350,7 @@ const updateSkills = () => {
     Object.entries(skillControls).forEach(([id, { name, ability, paragraph, modifier, item, checkbox }]) => {
         const locked = speciesSkillIds.has(id);
         const expert = checkbox.checked && expertiseSkills.has(id);
-        const mod = calculateMod(characteristics[ability])
+        const mod = calculateMod(getAbilityScore(ability))
             + (checkbox.checked ? pb : jackBonus)
             + (expert ? pb : 0)
             + getAbilityCheckBonus(id);
@@ -423,7 +429,7 @@ let proficientSavingThrows = new Set();
 const updateSavingThrows = () => {
     Object.entries(charControls).forEach(([key, { saving, savingCard }]) => {
         const proficient = proficientSavingThrows.has(key);
-        const mod = calculateMod(characteristics[key]) + (proficient ? pb : 0);
+        const mod = calculateMod(getAbilityScore(key)) + (proficient ? pb : 0);
 
         saving.textContent = formatMod(mod);
         savingCard.classList.toggle('border-warning', proficient);
@@ -1285,13 +1291,28 @@ const SPECIES_CHOICE_LABELS = {
     skillProficiency: 'Habilidad',
     skillProficiencies: 'Habilidades',
     originFeat: 'Dote de origen',
+    abilityIncrease: 'Aumento de característica',
 };
+
+const getSpeciesAbilityBonuses = () => {
+    const bonuses = Object.fromEntries(Object.keys(characteristics).map((key) => [key, 0]));
+    const species = getSpeciesConfig();
+    if (!species) return bonuses;
+    Object.entries(species.abilityBonuses ?? {}).forEach(([key, amount]) => { bonuses[key] += amount; });
+    (species.choices ?? []).filter((choice) => choice.abilityIncrease).forEach((choice) => {
+        getSpeciesChoiceValues(choice).forEach((key) => { if (key) bonuses[key] += choice.abilityIncrease; });
+    });
+    return bonuses;
+};
+
+// Característica final = base editable + bonificador de especie (Point buy y Roleado solo editan la base)
+const getAbilityScore = (key) => characteristics[key] + getSpeciesAbilityBonuses()[key];
 
 const getSpeciesConfig = () => speciesList.find((species) => species.id === speciesId) ?? null;
 
 // Opciones de una elección: lista fija del JSON, habilidades o catálogo de choiceCatalogs.json
 const getSpeciesChoiceOptions = (choice) => {
-    if (choice.options) return choice.options.map((option) => ({ id: option, name: option }));
+    if (choice.options) return choice.options.map((option) => ({ id: option, name: abilityNames[option] ?? option }));
     if (choice.catalog === 'skills') return Object.entries(skills).map(([id, skill]) => ({ id, name: skill.name }));
     return getCatalogItems(choice.catalog).map((item) => ({ id: item.id, name: item.name }));
 };
@@ -1668,8 +1689,8 @@ const getWeaponRolls = (weapon) => {
     const archeryBonus = weapon.type === 'ranged' && taken.has('archery') ? 2 : 0;
     const attackBonus = (isWeaponProficient(weapon) ? pb : 0) + archeryBonus;
     return {
-        attackMod: formatMod(calculateMod(characteristics[attackKey]) + attackBonus),
-        damageMod: formatMod(calculateMod(characteristics[damageKey])),
+        attackMod: formatMod(calculateMod(getAbilityScore(attackKey)) + attackBonus),
+        damageMod: formatMod(calculateMod(getAbilityScore(damageKey))),
     };
 };
 
@@ -1723,7 +1744,7 @@ const renderInventory = () => {
 
 // Clase de armadura: armadura equipada (con límite de Destreza) o sin armadura, más escudo
 const getArmorClass = () => {
-    const dex = calculateMod(characteristics.dex);
+    const dex = calculateMod(getAbilityScore('dex'));
     const armor = armorById[armorId];
     const shieldBonus = shieldEquipped ? armorData.shield.bonus : 0;
     if (armor) {
@@ -1733,7 +1754,7 @@ const getArmorClass = () => {
     }
     const unarmored = armorData.unarmoredDefense[classSelect.value];
     const unarmoredApplies = unarmored && !(unarmored.noShield && shieldEquipped);
-    const bonus = unarmoredApplies ? calculateMod(characteristics[unarmored.ability]) : 0;
+    const bonus = unarmoredApplies ? calculateMod(getAbilityScore(unarmored.ability)) : 0;
     // Resiliencia dracónica: CA base 13 sin armadura
     const baseAC = hasSubclassFeature('draconicResilience') ? 13 : 10;
     return baseAC + dex + bonus + shieldBonus;
@@ -1750,7 +1771,7 @@ const getHpPerLevelBonus = () => {
 const getAverageHp = () => {
     const hitDie = classes[classSelect.value]?.hitDice;
     if (!hitDie) return null;
-    const con = calculateMod(characteristics.con);
+    const con = calculateMod(getAbilityScore('con'));
     const bonus = getHpPerLevelBonus();
     const averagePerLevel = Math.floor(hitDie / 2) + 1 + con + bonus;
     // Resiliencia dracónica: +1 PV por cada nivel de hechicero
@@ -1771,7 +1792,7 @@ const renderStatBoxes = () => {
     const hp = rolledHp ?? getAverageHp();
     hpRolledInput.placeholder = getAverageHp() ?? '';
     const initiativeBonus = getTakenFeatIds().has('alert') ? pb : 0;
-    initContainer.replaceChildren(createStatBox(formatMod(calculateMod(characteristics.dex) + initiativeBonus), 'Initiative', { valueClass: 'fs-5', bordered: false }));
+    initContainer.replaceChildren(createStatBox(formatMod(calculateMod(getAbilityScore('dex')) + initiativeBonus), 'Initiative', { valueClass: 'fs-5', bordered: false }));
     pbContainer.replaceChildren(createStatBox(formatMod(pb), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }));
     speedContainer.replaceChildren(createStatBox(speed ? `${speed} ft.` : '—', 'Speed', { valueClass: 'fs-5', bordered: false }));
     acContainer.replaceChildren(createStatBox(getArmorClass(), 'Armor Class', { valueClass: 'fs-5', accent: 'info' }));
@@ -1906,7 +1927,7 @@ const getSpellAttackInfo = (spell) => {
     const { damage } = spell;
     if (!damage) return null;
     const ability = getSpeciesSpellAbilities().get(spell.id) ?? classes[classSelect.value]?.spellcastingAbility;
-    const spellMod = ability ? calculateMod(characteristics[ability]) : 0;
+    const spellMod = ability ? calculateMod(getAbilityScore(ability)) : 0;
     const spellAttackBonus = pb + spellMod;
     const dice = damage.scaling?.filter((entry) => level >= entry.characterLevel).at(-1)?.dice ?? damage.dice;
     const modifierText = damage.addsAbilityModifier ? ` ${formatMod(spellMod)}` : '';

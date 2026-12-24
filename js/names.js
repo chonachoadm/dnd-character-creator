@@ -60,6 +60,7 @@ export const SPECIES_CHOICE_LABELS = {
     skillProficiency: 'Habilidad',
     skillProficiencies: 'Habilidades',
     originFeat: 'Dote de origen',
+    abilityIncrease: 'Aumento de característica',
 };
 
 export const ORIGIN_OPTION_NAMES = {

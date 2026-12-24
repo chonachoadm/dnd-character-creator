@@ -363,12 +363,22 @@
         "Fey Ancestry: Ventaja en salvaciones contra el estado Hechizado; la magia no puede dormirte.",
         "Skill Versatility: Competencia en dos habilidades a elección."
       ],
+      "abilityBonuses": {
+        "cha": 2
+      },
       "choices": [
         {
           "id": "skillProficiencies",
           "choose": 2,
           "catalog": "skills",
           "unique": true
+        },
+        {
+          "id": "abilityIncrease",
+          "choose": 2,
+          "options": ["str", "dex", "con", "int", "wis"],
+          "unique": true,
+          "abilityIncrease": 1
         }
       ],
       "description": "Personas de ascendencia humana y élfica que a menudo viven entre dos culturas. Combinan adaptabilidad humana con sentidos y herencia feérica."
