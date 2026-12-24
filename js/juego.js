@@ -78,6 +78,7 @@ const buildState = (saved) => {
             ? Object.fromEntries(Object.entries(saved.speciesChoices).map(([id, values]) => [id, stringArray(values)]))
             : {},
         level: Number.isInteger(saved.level) ? Math.max(1, saved.level) : 1,
+        rolledHp: Number.isInteger(saved.rolledHp) && saved.rolledHp >= 1 ? saved.rolledHp : null,
         characteristics: Object.fromEntries(ABILITY_KEYS.map((key) => {
             const value = savedCharacteristics[key];
             return [key, Number.isInteger(value) ? value : 8];
@@ -101,7 +102,7 @@ const renderPrincipal = (s, name) => {
     const subclass = getSelectedSubclass(s);
     const species = getSpecies(s);
     const speed = getSpeed(s);
-    const hp = getAverageHp(s);
+    const hp = s.rolledHp ?? getAverageHp(s);
 
     elements.name.textContent = name || 'Sin nombre';
     elements.className.textContent = cls ? `${cls.name} - Nivel ${s.level}` : 'Sin clase';

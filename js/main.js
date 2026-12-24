@@ -32,6 +32,9 @@ const initContainer = document.getElementById('init-container');
 const speedContainer = document.getElementById('speed-container');
 const acContainer = document.getElementById('ac-container');
 const hpContainer = document.getElementById('hp-container');
+const hpRolledInput = document.getElementById('hp-rolled-input');
+// PV tirados por el jugador; null usa el promedio calculado
+let rolledHp = null;
 const armorSelect = document.getElementById('armor-select');
 const shieldToggle = document.getElementById('shield-toggle');
 let armorData = { armor: [], shield: { bonus: 0 }, unarmoredDefense: {} };
@@ -59,6 +62,8 @@ const calculatePb = (currentLevel) => Math.floor((currentLevel - 1) / 4) + 2;
 
 // Quita los puntos de mejora asignados que ya no están disponibles (por ejemplo, al bajar de nivel)
 const pruneAbilityBonus = () => {
+    // En modo roleado no hay presupuesto de puntos, así que no se recortan valores
+    if (abilityMode !== 'pointBuy') return;
     const bonusPoints = getAbilityScoreImprovementPoints();
     while (getBonusSpent() > bonusPoints) {
         const [key] = Object.entries(characteristics).reduce((highest, entry) => (entry[1] > highest[1] ? entry : highest));
@@ -95,6 +100,8 @@ levelDown.addEventListener('click', () => {
 
 
 // Manejo de caracteristicas
+// 'pointBuy' usa el selector con presupuesto; 'rolled' permite escribir cualquier número
+let abilityMode = 'pointBuy';
 const characteristicMods = Object.fromEntries(
     Object.entries(characteristics).map(([key, value]) => [key, calculateMod(value)])
 );
@@ -143,16 +150,54 @@ Object.keys(characteristics).forEach((key) => {
         updateCharList();
     });
 
+    const valueInput = document.createElement('input');
+    valueInput.type = 'number';
+    valueInput.step = '1';
+    valueInput.classList.add('form-control', 'form-control-sm', 'mb-2', 'd-none');
+    valueInput.setAttribute('aria-label', abilityNames[key]);
+    valueInput.addEventListener('input', () => {
+        const value = valueInput.valueAsNumber;
+        if (!Number.isInteger(value)) return;
+        characteristics[key] = value;
+        updateCharList();
+    });
+
     const modParagraph = document.createElement('p');
     modParagraph.classList.add('m-0', 'fs-2', 'fw-bold', 'text-center');
 
-    cardBody.append(title, valueSelect, modParagraph);
+    cardBody.append(title, valueSelect, valueInput, modParagraph);
     card.append(cardBody);
     col.append(card);
     charList.append(col);
 
-    charControls[key] = { value: valueSelect, mod: modParagraph };
+    charControls[key] = { value: valueSelect, input: valueInput, mod: modParagraph };
 });
+
+const abilityModeButtons = document.querySelectorAll('[data-ability-mode]');
+const rolledHint = document.getElementById('rolled-hint');
+const renderAbilityMode = () => {
+    abilityModeButtons.forEach((button) => button.classList.toggle('active', button.dataset.abilityMode === abilityMode));
+    rolledHint.classList.toggle('d-none', abilityMode !== 'rolled');
+    Object.values(charControls).forEach(({ value, input }) => {
+        value.classList.toggle('d-none', abilityMode !== 'pointBuy');
+        input.classList.toggle('d-none', abilityMode === 'pointBuy');
+    });
+};
+const setAbilityMode = (mode) => {
+    abilityMode = mode;
+    // Al volver a point-buy, los valores se ajustan al rango permitido; el aviso de puntos muestra si el presupuesto se excede
+    if (mode === 'pointBuy') {
+        Object.keys(characteristics).forEach((key) => {
+            characteristics[key] = Math.min(ABILITY_MAX, Math.max(ABILITY_MIN, characteristics[key]));
+        });
+    }
+    renderAbilityMode();
+    updateCharList();
+};
+abilityModeButtons.forEach((button) => {
+    button.addEventListener('click', () => setAbilityMode(button.dataset.abilityMode));
+});
+renderAbilityMode();
 
 // Tiradas de salvación en su propia sección
 const savingRow = document.getElementById('saving-list');
@@ -192,21 +237,30 @@ function updateCharList() {
     const bonusPoints = getAbilityScoreImprovementPoints();
     const remaining = POINT_BUY_TOTAL - getPointsSpent();
     const remainingBonus = bonusPoints - getBonusSpent();
-    pointsRemainingPrint.textContent = `Puntos disponibles: ${remaining}${bonusPoints ? ` · Puntos de mejora: ${remainingBonus}` : ''}`;
-    pointsRemainingPrint.classList.toggle('text-danger', remaining < 0 || remainingBonus < 0);
+    const isPointBuy = abilityMode === 'pointBuy';
+    pointsRemainingPrint.classList.toggle('d-none', !isPointBuy);
+    if (isPointBuy) {
+        pointsRemainingPrint.textContent = `Puntos disponibles: ${remaining}${bonusPoints ? ` · Puntos de mejora: ${remainingBonus}` : ''}`;
+        pointsRemainingPrint.classList.toggle('text-danger', remaining < 0 || remainingBonus < 0);
+    }
 
     Object.entries(characteristics).forEach(([key, value]) => {
         const mod = calculateMod(value);
-        const { value: valueSelect, mod: modParagraph } = charControls[key];
+        const { value: valueSelect, input: valueInput, mod: modParagraph } = charControls[key];
 
-        valueSelect.value = value;
-        // Un valor solo está disponible si su coste adicional cabe en los puntos restantes
-        Array.from(valueSelect.options).forEach((option) => {
-            const score = Number(option.value);
-            const extraBase = getBaseCost(score) - getBaseCost(value);
-            const extraBonus = getBonusCost(score) - getBonusCost(value);
-            option.disabled = score !== value && (extraBase > remaining || extraBonus > remainingBonus);
-        });
+        if (isPointBuy) {
+            valueSelect.value = value;
+            // Un valor solo está disponible si su coste adicional cabe en los puntos restantes
+            Array.from(valueSelect.options).forEach((option) => {
+                const score = Number(option.value);
+                const extraBase = getBaseCost(score) - getBaseCost(value);
+                const extraBonus = getBonusCost(score) - getBonusCost(value);
+                option.disabled = score !== value && (extraBase > remaining || extraBonus > remainingBonus);
+            });
+        } else if (valueInput.valueAsNumber !== value) {
+            // No se reescribe si ya coincide, para no interrumpir lo que el usuario escribe
+            valueInput.value = value;
+        }
         modParagraph.textContent = formatMod(mod);
     });
 
@@ -505,6 +559,9 @@ classSelect.addEventListener('change', () => {
 
     classChoiceState = {};
     preparedSpells = [];
+    // Los PV tirados dependen del dado de golpe de la clase, así que se reinician al cambiarla
+    rolledHp = null;
+    hpRolledInput.value = '';
     Object.keys(characteristics).forEach((key) => {
         characteristics[key] = ABILITY_MIN;
     });
@@ -1711,7 +1768,8 @@ const getSpeedBonus = () => {
 const renderStatBoxes = () => {
     const baseSpeed = getSpeciesConfig()?.speed?.walk;
     const speed = baseSpeed ? baseSpeed + getSpeedBonus() : null;
-    const hp = getAverageHp();
+    const hp = rolledHp ?? getAverageHp();
+    hpRolledInput.placeholder = getAverageHp() ?? '';
     const initiativeBonus = getTakenFeatIds().has('alert') ? pb : 0;
     initContainer.replaceChildren(createStatBox(formatMod(calculateMod(characteristics.dex) + initiativeBonus), 'Initiative', { valueClass: 'fs-5', bordered: false }));
     pbContainer.replaceChildren(createStatBox(formatMod(pb), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }));
@@ -1723,6 +1781,12 @@ const renderStatBoxes = () => {
 inventorySearch.addEventListener('focus', renderSuggestions);
 inventorySearch.addEventListener('input', renderSuggestions);
 inventorySearch.addEventListener('blur', hideSuggestions);
+
+hpRolledInput.addEventListener('input', () => {
+    const value = hpRolledInput.valueAsNumber;
+    rolledHp = Number.isInteger(value) && value >= 1 ? value : null;
+    updateCharList();
+});
 
 armorSelect.addEventListener('change', () => {
     armorId = armorSelect.value;
@@ -2015,6 +2079,8 @@ const getCharacterData = () => ({
     speciesChoices: { ...speciesChoiceState },
     level,
     characteristics: { ...characteristics },
+    abilityMode,
+    rolledHp,
     skillProficiencies: Object.entries(skillControls)
         .filter(([, { checkbox }]) => checkbox.checked)
         .map(([id]) => id),
@@ -2044,9 +2110,14 @@ const normalizeCharacter = (data) => {
         speciesId: typeof data.speciesId === 'string' ? data.speciesId : '',
         speciesChoices: Object.fromEntries(Object.entries(isObject(data.speciesChoices) ? data.speciesChoices : {}).map(([id, values]) => [id, stringArray(values)])),
         level: Number.isInteger(data.level) ? Math.max(1, data.level) : 1,
+        abilityMode: data.abilityMode === 'rolled' ? 'rolled' : 'pointBuy',
+        rolledHp: Number.isInteger(data.rolledHp) && data.rolledHp >= 1 ? data.rolledHp : null,
         characteristics: Object.fromEntries(Object.keys(characteristics).map((key) => {
             const value = savedCharacteristics[key];
-            return [key, Number.isInteger(value) ? Math.min(ABILITY_MAX, Math.max(ABILITY_MIN, value)) : ABILITY_MIN];
+            // Los valores roleados no tienen límite; los de point-buy se ajustan al rango permitido
+            if (!Number.isInteger(value)) return [key, ABILITY_MIN];
+            if (data.abilityMode === 'rolled') return [key, value];
+            return [key, Math.min(ABILITY_MAX, Math.max(ABILITY_MIN, value))];
         })),
         skillProficiencies: stringArray(data.skillProficiencies),
         classChoices: Object.fromEntries(Object.entries(savedChoices).map(([id, values]) => [id, stringArray(values)])),
@@ -2065,6 +2136,10 @@ const applyCharacter = (data) => {
     classSelect.dispatchEvent(new Event('change'));
 
     subclassSelect.value = getSubclassConfig()?.subclasses?.[saved.subclassId] ? saved.subclassId : '';
+    abilityMode = saved.abilityMode;
+    renderAbilityMode();
+    rolledHp = saved.rolledHp;
+    hpRolledInput.value = rolledHp ?? '';
     setLevel(saved.level);
 
     speciesId = speciesList.some((species) => species.id === saved.speciesId) ? saved.speciesId : '';

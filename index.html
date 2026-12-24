@@ -46,6 +46,10 @@
         <div id="speed-container"></div>
         <div id="ac-container"></div>
         <div id="hp-container"></div>
+        <div class="d-flex flex-column justify-content-end">
+          <label for="hp-rolled-input" class="form-label small mb-1">HP roleado (opcional)</label>
+          <input type="number" step="1" class="form-control form-control-sm" id="hp-rolled-input" placeholder="Promedio" style="width: 9rem;">
+        </div>
       </div>
 
       <section class="mt-4">
@@ -88,6 +92,15 @@
 
       <section class="mb-4">
         <h2 class="h4">Características</h2>
+        <ul class="nav nav-pills mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" type="button" role="tab" data-ability-mode="pointBuy">Point-buy</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" type="button" role="tab" data-ability-mode="rolled">Roleado</button>
+          </li>
+        </ul>
+        <p class="text-muted small mb-3 d-none" id="rolled-hint">Tirá 4d6, deshacete del valor más bajo y sumá el resto. Repetí esto 5 veces más y asigná los 6 resultados a las distintas características.</p>
         <div class="row g-3" id="char-list"></div>
         <h3 class="h5 mt-3">Saving Throws</h3>
         <div class="row g-2" id="saving-list"></div>
