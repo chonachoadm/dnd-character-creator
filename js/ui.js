@@ -11,7 +11,7 @@ export const applyClassBorderColor = (classId) => window.applyClassTheme(classId
 
 export const createStatBox = (value, label, { valueClass = 'fs-4', proficient = false, accent = '', bordered = true, fill = false } = {}) => {
     const tone = accent || (proficient ? 'warning' : '');
-    const box = el('div', `${bordered ? 'border' : ''} rounded-2 py-2 text-center flex-shrink-0 ${fill ? 'w-100 px-2' : 'px-3 text-nowrap'} ${tone ? `border-${tone} text-${tone}` : ''}`);
+    const box = el('div', `stat-box ${bordered ? 'border' : ''} rounded-2 py-2 text-center flex-shrink-0 ${fill ? 'w-100 px-1' : 'px-3 text-nowrap'} ${tone ? `border-${tone} text-${tone}` : ''}`);
     box.append(el('div', `${valueClass} fw-bold`, value), el('div', `small ${tone ? '' : 'text-body-secondary'}`, label));
     return box;
 };

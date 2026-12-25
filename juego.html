@@ -9,6 +9,12 @@
       integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
       crossorigin="anonymous"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/class-theme.js"></script>
     <script src="js/juego.js" type="module"></script>
@@ -60,7 +66,7 @@
                 <p class="mb-0" id="char-subclass"></p>
                 <p class="mb-0" id="char-species"></p>
               </div>
-              <div id="main-stats" class="d-flex flex-wrap gap-3 mx-auto"></div>
+              <div id="main-stats" class="core-stats d-flex flex-wrap justify-content-around justify-content-sm-start gap-3 mx-auto"></div>
             </section>
             <section class="mb-4">
               <h2 class="h5">Características</h2>
@@ -76,9 +82,8 @@
           </div>
 
           <div class="tab-pane fade" id="tab-dotes" role="tabpanel">
-            <h2 class="h4 mb-2">Rasgos y características</h2>
-            <div id="features-list" class="mb-4"></div>
-            <h2 class="h4">Elecciones de clase</h2>
+            <h2 class="h4 mb-2">Rasgos y dotes</h2>
+            <div id="features-list"></div>
             <div id="class-choices-list"></div>
           </div>
 

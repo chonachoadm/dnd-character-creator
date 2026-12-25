@@ -1,9 +1,157 @@
 [data-bs-theme="dark"] {
-    --bs-body-bg: #2b2b2b;
-    --bs-tertiary-bg: #383838;
-    --bs-body-color: #ffffff;
-    --bs-border-color: #d3d3d3;
-    --bs-card-border-color: #d3d3d3;
+    --dnd-parchment: #e8d9b5;
+    --dnd-bronze: #8a734f;
+    --dnd-oxblood: #7a1f1f;
+    --dnd-font-heading: "Cinzel", "Trajan Pro", Georgia, serif;
+    --dnd-font-body: "Alegreya", Georgia, serif;
+    --dnd-surface: color-mix(in srgb, var(--bs-body-bg) 91%, var(--dnd-parchment));
+    --dnd-input-bg: color-mix(in srgb, var(--bs-body-bg) 75%, #000);
+    --bs-body-bg: #221c17;
+    --bs-tertiary-bg: #322a22;
+    --bs-body-color: #efe6d2;
+    --bs-emphasis-color: #fbf3df;
+    --bs-secondary-color: rgba(239, 230, 210, 0.7);
+    --bs-border-color: #7d6a4f;
+    --bs-card-border-color: #7d6a4f;
+    --bs-body-font-family: var(--dnd-font-body);
+    --bs-body-font-size: 1.0625rem;
+    --bs-border-radius: 0.25rem;
+    --bs-border-radius-sm: 0.2rem;
+    --bs-border-radius-lg: 0.35rem;
+}
+
+/* Solo background-image, para conservar el color de fondo que define la clase */
+body {
+    font-variant-numeric: lining-nums;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(232, 217, 181, 0.07), transparent 60%),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.nav-link,
+.btn,
+.form-label,
+.table thead th {
+    font-family: var(--dnd-font-heading);
+}
+
+/* Solo h1 y h2: los títulos menores heredan el ámbar de las competencias.
+   Se usa la variable porque las clases .h4 de Bootstrap pesan más que el selector de etiqueta */
+h1,
+h2 {
+    --bs-heading-color: var(--class-light, var(--dnd-parchment));
+}
+
+/* Separador ornamental: dos líneas con un rombo en el centro */
+main h2::after {
+    content: "\25C6";
+    content: "\25C6" / "";
+    display: block;
+    height: 1rem;
+    margin-top: 0.15rem;
+    font-size: 0.6rem;
+    line-height: 1rem;
+    text-align: center;
+    color: var(--class-light, var(--dnd-bronze));
+    background:
+        linear-gradient(var(--dnd-bronze), var(--dnd-bronze)) left center / calc(50% - 1rem) 1px no-repeat,
+        linear-gradient(var(--dnd-bronze), var(--dnd-bronze)) right center / calc(50% - 1rem) 1px no-repeat;
+}
+
+hr {
+    color: var(--class-light, var(--dnd-bronze));
+    opacity: 0.6;
+}
+
+.card {
+    --bs-card-border-color: var(--bs-border-color);
+    --bs-card-bg: var(--dnd-surface);
+    --dnd-frame: var(--bs-border-color);
+    box-shadow:
+        inset 0 0 0 3px var(--dnd-surface),
+        inset 0 0 0 4px color-mix(in srgb, var(--dnd-frame) 45%, transparent),
+        0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.card.border-warning {
+    --dnd-frame: var(--bs-warning);
+}
+
+.card-title:not(.h5) {
+    font-size: 1rem;
+}
+
+.stat-box.border {
+    --bs-border-width: 3px;
+    --bs-border-style: double;
+    background: linear-gradient(180deg, rgba(232, 217, 181, 0.09), rgba(0, 0, 0, 0.25));
+}
+
+.stat-box > :first-child {
+    font-family: var(--dnd-font-heading);
+}
+
+.stat-box > :last-child {
+    font-family: var(--dnd-font-heading);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+}
+
+/* Las cajas estrechas usan la fuente de texto para que entren "Constitución" e "Inteligencia" */
+.stat-box.w-100 > :last-child,
+#saving-list .card-title {
+    font-family: var(--dnd-font-body);
+    letter-spacing: 0;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--dnd-input-bg);
+    border-color: color-mix(in srgb, var(--bs-border-color) 65%, transparent);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--dnd-input-bg);
+    border-color: var(--class-light, var(--dnd-parchment));
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.nav-link:focus-visible {
+    box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--class-light, #e8d9b5) 35%, transparent);
+}
+
+/* Bronce fijo: la marca blanca no se vería sobre el color del paladín */
+.form-check-input:checked {
+    background-color: var(--dnd-bronze);
+    border-color: var(--dnd-parchment);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: color-mix(in srgb, var(--bs-border-color) 45%, transparent);
+}
+
+.table thead th {
+    color: var(--class-light, var(--dnd-parchment));
+    border-bottom: 2px solid var(--bs-border-color);
+    letter-spacing: 0.04em;
+}
+
+.list-group {
+    --bs-list-group-bg: var(--dnd-surface);
+    --bs-list-group-action-hover-bg: var(--bs-tertiary-bg);
+    --bs-list-group-border-color: color-mix(in srgb, var(--bs-border-color) 50%, transparent);
 }
 
 .inventory-suggestions {
@@ -57,6 +205,85 @@
         flex: 1 1 0;
         min-width: 0;
     }
+
+    /* Estadísticas: PG y CA en la primera fila y el resto debajo, en orden inverso */
+    .core-stats {
+        width: 100%;
+    }
+
+    .core-stats::after {
+        content: "";
+        order: 3;
+        flex-basis: 100%;
+        margin-top: -1rem; /* anula el gap extra de la fila de corte */
+    }
+
+    .core-stats > :nth-child(5) { order: 1; }
+    .core-stats > :nth-child(4) { order: 2; }
+    .core-stats > :nth-child(3) { order: 4; }
+    .core-stats > :nth-child(2) { order: 5; }
+    .core-stats > :nth-child(1) { order: 6; }
+
+    /* Las tres de abajo comparten fila; "Proficiency Bonus" puede partirse en dos líneas */
+    .core-stats > :nth-child(-n+3) {
+        flex: 1 1 0;
+    }
+
+    .core-stats > .stat-box:nth-child(-n+3),
+    .core-stats > :nth-child(-n+3) .stat-box {
+        padding-inline: 0.25rem !important;
+    }
+
+    .core-stats .stat-box > :last-child {
+        white-space: normal;
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
+
+    /* "HP roleado" (solo en Modo creación) queda al final, en su propia fila */
+    .core-stats > :nth-child(6) {
+        order: 7;
+        flex-basis: 100%;
+        align-items: center;
+    }
+
+    #char-name.display-6 {
+        font-size: 1.5rem;
+        white-space: normal !important;
+    }
+
+    .nav-link {
+        padding-inline: 0.75rem;
+    }
+
+    /* Modo creación y Modo juego siempre en la misma fila */
+    header .nav-tabs {
+        flex-wrap: nowrap;
+    }
+
+    header .nav-tabs .nav-link {
+        padding-inline: 0.5rem;
+        font-size: 0.95rem;
+        white-space: nowrap;
+    }
+
+    .card-title:not(.h5) {
+        font-size: 0.875rem;
+    }
+
+    /* Las tablas que no se apilan se compactan para evitar scroll horizontal */
+    .table:not(.table-stack-mobile) {
+        font-size: 0.875rem;
+    }
+
+    .table:not(.table-stack-mobile) > :not(caption) > * > * {
+        padding-inline: 0.25rem;
+    }
+
+    .table:not(.table-stack-mobile) thead th {
+        font-size: 0.7rem;
+        letter-spacing: 0;
+    }
 }
 
 .skill-item:not(.skill-item-unavailable) {
@@ -64,54 +291,71 @@
 }
 
 .skill-item.skill-item-unavailable {
+    --bs-card-border-color: var(--bs-border-color-translucent);
+    --dnd-frame: transparent;
     cursor: default;
     color: var(--bs-secondary-color);
     font-style: italic;
 }
 
 .nav-tabs .nav-link {
-    color: var(--class-light, #fff);
+    color: var(--class-light, var(--dnd-parchment));
 }
 
 .nav-pills .nav-link {
-    color: var(--class-light, var(--bs-nav-link-color));
+    color: var(--class-light, var(--dnd-parchment));
 }
 
 .nav-tabs .nav-link.active,
 .nav-tabs .nav-item.show .nav-link {
-    color: var(--class-light, var(--bs-emphasis-color));
+    color: var(--class-light, var(--dnd-parchment));
     font-weight: 700;
     border-color: var(--class-color, var(--bs-border-color)) var(--class-color, var(--bs-border-color)) var(--bs-body-bg);
 }
 
 .nav-pills .nav-link.active,
 .nav-pills .show > .nav-link {
-    background-color: var(--class-color, var(--bs-primary));
+    background-color: var(--class-color, var(--dnd-oxblood));
     color: var(--class-text, #fff);
+}
+
+.btn {
+    letter-spacing: 0.03em;
+}
+
+.btn-secondary {
+    --bs-btn-bg: #4a3d2e;
+    --bs-btn-border-color: var(--dnd-bronze);
+    --bs-btn-hover-bg: #5c4c39;
+    --bs-btn-hover-border-color: var(--dnd-parchment);
+    --bs-btn-active-bg: #5c4c39;
+    --bs-btn-active-border-color: var(--dnd-parchment);
+    --bs-btn-disabled-bg: #3a3128;
+    --bs-btn-disabled-border-color: #5f513d;
 }
 
 .btn-class {
     --bs-btn-color: var(--class-text, #fff);
-    --bs-btn-bg: var(--class-color, var(--bs-primary));
-    --bs-btn-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-bg: var(--class-color, var(--dnd-oxblood));
+    --bs-btn-border-color: var(--class-color, var(--dnd-oxblood));
     --bs-btn-hover-color: var(--class-text, #fff);
-    --bs-btn-hover-bg: var(--class-light, var(--bs-primary));
-    --bs-btn-hover-border-color: var(--class-light, var(--bs-primary));
+    --bs-btn-hover-bg: var(--class-light, #9b2c2c);
+    --bs-btn-hover-border-color: var(--class-light, var(--dnd-parchment));
     --bs-btn-active-color: var(--class-text, #fff);
-    --bs-btn-active-bg: var(--class-light, var(--bs-primary));
-    --bs-btn-active-border-color: var(--class-light, var(--bs-primary));
+    --bs-btn-active-bg: var(--class-light, #9b2c2c);
+    --bs-btn-active-border-color: var(--class-light, var(--dnd-parchment));
 }
 
 .btn-class-outline {
-    --bs-btn-color: var(--class-light, var(--bs-primary));
+    --bs-btn-color: var(--class-light, var(--dnd-parchment));
     --bs-btn-bg: transparent;
-    --bs-btn-border-color: var(--class-light, var(--bs-primary));
+    --bs-btn-border-color: var(--class-light, var(--dnd-parchment));
     --bs-btn-hover-color: var(--class-text, #fff);
-    --bs-btn-hover-bg: var(--class-color, var(--bs-primary));
-    --bs-btn-hover-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-hover-bg: var(--class-color, var(--dnd-oxblood));
+    --bs-btn-hover-border-color: var(--class-color, var(--dnd-oxblood));
     --bs-btn-active-color: var(--class-text, #fff);
-    --bs-btn-active-bg: var(--class-color, var(--bs-primary));
-    --bs-btn-active-border-color: var(--class-color, var(--bs-primary));
+    --bs-btn-active-bg: var(--class-color, var(--dnd-oxblood));
+    --bs-btn-active-border-color: var(--class-color, var(--dnd-oxblood));
 }
 
 .skill-item.skill-item-species {
