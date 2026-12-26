@@ -531,13 +531,25 @@ export const getSpellAttackInfo = (s, spell) => {
     return { attack, damage: `${dice}${modifierText}`, damageType: damage.type };
 };
 
+// Ids de dotes elegidas en elecciones de clase (estilos de combate, dotes generales) y en dotes de origen
+export const getTakenFeatIds = (s) => new Set([
+    ...getSpeciesOriginItems(s).map((item) => item.id),
+    ...getClassChoiceList(s).filter((choice) => isClassChoiceVisible(s, choice)).flatMap((choice) => getClassChoiceSlots(s, choice).map((value) => {
+        if (choice.selection === 'feat') return value;
+        const option = getChoiceOption(choice, getChoiceOptionId(value));
+        return option?.selection === 'feat' ? getOptionPicks(value, 1)[0] : '';
+    })),
+].filter(Boolean));
+
 export const getArmorClass = (s) => {
     const dex = calculateMod(s.characteristics.dex);
     const armor = data.armorById[s.armorId];
     const shieldBonus = s.shieldEquipped ? data.armorData.shield.bonus : 0;
     if (armor) {
         const dexBonus = armor.dexCap === null ? dex : Math.min(dex, armor.dexCap);
-        return armor.baseAC + dexBonus + shieldBonus;
+        // Defensa: +1 CA mientras se usa armadura
+        const defenseBonus = getTakenFeatIds(s).has('defense') ? 1 : 0;
+        return armor.baseAC + dexBonus + shieldBonus + defenseBonus;
     }
     const unarmored = data.armorData.unarmoredDefense[s.classId];
     const unarmoredApplies = unarmored && !(unarmored.noShield && s.shieldEquipped);

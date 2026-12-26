@@ -66,6 +66,35 @@ main h2::after {
         linear-gradient(var(--dnd-bronze), var(--dnd-bronze)) right center / calc(50% - 1rem) 1px no-repeat;
 }
 
+.site-title {
+    color: var(--class-light, var(--dnd-parchment));
+}
+
+.site-title h1 {
+    font-size: clamp(1.35rem, 6vw, 2.5rem);
+}
+
+.site-logo {
+    width: clamp(3rem, 14vw, 4.5rem);
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.site-logo text {
+    fill: currentColor;
+    stroke: none;
+    font: 700 19px var(--dnd-font-heading);
+}
+
+.site-subtitle {
+    font-family: var(--dnd-font-heading);
+    font-size: clamp(0.75rem, 3.2vw, 1rem);
+    letter-spacing: 0.08em;
+}
+
 hr {
     color: var(--class-light, var(--dnd-bronze));
     opacity: 0.6;

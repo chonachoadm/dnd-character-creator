@@ -1266,6 +1266,8 @@ const renderClassChoices = () => {
     expertiseChoicesAfter.replaceChildren(...visibleChoices.filter(isExpertiseChoice).map(createClassChoiceSection));
     classChoicesList.replaceChildren(...visibleChoices.filter((choice) => !isAfterSubclass(choice) && !isExpertiseChoice(choice)).map(createClassChoiceSection));
     updateClassChoicesStatus(visibleChoices);
+    // Las dotes elegidas (p. ej. Defensa) pueden cambiar la CA y la iniciativa
+    renderStatBoxes();
 };
 // Elecciones de clase
 
