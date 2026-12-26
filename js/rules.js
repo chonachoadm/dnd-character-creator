@@ -1,6 +1,7 @@
 // Reglas puras: calculan valores derivados a partir de `s` (estado) y `data` (JSON). No tocan el DOM.
 import { data } from './data.js';
 import { abilityNames, ORIGIN_OPTION_NAMES } from './names.js';
+import { TOOL_CATALOGS, getBackgroundFeatValue, getBackgroundSkills, getBackgroundToolId } from './backgrounds.js';
 
 export const ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
 export const ABILITY_MIN = 8;
@@ -38,6 +39,12 @@ export const isSubclassAvailable = (s) => {
 };
 export const getSelectedSubclass = (s) => getSubclassConfig(s)?.subclasses?.[s.subclassId] ?? null;
 
+export const hasSubclassFeature = (s, featureId) => {
+    const subclass = getSelectedSubclass(s);
+    return isSubclassAvailable(s) && Boolean(subclass)
+        && getSubclassFeatures(subclass).some((feature) => feature.id === featureId && feature.level <= s.level);
+};
+
 export const getSubclassFeatures = (subclass) => Object.entries(subclass.features ?? {})
     .flatMap(([featureLevel, features]) => features.map((feature) => ({ ...feature, level: Number(featureLevel), source: subclass.name })));
 
@@ -63,13 +70,39 @@ export const getSpeciesFeatures = (s) => {
             subtitle: `Especie · ${species.name}`,
         };
     });
-    const originFeats = getSpeciesOriginItems(s).map((item) => ({
-        name: item.name,
-        description: item.description,
-        level: 0,
-        subtitle: `Dote de origen · ${species.name}`,
-    }));
+    const originFeats = getOriginEntries(s)
+        .filter((entry) => entry.source === 'species')
+        .map(({ item }) => ({
+            name: item.name,
+            description: item.description,
+            level: 0,
+            subtitle: `Dote de origen · ${species.name}`,
+        }));
     return [...speciesFeats, ...originFeats];
+};
+
+export const getBackgroundFeatures = (s) => {
+    const background = getBackground(s);
+    if (!background) return [];
+    const toolId = getBackgroundToolId(background, s.backgroundChoices);
+    const toolName = TOOL_CATALOGS.flatMap(getCatalogItems).find((tool) => tool.id === toolId)?.name ?? 'sin elegir';
+    const features = [{
+        name: background.name,
+        description: `Herramienta: ${toolName}. Equipo: ${background.equipment}.`,
+        level: 0,
+        subtitle: 'Trasfondo',
+    }];
+    const feat = getOriginEntries(s).find((entry) => entry.source === 'background')?.item;
+    if (feat) {
+        const spellList = background.feat?.preset?.spellList;
+        features.push({
+            name: spellList ? `${feat.name} (${ORIGIN_OPTION_NAMES[spellList]})` : feat.name,
+            description: feat.description,
+            level: 0,
+            subtitle: `Dote de origen · ${background.name}`,
+        });
+    }
+    return features;
 };
 
 // Rasgos de clase y subclase desbloqueados o no, ordenados por nivel (a igual nivel, clase antes que subclase)
@@ -106,16 +139,19 @@ export const getSkillRules = (s) => {
     };
 };
 
-export const getSpeciesSkillIds = (s) => {
+export const getGrantedSkillIds = (s) => {
     const species = getSpecies(s);
-    if (!species) return new Set();
-    const chosen = (species.choices ?? [])
+    const chosen = (species?.choices ?? [])
         .filter((choice) => SPECIES_SKILL_CHOICES.includes(choice.id))
         .flatMap((choice) => getSpeciesChoiceValues(s, choice))
         // Keen Senses usa nombres en inglés ("Insight"); los ids de skills.json empiezan en minúscula
         .map((value) => value && value[0].toLowerCase() + value.slice(1));
-    const originSkills = getSpeciesOriginPicks(s, 'proficiency');
-    return new Set([...(SPECIES_FIXED_SKILLS[species.id] ?? []), ...chosen, ...originSkills].filter((id) => data.skills[id]));
+    return new Set([
+        ...(SPECIES_FIXED_SKILLS[species?.id] ?? []),
+        ...chosen,
+        ...getOriginPicks(s, 'proficiency'),
+        ...getBackgroundSkills(getBackground(s), s.backgroundChoices),
+    ].filter((id) => data.skills[id]));
 };
 
 // Bonificador de pruebas de Thaumaturge / Magician: suma el modificador de característica (mínimo) a las habilidades indicadas
@@ -126,9 +162,11 @@ export const getAbilityCheckBonus = (s, skillId) => getClassChoiceList(s)
     .filter((bonus) => bonus?.skills.includes(skillId))
     .reduce((sum, bonus) => sum + Math.max(calculateMod(s.characteristics[bonus.bonusFrom.toLowerCase()]), bonus.minimum ?? 0), 0);
 
+export const isExpertiseChoice = (choice) => choice.selection === 'skillExpertise'
+    || (choice.selection === 'skill' && choice.id === 'expertise');
+
 export const getExpertiseSkills = (s) => new Set(getClassChoiceList(s)
-    .filter((choice) => isClassChoiceVisible(s, choice)
-        && (choice.selection === 'skillExpertise' || (choice.selection === 'skill' && choice.id === 'expertise')))
+    .filter((choice) => isClassChoiceVisible(s, choice) && isExpertiseChoice(choice))
     .flatMap((choice) => getClassChoiceSlots(s, choice))
     .filter(Boolean));
 
@@ -226,15 +264,25 @@ export const isSpeciesChoiceComplete = (s, choice) => getSpeciesChoiceValues(s, 
     return item?.choices ? isOriginFeatComplete(s, item, value) : true;
 });
 
-const getSpeciesOriginEntries = (s) => (getSpecies(s)?.choices ?? [])
-    .filter((choice) => choice.id === 'originFeat')
-    .flatMap((choice) => getSpeciesChoiceValues(s, choice).map((value) => ({ item: getCatalogItem(choice.catalog, getChoiceOptionId(value)), value })))
-    .filter((entry) => entry.item);
+// ---------- Trasfondo y dotes de origen ----------
+export const getBackground = (s) => data.backgroundList.find((background) => background.id === s.backgroundId) ?? null;
 
-export const getSpeciesOriginItems = (s) => getSpeciesOriginEntries(s).map((entry) => entry.item);
+// Dotes de origen elegidas en la especie y la que otorga el trasfondo, con sus picks
+const getOriginEntries = (s) => {
+    const speciesEntries = (getSpecies(s)?.choices ?? [])
+        .filter((choice) => choice.id === 'originFeat')
+        .flatMap((choice) => getSpeciesChoiceValues(s, choice).map((value) => ({ value, source: 'species' })));
+    const getOriginFeat = (featId) => getCatalogItem('humanOriginFeat', featId);
+    const backgroundValue = getBackgroundFeatValue(getBackground(s), s.backgroundChoices, getOriginFeat);
+    return [...speciesEntries, { value: backgroundValue, source: 'background' }]
+        .map((entry) => ({ ...entry, item: getOriginFeat(getChoiceOptionId(entry.value)) }))
+        .filter((entry) => entry.item);
+};
+
+export const getOriginItems = (s) => getOriginEntries(s).map((entry) => entry.item);
 
 // Picks de un tipo ("spell", "proficiency") de las dotes de origen elegidas
-export const getSpeciesOriginPicks = (s, type) => getSpeciesOriginEntries(s)
+export const getOriginPicks = (s, type) => getOriginEntries(s)
     .filter((entry) => entry.item.choices)
     .flatMap(({ item, value }) => {
         const picksBySub = getOriginFeatPicks(item, value);
@@ -243,7 +291,7 @@ export const getSpeciesOriginPicks = (s, type) => getSpeciesOriginEntries(s)
     .filter(Boolean);
 
 // Habilidad de lanzamiento de cada conjuro concedido por una dote de origen (Magic Initiate)
-export const getSpeciesSpellAbilities = (s) => new Map(getSpeciesOriginEntries(s)
+export const getOriginSpellAbilities = (s) => new Map(getOriginEntries(s)
     .filter((entry) => entry.item.choices)
     .flatMap(({ item, value }) => {
         const picksBySub = getOriginFeatPicks(item, value);
@@ -256,7 +304,7 @@ export const getSpeciesSpellAbilities = (s) => new Map(getSpeciesOriginEntries(s
     }));
 
 export const getHpPerLevelBonus = (s) => {
-    const toughBonus = getSpeciesOriginItems(s).some((item) => item.id === 'tough') ? HP_PER_LEVEL_BONUS.tough : 0;
+    const toughBonus = getOriginItems(s).some((item) => item.id === 'tough') ? HP_PER_LEVEL_BONUS.tough : 0;
     const dwarfBonus = s.speciesId === 'dwarf' ? HP_PER_LEVEL_BONUS.dwarf : 0;
     return toughBonus + dwarfBonus;
 };
@@ -268,6 +316,11 @@ export const getClassChoiceSlots = (s, choice) => {
     const saved = s.classChoices[choice.id] ?? [];
     return Array.from({ length: choice.choose }, (_, index) => saved[index] ?? '');
 };
+// Armas con Weapon Mastery elegidas en las elecciones de clase visibles
+export const getMasteredWeaponIds = (s) => new Set(getClassChoiceList(s)
+    .filter((choice) => choice.selection === 'weapon' && isClassChoiceVisible(s, choice))
+    .flatMap((choice) => getClassChoiceSlots(s, choice))
+    .filter(Boolean));
 export const getChoiceOption = (choice, optionId) => (choice.options ?? []).find((option) => option.id === optionId);
 export const getFeatCandidates = (catalogId, constraints) => getCatalogItems(catalogId)
     .filter((item) => !constraints?.featCategory || item.category === constraints.featCategory);
@@ -341,7 +394,7 @@ const isValidClassChoiceValue = (s, choice, value, previousValues) => {
     }
     if (choice.selection === 'weapon') {
         const weapon = data.weaponsById[value];
-        if (!weapon || !isWeaponProficient(s, weapon)) return false;
+        if (!weapon?.mastery || !isWeaponProficient(s, weapon)) return false;
         return !(choice.constraints?.unique && previousValues.includes(value));
     }
     if (choice.selection === 'feat') {
@@ -398,7 +451,7 @@ export const getClassChoicesStatus = (s) => {
 const IMPLEMENTED_CLASS_CHOICE_SELECTIONS = ['oneOf', 'choice', 'skill', 'skillExpertise', 'weapon', 'feat', 'metamagic', 'invocation'];
 
 // ---------- Subclase y niveles de característica: límites ----------
-export const getGrantedSpellIds = (s) => new Set([...getSpeciesOriginPicks(s, 'spell'), ...getClassGrantedSpellIds(s)]);
+export const getGrantedSpellIds = (s) => new Set([...getOriginPicks(s, 'spell'), ...getClassGrantedSpellIds(s)]);
 
 const getClassGrantedSpellIds = (s) => getClassChoiceList(s)
     .filter((choice) => isClassChoiceVisible(s, choice))
@@ -454,14 +507,36 @@ export const pruneSpells = (s) => {
             return true;
         }
         if (spell.level > limits.maxSpellLevel || counts.leveled >= limits.limit) return false;
-        counts.leveled += 1;
+        counts.leveled += 1;HP
         return true;
     });
 };
 
 // ---------- Inventario, ataques, CA y PG ----------
+// Armas concedidas por rasgos de subclase (no se guardan ni se pueden añadir a mano)
+export const getGrantedWeapons = (s) => {
+    const subclass = getSelectedSubclass(s);
+    if (!subclass || !isSubclassAvailable(s)) return [];
+    return getSubclassFeatures(subclass)
+        .filter((feature) => feature.grantsWeapon && feature.level <= s.level)
+        .map((feature) => feature.grantsWeapon);
+};
+
+// Armas que aparecen en el inventario (las concedidas, como las Hojas Psíquicas, no son objetos)
+export const getInventoryWeapons = (s) => s.inventory.map((id) => data.weaponsById[id]).filter(Boolean);
+
+// Con Finesse se usa la característica principal de la clase si es Fuerza o Destreza (si son dos, la de mayor modificador)
+const getWeaponAttackKey = (s, weapon) => {
+    const defaultKey = weapon.attackAbility.default.toLowerCase();
+    if (!weapon.properties?.includes('finesse')) return defaultKey;
+    const finesseKeys = (getClass(s)?.primaryAbility ?? []).filter((key) => key === 'str' || key === 'dex');
+    if (!finesseKeys.length) return defaultKey;
+    return finesseKeys.reduce((best, key) => (calculateMod(s.characteristics[key]) > calculateMod(s.characteristics[best]) ? key : best));
+};
+
 export const getWeaponRolls = (s, weapon) => {
-    const attackKey = weapon.attackAbility.default.toLowerCase();
+    const attackKey = getWeaponAttackKey(s, weapon);
+
     const damageKey = weapon.damageAbility === 'sameAsAttackAbility' ? attackKey : weapon.damageAbility.toLowerCase();
     const attackBonus = isWeaponProficient(s, weapon) ? calculatePb(s.level) : 0;
     return {
@@ -479,17 +554,36 @@ export const getSpellDamageDice = (s, damage) => damage.scaling
     .at(-1)?.dice ?? damage.dice;
 
 export const getAttackRows = (s) => {
-    const weaponRows = s.inventory.map((id) => {
-        const weapon = data.weaponsById[id];
-        const { attackMod, damageMod } = getWeaponRolls(s, weapon);
-        return {
-            name: weapon.name,
-            type: `Arma (${weapon.category})`,
-            attack: formatMod(attackMod),
-            damage: `${weapon.damage.dice} ${formatMod(damageMod)}`,
-            damageType: weapon.damage.type,
-        };
-    });
+    // Aliento de dragón (Dragonborn): reemplaza un ataque, usa CD de Constitución y dado por tramo de nivel
+    const breathRows = [];
+    if (s.speciesId === 'dragonborn') {
+        const ancestry = getSpecies(s)?.choices?.find((choice) => choice.id === 'draconicAncestry');
+        const [lineage = ''] = ancestry ? getSpeciesChoiceValues(s, ancestry) : [];
+        const damageType = lineage.match(/\((.+)\)/)?.[1]?.toLowerCase() ?? '';
+        const diceCount = s.level >= 17 ? 4 : s.level >= 11 ? 3 : s.level >= 5 ? 2 : 1;
+        const breathDc = 8 + calculateMod(s.characteristics.con) + calculatePb(s.level);
+        breathRows.push({
+            name: 'Aliento de dragón',
+            type: 'Rasgo (Dragonborn)',
+            attack: `CD ${breathDc} (salv. Des)`,
+            damage: `${diceCount}d10`,
+            damageType,
+        });
+    }
+
+    // El golpe sin armas tiene su propia fila al final, aunque también esté en el inventario
+    const weaponRows = [...getGrantedWeapons(s), ...getInventoryWeapons(s)]
+        .filter((weapon) => weapon.id !== 'unarmed-strike')
+        .map((weapon) => {
+            const { attackMod, damageMod } = getWeaponRolls(s, weapon);
+            return {
+                name: weapon.name,
+                type: `Arma (${weapon.category})`,
+                attack: formatMod(attackMod),
+                damage: `${weapon.damage.dice} ${formatMod(damageMod)}`,
+                damageType: weapon.damage.type,
+            };
+        });
 
     // Los conjuros concedidos por elecciones de clase también cuentan como ataques
     const attackSpellIds = [...new Set([...s.spells, ...getGrantedSpellIds(s)])];
@@ -507,7 +601,54 @@ export const getAttackRows = (s) => {
             };
         });
 
-    return [...weaponRows, ...spellRows];
+    // Golpe sin armas: siempre disponible, usa Fuerza y el bonificador de competencia
+    const unarmed = data.weaponsById['unarmed-strike'];
+    const strMod = calculateMod(s.characteristics.str);
+    // Tavern Brawler: el golpe sin armas hace 1d4
+    const unarmedDice = getTakenFeatIds(s).has('tavern-brawler') ? '1d4' : unarmed?.damage.dice;
+    const unarmedRows = unarmed ? [{
+        name: unarmed.name,
+        type: 'Sin armas',
+        attack: formatMod(strMod + calculatePb(s.level)),
+        damage: `${unarmedDice} ${formatMod(strMod)}`,
+        damageType: unarmed.damage.type,
+    }] : [];
+
+    const mainRows = isMainSpellcaster(s) ? [...spellRows, ...weaponRows] : [...weaponRows, ...spellRows];
+    return [...breathRows, ...mainRows, ...unarmedRows];
+};
+
+// Lanzadores completos y de pacto; paladín y explorador (medios) priorizan las armas
+const isMainSpellcaster = (s) => {
+    const progression = data.spellProgression.classes?.[s.classId];
+    return Boolean(progression) && progression.spellLevelRule !== 'halfCaster';
+};
+
+// Acciones adicionales: rasgos de clase, subclase y especie por nivel, conjuros y ataque con arma secundaria
+export const getBonusActions = (s) => {
+    const subclassActive = Boolean(s.subclassId) && isSubclassAvailable(s);
+    const featureActions = data.bonusActions.actions
+        .filter((action) => action.level <= s.level)
+        .filter((action) => (action.classId ? action.classId === s.classId : true))
+        .filter((action) => (action.subclassId ? subclassActive && action.subclassId === s.subclassId : true))
+        .filter((action) => (action.speciesId ? action.speciesId === s.speciesId : true))
+        .map(({ name, description }) => ({ name, description }));
+
+    const spellActions = [...new Set([...s.spells, ...getGrantedSpellIds(s)])]
+        .map((id) => data.spellsById[id])
+        .filter((spell) => spell?.castingTime?.startsWith('Bonus Action'))
+        .map((spell) => ({ name: `Conjuro: ${spell.name}`, description: 'Lanzar este conjuro como acción adicional.' }));
+
+    // Con dos armas cuerpo a cuerpo ligeras se puede atacar con la mano secundaria
+    const lightMeleeCount = s.inventory
+        .map((id) => data.weaponsById[id])
+        .filter((weapon) => weapon?.properties?.includes('light') && weapon.category?.toLowerCase().includes('melee'))
+        .length;
+    const offHandActions = lightMeleeCount >= 2
+        ? [{ name: 'Ataque con arma secundaria', description: 'Tras atacar con un arma ligera, podés atacar con otra arma ligera en la otra mano (sin sumar el modificador de característica al daño).' }]
+        : [];
+
+    return [...featureActions, ...spellActions, ...offHandActions];
 };
 
 // Bonificador de ataque y daño de un conjuro; null si el conjuro no causa daño
@@ -516,8 +657,8 @@ export const getSpellAttackInfo = (s, spell) => {
     if (!damage) return null;
 
     // Los conjuros de dotes de origen usan la habilidad elegida en la dote
-    const speciesAbility = getSpeciesSpellAbilities(s).get(spell.id);
-    const spellMod = speciesAbility ? getSpellcastingMod(s, speciesAbility) : getSpellcastingMod(s);
+    const originAbility = getOriginSpellAbilities(s).get(spell.id);
+    const spellMod = originAbility ? getSpellcastingMod(s, originAbility) : getSpellcastingMod(s);
     const spellAttackBonus = calculatePb(s.level) + spellMod;
     const castingModifier = damage.castingModifier;
     const dice = getSpellDamageDice(s, damage);
@@ -533,7 +674,7 @@ export const getSpellAttackInfo = (s, spell) => {
 
 // Ids de dotes elegidas en elecciones de clase (estilos de combate, dotes generales) y en dotes de origen
 export const getTakenFeatIds = (s) => new Set([
-    ...getSpeciesOriginItems(s).map((item) => item.id),
+    ...getOriginItems(s).map((item) => item.id),
     ...getClassChoiceList(s).filter((choice) => isClassChoiceVisible(s, choice)).flatMap((choice) => getClassChoiceSlots(s, choice).map((value) => {
         if (choice.selection === 'feat') return value;
         const option = getChoiceOption(choice, getChoiceOptionId(value));
@@ -554,7 +695,9 @@ export const getArmorClass = (s) => {
     const unarmored = data.armorData.unarmoredDefense[s.classId];
     const unarmoredApplies = unarmored && !(unarmored.noShield && s.shieldEquipped);
     const bonus = unarmoredApplies ? calculateMod(s.characteristics[unarmored.ability]) : 0;
-    return 10 + dex + bonus + shieldBonus;
+    // Resiliencia dracónica: CA base 13 sin armadura
+    const baseAC = hasSubclassFeature(s, 'draconicResilience') ? 13 : 10;
+    return baseAC + dex + bonus + shieldBonus;
 };
 
 // Dados de golpe medios: nivel 1 = dado máximo; después (dado / 2 + 1 + CON + bonos) por nivel
@@ -564,7 +707,22 @@ export const getAverageHp = (s) => {
     const con = calculateMod(s.characteristics.con);
     const bonus = getHpPerLevelBonus(s);
     const averagePerLevel = Math.floor(hitDie / 2) + 1 + con + bonus;
-    return hitDie + con + bonus + (s.level - 1) * averagePerLevel;
+    // Resiliencia dracónica: +1 PV por cada nivel de hechicero
+    const draconicBonus = hasSubclassFeature(s, 'draconicResilience') ? s.level : 0;
+    return hitDie + con + bonus + (s.level - 1) * averagePerLevel + draconicBonus;
 };
 
-export const getSpeed = (s) => getSpecies(s)?.speed?.walk ?? null;
+// Velocidad extra de Movimiento sin armadura del monje según su nivel
+const UNARMORED_MOVEMENT_BONUS = [[18, 30], [14, 25], [10, 20], [6, 15], [2, 10]];
+const FAST_MOVEMENT_BONUS = 10;
+
+export const getSpeed = (s) => {
+    const baseSpeed = getSpecies(s)?.speed?.walk;
+    if (!baseSpeed) return null;
+    const armor = data.armorById[s.armorId];
+    const unarmoredMovement = hasClassFeature(s, 'Unarmored Movement') && !armor && !s.shieldEquipped
+        ? UNARMORED_MOVEMENT_BONUS.find(([minLevel]) => s.level >= minLevel)?.[1] ?? 0
+        : 0;
+    const fastMovement = hasClassFeature(s, 'Fast Movement') && armor?.category !== 'heavy' ? FAST_MOVEMENT_BONUS : 0;
+    return baseSpeed + unarmoredMovement + fastMovement;
+};

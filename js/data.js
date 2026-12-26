@@ -13,6 +13,8 @@ export const data = {
     speciesList: [],
     armorData: { armor: [], shield: { bonus: 0 }, unarmoredDefense: {} },
     armorById: {},
+    bonusActions: { actions: [] },
+    backgroundList: [],
 };
 
 const FILES = [
@@ -27,6 +29,8 @@ const FILES = [
     'weapons.json',
     'species.json',
     'armor.json',
+    'bonusActions.json',
+    'backgrounds.json',
 ];
 
 const fetchJson = async (file) => {
@@ -36,7 +40,7 @@ const fetchJson = async (file) => {
 };
 
 export const loadData = async () => {
-    const [classes, skills, subclasses, classChoices, classFeatures, choiceCatalogs, spellcasting, spellProgression, weapons, species, armor] =
+    const [classes, skills, subclasses, classChoices, classFeatures, choiceCatalogs, spellcasting, spellProgression, weapons, species, armor, bonusActions, backgrounds] =
         await Promise.all(FILES.map(fetchJson));
 
     Object.assign(data, {
@@ -50,6 +54,8 @@ export const loadData = async () => {
         spellProgression,
         speciesList: species.species,
         armorData: armor,
+        bonusActions,
+        backgroundList: backgrounds.backgrounds,
     });
     data.spellsById = Object.fromEntries((spellcasting.spells ?? []).map((spell) => [spell.id, spell]));
     data.weaponsById = Object.fromEntries(weapons.weapons.map((weapon) => [weapon.id, weapon]));

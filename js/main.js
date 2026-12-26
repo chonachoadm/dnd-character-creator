@@ -1,4 +1,14 @@
-import { applyClassBorderColor, createStatBox } from './ui.js';
+import { applyClassBorderColor, createStatBox, createInfoIcon } from './ui.js';
+import {
+    TOOL_CATALOGS,
+    addBackgroundBonus,
+    getBackgroundAbilityBonuses,
+    getBackgroundAbilityPool,
+    getBackgroundAsiMode,
+    getBackgroundFeatValue,
+    getBackgroundSkills,
+    getBackgroundToolId,
+} from './backgrounds.js';
 
 // Valores iniciales
 let level = 1;
@@ -27,7 +37,7 @@ const formatMod = (mod) => mod >= 0 ? `+${mod}` : mod;
 
 // Valores iniciales
 
-// Cajas de estadísticas: iniciativa, PB, velocidad, CA y PG (se redibujan en renderStatBoxes)
+// Cajas de estadísticas: iniciativa, PB, velocidad, CA y HP (se redibujan en renderStatBoxes)
 const initContainer = document.getElementById('init-container');
 const speedContainer = document.getElementById('speed-container');
 const acContainer = document.getElementById('ac-container');
@@ -249,10 +259,15 @@ function updateCharList() {
 
     const speciesBonuses = getSpeciesAbilityBonuses();
     Object.entries(characteristics).forEach(([key, value]) => {
-        const bonus = speciesBonuses[key];
-        const mod = calculateMod(value + bonus);
+        const speciesBonus = speciesBonuses[key];
+        const score = getAbilityScore(key);
+        const backgroundBonus = score - value - speciesBonus;
+        const mod = calculateMod(score);
         const { value: valueSelect, input: valueInput, mod: modParagraph, bonus: bonusParagraph } = charControls[key];
-        bonusParagraph.textContent = bonus ? `+${bonus} de especie` : '';
+        bonusParagraph.textContent = [
+            speciesBonus ? `+${speciesBonus} de especie` : '',
+            backgroundBonus ? `+${backgroundBonus} de trasfondo` : '',
+        ].filter(Boolean).join(' · ');
 
         if (isPointBuy) {
             valueSelect.value = value;
@@ -292,12 +307,14 @@ const createProficiencyCheckbox = (id) => {
 // Manejo de habilidades
 const skillsList = document.getElementById('skills-list');
 const skillsRemainingPrint = document.getElementById('skills-remaining');
+const skillsBreakdownPrint = document.getElementById('skills-breakdown');
 const skillControls = {};
 let allowedSkills = new Set();
 let expertiseSkills = new Set();
 let skillChoiceLimit = 0;
 let classSkillRule = { choose: 0, from: [] };
-let speciesSkillIds = new Set();
+// Habilidades otorgadas por especie, dotes de origen y trasfondo (no cuentan para el límite de la clase)
+let grantedSkillIds = new Set();
 
 const mergeSkillSources = (a, b) => (a === 'all' || b === 'all' ? 'all' : [...new Set([...a, ...b])]);
 
@@ -324,31 +341,147 @@ const getAbilityCheckBonus = (skillId) => getClassChoiceList()
     .filter((bonus) => bonus?.skills.includes(skillId))
     .reduce((sum, bonus) => sum + Math.max(calculateMod(getAbilityScore(bonus.bonusFrom.toLowerCase())), bonus.minimum ?? 0), 0);
 
+// Habilidades que concede la especie por elección: se marcan en Habilidades, no en la sección de especie
+const getSpeciesSkillChoices = () => (getSpeciesConfig()?.choices ?? [])
+    .filter((choice) => SPECIES_SKILL_CHOICES.includes(choice.id));
+
+// keenSenses guarda "Insight" y el id de la habilidad es "insight"
+const toSkillId = (value) => (value ? value[0].toLowerCase() + value.slice(1) : '');
+
+// Habilidades fijas o de dotes de origen y trasfondo: no se pueden desmarcar
+const getLockedSkillIds = () => new Set([
+    ...(SPECIES_FIXED_SKILLS[speciesId] ?? []),
+    ...getOriginPicks('proficiency'),
+    ...(getBackgroundConfig()?.custom ? [] : getBackgroundSkills(getBackgroundConfig(), backgroundChoices)),
+].filter((id) => skills[id]));
+
+// Custom Background elige sus habilidades en la sección de Habilidades
+const getBackgroundSkillChoiceCount = () => (getBackgroundConfig()?.custom ? getBackgroundConfig().skillChoices : 0);
+const getChosenBackgroundSkills = () => (getBackgroundConfig()?.custom
+    ? (backgroundChoices.skills ?? []).filter((id) => skills[id])
+    : []);
+const canAssignBackgroundSkill = (skillId) => !grantedSkillIds.has(skillId)
+    && getChosenBackgroundSkills().length < getBackgroundSkillChoiceCount();
+
+const releaseBackgroundSkill = (skillId) => {
+    if (backgroundChoices.skills) backgroundChoices.skills = backgroundChoices.skills.filter((id) => id !== skillId);
+};
+
+// Hueco libre de la especie donde cabe la habilidad, si la especie la ofrece
+const findSpeciesSkillSlot = (skillId) => {
+    for (const choice of getSpeciesSkillChoices()) {
+        const option = getSpeciesChoiceOptions(choice).find((entry) => toSkillId(entry.id) === skillId);
+        const values = getSpeciesChoiceValues(choice);
+        const index = values.indexOf('');
+        if (option && index !== -1 && !values.includes(option.id)) return { choice, index, value: option.id, values };
+    }
+    return null;
+};
+
+const assignSpeciesSkill = (skillId) => {
+    const slot = findSpeciesSkillSlot(skillId);
+    if (!slot) return false;
+    const next = [...slot.values];
+    next[slot.index] = slot.value;
+    speciesChoiceState[slot.choice.id] = next;
+    return true;
+};
+
+const releaseSpeciesSkill = (skillId) => {
+    getSpeciesSkillChoices().forEach((choice) => {
+        const values = getSpeciesChoiceValues(choice);
+        if (!values.some((value) => toSkillId(value) === skillId)) return;
+        speciesChoiceState[choice.id] = values.map((value) => (toSkillId(value) === skillId ? '' : value));
+    });
+};
+
+const getOriginProficiencyCount = () => getOriginItems()
+    .flatMap((item) => item.choices ?? [])
+    .filter((subChoice) => subChoice.type === 'proficiency')
+    .reduce((total, subChoice) => total + subChoice.choose, 0);
+
+// Una habilidad marcada usa primero un hueco de especie, después uno de clase y por último el de Custom Background
+const assignSkill = (skillId) => {
+    if (assignSpeciesSkill(skillId)) {
+        noteSkillSource('species');
+        return;
+    }
+    const classPicks = Object.keys(skillControls)
+        .filter((id) => skillControls[id].checkbox.checked && !grantedSkillIds.has(id)).length;
+    if ((!allowedSkills.has(skillId) || classPicks > skillChoiceLimit) && canAssignBackgroundSkill(skillId)) {
+        backgroundChoices.skills = [...getChosenBackgroundSkills(), skillId];
+        noteSkillSource('background');
+        return;
+    }
+    noteSkillSource('class');
+};
+
+// Orden en que se empezaron a usar las fuentes de competencias (clase/subclase comparten grupo "class")
+const skillSourceOrder = [];
+const noteSkillSource = (group) => {
+    if (!skillSourceOrder.includes(group)) skillSourceOrder.push(group);
+};
+
+// Cada fuente con sus competencias totales y usadas; clase y subclase reparten el grupo de clase en orden.
+// Especie va primera por defecto; las fuentes usadas se reordenan en updateSkillsBreakdown
+const getSkillSources = (subclassChoose, classPicks) => [
+    {
+        group: 'species',
+        label: 'Especie',
+        total: getSpeciesSkillChoices().reduce((total, choice) => total + choice.choose, 0),
+        used: getSpeciesSkillChoices().flatMap((choice) => getSpeciesChoiceValues(choice)).filter(Boolean).length,
+    },
+    { group: 'class', label: 'Clase', total: classSkillRule.choose, used: Math.min(classPicks, classSkillRule.choose) },
+    { group: 'class', label: 'Subclase', total: subclassChoose, used: Math.max(classPicks - classSkillRule.choose, 0) },
+    { group: 'background', label: 'Trasfondo', total: getBackgroundSkillChoiceCount(), used: getChosenBackgroundSkills().length },
+    { group: 'origin', label: 'Dote de origen', total: getOriginProficiencyCount(), used: getOriginPicks('proficiency').length },
+].filter((source) => source.total > 0);
+
+// Lo restante de cada fuente; las fuentes ya usadas van primero, en el orden en que se usaron
+const updateSkillsBreakdown = (sources) => {
+    const rank = (source) => {
+        const index = skillSourceOrder.indexOf(source.group);
+        return source.used > 0 && index !== -1 ? index : Number.MAX_SAFE_INTEGER;
+    };
+    const ordered = [...sources].sort((a, b) => rank(a) - rank(b));
+    skillsBreakdownPrint.textContent = ordered
+        .map((source) => `${source.label}: ${source.total - source.used}`)
+        .join(' · ');
+};
+
 const updateSkills = () => {
     const subclassRule = getSubclassSkillRule();
     skillChoiceLimit = classSkillRule.choose + subclassRule.choose;
     const from = mergeSkillSources(classSkillRule.from, subclassRule.from);
     allowedSkills = new Set(from === 'all' ? Object.keys(skills) : from);
-    speciesSkillIds = getSpeciesSkillIds();
+    const previousGranted = grantedSkillIds;
+    grantedSkillIds = getGrantedSkillIds();
+    // Al cambiar de especie o trasfondo, lo que ya no se otorga no debe quedar como pick de clase
+    previousGranted.forEach((id) => {
+        if (!grantedSkillIds.has(id) && skillControls[id]) skillControls[id].checkbox.checked = false;
+    });
 
-    // Las habilidades de la especie siempre están marcadas y no cuentan para el límite de la clase
+    // Las habilidades otorgadas siempre están marcadas y no cuentan para el límite de la clase
     Object.entries(skillControls).forEach(([id, { checkbox }]) => {
-        if (speciesSkillIds.has(id)) checkbox.checked = true;
+        if (grantedSkillIds.has(id)) checkbox.checked = true;
         else if (!allowedSkills.has(id)) checkbox.checked = false;
     });
     const countClassSkills = () => Object.keys(skillControls)
-        .filter((id) => skillControls[id].checkbox.checked && !speciesSkillIds.has(id)).length;
+        .filter((id) => skillControls[id].checkbox.checked && !grantedSkillIds.has(id)).length;
     if (countClassSkills() > skillChoiceLimit) {
         Object.entries(skillControls).forEach(([id, { checkbox }]) => {
-            if (!speciesSkillIds.has(id)) checkbox.checked = false;
+            if (!grantedSkillIds.has(id)) checkbox.checked = false;
         });
     }
     const checkedCount = countClassSkills();
-    updateSelectionWarnings(Math.max(skillChoiceLimit - checkedCount, 0));
+    const sources = getSkillSources(subclassRule.choose, checkedCount);
+    updateSelectionWarnings(sources.reduce((total, source) => total + Math.max(source.total - source.used, 0), 0));
+    updateSkillsBreakdown(sources);
 
+    const lockedSkillIds = getLockedSkillIds();
     const jackBonus = hasClassFeature('Jack of All Trades') ? Math.floor(pb / 2) : 0;
     Object.entries(skillControls).forEach(([id, { name, ability, paragraph, modifier, item, checkbox }]) => {
-        const locked = speciesSkillIds.has(id);
+        const locked = lockedSkillIds.has(id);
         const expert = checkbox.checked && expertiseSkills.has(id);
         const mod = calculateMod(getAbilityScore(ability))
             + (checkbox.checked ? pb : jackBonus)
@@ -356,12 +489,16 @@ const updateSkills = () => {
             + getAbilityCheckBonus(id);
         paragraph.textContent = `${name}${expert ? ' (Expertise)' : ''}`;
         modifier.textContent = formatMod(mod);
-        checkbox.disabled = locked || !allowedSkills.has(id) || (!checkbox.checked && checkedCount >= skillChoiceLimit);
+        // Se puede marcar si queda un hueco de especie o trasfondo para la habilidad o un pick de clase libre
+        const canPick = Boolean(findSpeciesSkillSlot(id))
+            || (allowedSkills.has(id) && checkedCount < skillChoiceLimit)
+            || canAssignBackgroundSkill(id);
+        checkbox.disabled = locked || (!checkbox.checked && !canPick);
 
         item.classList.toggle('border-warning', checkbox.checked);
         item.classList.toggle('text-warning', checkbox.checked);
         item.classList.toggle('skill-item-unavailable', checkbox.disabled && !locked);
-        item.classList.toggle('skill-item-species', locked);
+        item.classList.toggle('skill-item-species', grantedSkillIds.has(id));
     });
 };
 
@@ -406,8 +543,14 @@ const buildSkillsList = () => {
 
         const checkbox = createProficiencyCheckbox(`skill-prof-${id}`);
         checkbox.addEventListener('change', () => {
+            if (checkbox.checked) assignSkill(id);
+            else {
+                releaseSpeciesSkill(id);
+                releaseBackgroundSkill(id);
+            }
+            renderSpecies();
             renderClassChoices();
-            saveCharacter();
+            updateCharList();
         });
         skillCard.addEventListener('click', () => {
             if (!checkbox.disabled) checkbox.click();
@@ -636,6 +779,7 @@ const updateSubclassControls = () => {
 subclassSelect.addEventListener('change', () => {
     renderFeatures();
     updateSkills();
+    renderInventory();
     saveCharacter();
 });
 
@@ -705,9 +849,9 @@ const FAST_MOVEMENT_BONUS = 10;
 const getUnarmoredMovementBonus = () => UNARMORED_MOVEMENT_BONUS.find(([minLevel]) => level >= minLevel)?.[1] ?? 0;
 
 const renderFeatures = () => {
-    const speciesElements = getSpeciesFeatures().map(createFeatureElement);
+    const originElements = [...getSpeciesFeatures(), ...getBackgroundFeatures()].map(createFeatureElement);
     if (!classSelect.value) {
-        featuresList.replaceChildren(...speciesElements, createMessage('No hay clase seleccionada.'));
+        featuresList.replaceChildren(...originElements, createMessage('No hay clase seleccionada.'));
         return;
     }
 
@@ -732,7 +876,7 @@ const renderFeatures = () => {
     } else if (config && !subclass) {
         elements.push(createMessage('Selecciona una subclase para ver sus rasgos.'));
     }
-    featuresList.replaceChildren(...speciesElements, ...elements);
+    featuresList.replaceChildren(...originElements, ...elements);
 };
 // Manejo de subclases y rasgos
 
@@ -804,7 +948,7 @@ const getClassChoiceFeatIds = (choice) => getClassChoiceSlots(choice).map((value
 });
 
 const getTakenFeatIds = () => new Set([
-    ...getSpeciesOriginItems().map((item) => item.id),
+    ...getOriginItems().map((item) => item.id),
     ...getClassChoiceList().filter(isClassChoiceVisible).flatMap(getClassChoiceFeatIds),
 ].filter(Boolean));
 
@@ -850,7 +994,7 @@ const isValidClassChoiceValue = (choice, value, previousValues) => {
     }
     if (choice.selection === 'weapon') {
         const weapon = weaponsById[value];
-        if (!weapon || !isWeaponProficient(weapon)) return false;
+        if (!weapon?.mastery || !isWeaponProficient(weapon)) return false;
         return !(choice.constraints?.unique && previousValues.includes(value));
     }
     if (choice.selection === 'feat') {
@@ -947,6 +1091,16 @@ const createFeatOptions = (name, catalogId, constraints, selectedId, onSelect) =
     .map((feat) => createOptionItem(name, feat, feat.id === selectedId, onSelect))
     .filter(Boolean);
 
+// Los <option> no admiten iconos: la descripción va en title (tooltip nativo al recorrer la lista)
+const createOption = (name, value, description) => {
+    const option = new Option(name, value);
+    if (description) option.title = description;
+    return option;
+};
+
+// Icono "i" junto a la etiqueta con la descripción de la opción elegida
+const createSelectedInfo = (description) => (description ? [createInfoIcon(description)] : []);
+
 const createSkillSelect = (choice, index, slots) => {
     const selectId = `class-choice-${choice.id}-${index}`;
 
@@ -962,11 +1116,11 @@ const createSkillSelect = (choice, index, slots) => {
     select.append(new Option('-- Seleccionar habilidad --', ''));
     getSkillCandidates(choice)
         .filter((id) => !taken.includes(id))
-        .forEach((id) => select.append(new Option(skills[id].name, id)));
+        .forEach((id) => select.append(createOption(skills[id].name, id, skills[id].description)));
     select.value = slots[index];
     select.addEventListener('change', () => setClassChoiceValue(choice, index, select.value));
 
-    return [label, select];
+    return [label, ...createSelectedInfo(skills[slots[index]]?.description), select];
 };
 
 const createInvocationRequirements = (choice, item) => {
@@ -999,7 +1153,7 @@ const createCatalogSelect = (choice, index, slots, candidates, labelText, format
     select.id = selectId;
     select.classList.add('form-select');
     select.append(new Option('-- Seleccionar --', ''));
-    candidates.forEach((item) => select.append(new Option(formatItem(item), item.id)));
+    candidates.forEach((item) => select.append(createOption(formatItem(item), item.id, item.description)));
     select.value = slots[index];
     select.addEventListener('change', () => setClassChoiceValue(choice, index, select.value));
 
@@ -1029,6 +1183,7 @@ const createOptionPicks = (choice, index, slots, option, count) => {
         );
     }
     const pool = getOptionPickPool(option);
+    const describe = (item) => spellsById[item.id]?.description ?? item.description;
     return picks.flatMap((pick, pickIndex) => {
         const taken = picks.filter((id, i) => i !== pickIndex && id);
         const selectId = `class-choice-${choice.id}-${index}-${option.id}-${pickIndex}`;
@@ -1044,7 +1199,7 @@ const createOptionPicks = (choice, index, slots, option, count) => {
         select.append(new Option('-- Seleccionar --', ''));
         pool
             .filter((item) => !taken.includes(item.id))
-            .forEach((item) => select.append(new Option(item.name, item.id)));
+            .forEach((item) => select.append(createOption(item.name, item.id, describe(item))));
         select.value = pick;
         select.addEventListener('change', () => {
             const next = [...picks];
@@ -1052,7 +1207,8 @@ const createOptionPicks = (choice, index, slots, option, count) => {
             setClassChoiceValue(choice, index, buildOptionValue(option.id, next));
         });
 
-        return [label, select];
+        const current = pool.find((item) => item.id === pick);
+        return [label, ...createSelectedInfo(current && describe(current)), select];
     });
 };
 
@@ -1137,6 +1293,10 @@ const removeWeaponMastery = (choice, weaponId) => {
     saveCharacter();
 };
 
+const getMasteryDescription = (weapon) => (weaponMasteries[weapon.mastery]
+    ? `${weapon.mastery}: ${weaponMasteries[weapon.mastery]}`
+    : '');
+
 // Una sola tarjeta: el select añade armas a la primera ranura libre y la lista muestra las elegidas
 const createWeaponMasteryCard = (choice, slots) => {
     const col = document.createElement('div');
@@ -1162,9 +1322,9 @@ const createWeaponMasteryCard = (choice, slots) => {
     select.disabled = chosen.length >= choice.choose;
     select.append(new Option('-- Seleccionar arma --', ''));
     Object.values(weaponsById)
-        .filter((weapon) => isWeaponProficient(weapon) && !chosen.includes(weapon.id))
+        .filter((weapon) => weapon.mastery && isWeaponProficient(weapon) && !chosen.includes(weapon.id))
         .sort((a, b) => a.name.localeCompare(b.name))
-        .forEach((weapon) => select.append(new Option(weapon.name, weapon.id)));
+        .forEach((weapon) => select.append(createOption(weapon.name, weapon.id, getMasteryDescription(weapon))));
     select.addEventListener('change', () => {
         const index = slots.indexOf('');
         if (select.value && index !== -1) setClassChoiceValue(choice, index, select.value);
@@ -1185,7 +1345,7 @@ const createWeaponMasteryCard = (choice, slots) => {
             const info = document.createElement('span');
             const name = document.createElement('strong');
             name.textContent = weapon.name;
-            info.append(name, ` (${weapon.mastery})`);
+            info.append(name, ` (${weapon.mastery})`, ...createSelectedInfo(getMasteryDescription(weapon)));
 
             const remove = document.createElement('button');
             remove.type = 'button';
@@ -1274,6 +1434,7 @@ const renderClassChoices = () => {
 // Especie
 const speciesSelect = document.getElementById('species-select');
 const speciesChoicesList = document.getElementById('species-choices');
+const speciesAbilityChoicesList = document.getElementById('species-ability-choices');
 const speciesDetails = document.getElementById('species-details');
 let speciesList = [];
 let speciesId = '';
@@ -1307,8 +1468,11 @@ const getSpeciesAbilityBonuses = () => {
     return bonuses;
 };
 
-// Característica final = base editable + bonificador de especie (Point buy y Roleado solo editan la base)
-const getAbilityScore = (key) => characteristics[key] + getSpeciesAbilityBonuses()[key];
+// Característica final = base editable + bonificadores de especie y trasfondo (Point buy y Roleado solo editan la base)
+const getAbilityScore = (key) => addBackgroundBonus(
+    characteristics[key] + getSpeciesAbilityBonuses()[key],
+    getBackgroundAbilityBonuses(getBackgroundConfig(), backgroundChoices)[key],
+);
 
 const getSpeciesConfig = () => speciesList.find((species) => species.id === speciesId) ?? null;
 
@@ -1399,24 +1563,31 @@ const isSpeciesChoiceComplete = (choice) => getSpeciesChoiceValues(choice).every
 const SPECIES_FIXED_SKILLS = { 'half-orc': ['intimidation'] };
 const SPECIES_SKILL_CHOICES = ['skillProficiency', 'skillProficiencies', 'keenSenses'];
 
+// Dotes de origen elegidas en la especie y la que otorga el trasfondo, con sus picks
+const getOriginEntries = () => {
+    const speciesEntries = (getSpeciesConfig()?.choices ?? [])
+        .filter((choice) => choice.id === 'originFeat')
+        .flatMap((choice) => getSpeciesChoiceValues(choice).map((value) => ({ value, source: 'species' })));
+    const backgroundValue = getBackgroundFeatValue(getBackgroundConfig(), backgroundChoices, getOriginFeat);
+    return [...speciesEntries, { value: backgroundValue, source: 'background' }]
+        .map((entry) => ({ ...entry, item: getOriginFeat(getChoiceOptionId(entry.value)) }))
+        .filter((entry) => entry.item);
+};
+
 // Picks de un tipo ("spell", "proficiency") de las dotes de origen elegidas; las sub-elecciones se leen de choiceCatalogs.json
-const getSpeciesOriginPicks = (type) => (getSpeciesConfig()?.choices ?? [])
-    .filter((choice) => choice.id === 'originFeat')
-    .flatMap((choice) => getSpeciesChoiceValues(choice).flatMap((value) => {
-        const item = getCatalogItem(choice.catalog, getChoiceOptionId(value));
-        if (!item?.choices) return [];
+const getOriginPicks = (type) => getOriginEntries()
+    .flatMap(({ item, value }) => {
+        if (!item.choices) return [];
         const picksBySub = getOriginFeatPicks(item, value);
         return item.choices.flatMap((subChoice, subIndex) => (subChoice.type === type ? picksBySub[subIndex] : []));
-    }))
+    })
     .filter(Boolean);
 
 // Habilidad de lanzamiento de cada conjuro concedido por una dote de origen (Magic Initiate)
 const ORIGIN_ABILITY_KEYS = { intelligence: 'int', wisdom: 'wis', charisma: 'cha' };
-const getSpeciesSpellAbilities = () => new Map((getSpeciesConfig()?.choices ?? [])
-    .filter((choice) => choice.id === 'originFeat')
-    .flatMap((choice) => getSpeciesChoiceValues(choice).flatMap((value) => {
-        const item = getCatalogItem(choice.catalog, getChoiceOptionId(value));
-        if (!item?.choices) return [];
+const getOriginSpellAbilities = () => new Map(getOriginEntries()
+    .flatMap(({ item, value }) => {
+        if (!item.choices) return [];
         const picksBySub = getOriginFeatPicks(item, value);
         const abilityIndex = item.choices.findIndex((sub) => sub.type === 'ability');
         const ability = ORIGIN_ABILITY_KEYS[picksBySub[abilityIndex]?.[0]];
@@ -1424,53 +1595,48 @@ const getSpeciesSpellAbilities = () => new Map((getSpeciesConfig()?.choices ?? [
         return item.choices.flatMap((sub, subIndex) => (sub.type === 'spell' ? picksBySub[subIndex] : []))
             .filter(Boolean)
             .map((spellId) => [spellId, ability]);
-    })));
+    }));
 
-const getSpeciesOriginItems = () => (getSpeciesConfig()?.choices ?? [])
-    .filter((choice) => choice.id === 'originFeat')
-    .flatMap((choice) => getSpeciesChoiceValues(choice).map((value) => getCatalogItem(choice.catalog, getChoiceOptionId(value))))
-    .filter(Boolean);
+const getOriginItems = () => getOriginEntries().map((entry) => entry.item);
 
-const getSpeciesSkillIds = () => {
+const getGrantedSkillIds = () => {
     const species = getSpeciesConfig();
-    if (!species) return new Set();
-    const chosen = (species.choices ?? [])
+    const chosen = (species?.choices ?? [])
         .filter((choice) => SPECIES_SKILL_CHOICES.includes(choice.id))
         .flatMap((choice) => getSpeciesChoiceValues(choice))
         // Keen Senses usa nombres en inglés ("Insight"); los ids de skills.json empiezan en minúscula
         .map((value) => value && value[0].toLowerCase() + value.slice(1));
-    const originSkills = getSpeciesOriginPicks('proficiency');
-    return new Set([...(SPECIES_FIXED_SKILLS[species.id] ?? []), ...chosen, ...originSkills].filter((id) => skills[id]));
+    return new Set([
+        ...(SPECIES_FIXED_SKILLS[species?.id] ?? []),
+        ...chosen,
+        ...getOriginPicks('proficiency'),
+        ...getBackgroundSkills(getBackgroundConfig(), backgroundChoices),
+    ].filter((id) => skills[id]));
 };
 
-const setOriginFeatPicks = (choice, index, values, itemId, picksBySub) => {
-    const next = [...values];
-    next[index] = buildOptionValue(itemId, picksBySub.flat());
-    speciesChoiceState[choice.id] = next;
-    renderSpecies();
-    renderClassChoices();
-    saveCharacter();
-};
+// Las dotes no repetibles ya tomadas por el trasfondo o la especie no se pueden elegir de nuevo
+const getTakenOriginFeatIds = (source) => new Set(getOriginEntries()
+    .filter((entry) => entry.source === source && !entry.item.repeatable)
+    .map((entry) => entry.item.id));
 
-// Descripción y sub-elecciones de la dote de origen elegida (Magic Initiate, Crafter, Skilled...)
-const createOriginFeatDetails = (choice, index, values) => {
-    const item = getCatalogItem(choice.catalog, getChoiceOptionId(values[index]));
-    if (!item) return [];
-
+// Descripción y sub-elecciones de una dote de origen (Magic Initiate, Crafter, Skilled...).
+// Las picks fijadas en `preset` no se muestran
+const createOriginFeatDetails = (item, value, idPrefix, onChange, preset = {}) => {
     const paragraph = document.createElement('p');
     // Modo juego: la descripción y las sub-elecciones quedan ocultas; la dote aparece en la lista de rasgos
-    paragraph.classList.add('small', 'mt-2', 'mb-0');
+    paragraph.classList.add('small', 'mt-2', 'mb-2');
     paragraph.textContent = item.description;
     if (!item.choices?.length) return [paragraph];
 
-    const picksBySub = getOriginFeatPicks(item, values[index]);
+    const picksBySub = getOriginFeatPicks(item, value);
     const subChoiceList = document.createElement('div');
     subChoiceList.classList.add('ms-4');
     item.choices.forEach((subChoice, subIndex) => {
+        if (preset[subChoice.id]) return;
         const pool = getOriginSubChoicePool(item, subChoice, picksBySub);
         picksBySub[subIndex].forEach((pick, pickIndex) => {
             const taken = picksBySub[subIndex].filter((id, i) => i !== pickIndex && id);
-            const selectId = `species-choice-${choice.id}-${index}-${subChoice.id}-${pickIndex}`;
+            const selectId = `${idPrefix}-${subChoice.id}-${pickIndex}`;
             const baseLabel = getOriginSubChoiceLabel(subChoice);
 
             const label = document.createElement('label');
@@ -1482,17 +1648,18 @@ const createOriginFeatDetails = (choice, index, values) => {
             select.id = selectId;
             select.classList.add('form-select', 'mb-2');
             select.append(new Option('-- Seleccionar --', ''));
+            const describe = (entry) => (subChoice.type === 'spell' ? spellsById[entry?.id]?.description : undefined);
             pool
                 .filter((entry) => !taken.includes(entry.id))
-                .forEach((entry) => select.append(new Option(entry.name, entry.id)));
+                .forEach((entry) => select.append(createOption(entry.name, entry.id, describe(entry))));
             select.value = pick;
             select.addEventListener('change', () => {
                 const next = picksBySub.map((picks) => [...picks]);
                 next[subIndex][pickIndex] = select.value;
-                setOriginFeatPicks(choice, index, values, item.id, next);
+                onChange(buildOptionValue(item.id, next.flat()));
             });
 
-            subChoiceList.append(label, select);
+            subChoiceList.append(label, ...createSelectedInfo(describe({ id: pick })), select);
         });
     });
     return [paragraph, subChoiceList];
@@ -1511,9 +1678,14 @@ const createSpeciesChoiceSelect = (choice, index, values) => {
     select.id = selectId;
     select.classList.add('form-select', 'mb-2');
     select.append(new Option('-- Seleccionar --', ''));
+    const takenByBackground = choice.id === 'originFeat' ? getTakenOriginFeatIds('background') : new Set();
     getSpeciesChoiceOptions(choice)
         .filter((option) => !taken.includes(option.id))
-        .forEach((option) => select.append(new Option(option.name, option.id)));
+        .forEach((option) => {
+            const element = new Option(option.name, option.id);
+            element.disabled = takenByBackground.has(option.id) && option.id !== getChoiceOptionId(values[index]);
+            select.append(element);
+        });
     select.value = getChoiceOptionId(values[index]);
     select.addEventListener('change', () => {
         const next = [...values];
@@ -1521,10 +1693,19 @@ const createSpeciesChoiceSelect = (choice, index, values) => {
         speciesChoiceState[choice.id] = next;
         renderSpecies();
         renderClassChoices();
-        saveCharacter();
+        updateCharList();
     });
 
-    return [label, select, ...(choice.catalog ? createOriginFeatDetails(choice, index, values) : [])];
+    const item = choice.catalog ? getCatalogItem(choice.catalog, getChoiceOptionId(values[index])) : null;
+    const details = item ? createOriginFeatDetails(item, values[index], selectId, (value) => {
+        const next = [...values];
+        next[index] = value;
+        speciesChoiceState[choice.id] = next;
+        renderSpecies();
+        renderClassChoices();
+        updateCharList();
+    }) : [];
+    return [label, select, ...details];
 };
 
 const createSpeciesChoice = (choice) => {
@@ -1547,11 +1728,13 @@ const getSpeciesFeatures = () => {
             subtitle: `Especie · ${species.name}`,
         };
     });
-    const originFeats = getSpeciesOriginItems().map((item) => ({
-        name: item.name,
-        description: item.description,
-        subtitle: `Dote de origen · ${species.name}`,
-    }));
+    const originFeats = getOriginEntries()
+        .filter((entry) => entry.source === 'species')
+        .map(({ item }) => ({
+            name: item.name,
+            description: item.description,
+            subtitle: `Dote de origen · ${species.name}`,
+        }));
     return [...speciesFeats, ...originFeats];
 };
 
@@ -1588,8 +1771,15 @@ const renderSpeciesDetails = (species) => {
 };
 
 const renderSpecies = () => {
+    renderBackground();
     const species = getSpeciesConfig();
-    speciesChoicesList.replaceChildren(...(species?.choices ?? []).flatMap(createSpeciesChoice));
+    const choices = species?.choices ?? [];
+    // Las habilidades de especie van en Habilidades y el aumento de características bajo la distribución
+    const isSkillChoice = (choice) => SPECIES_SKILL_CHOICES.includes(choice.id);
+    speciesChoicesList.replaceChildren(...choices
+        .filter((choice) => !isSkillChoice(choice) && !choice.abilityIncrease)
+        .flatMap(createSpeciesChoice));
+    speciesAbilityChoicesList.replaceChildren(...choices.filter((choice) => choice.abilityIncrease).flatMap(createSpeciesChoice));
     renderSpeciesDetails(species);
     renderFeatures();
     updateSkills();
@@ -1608,9 +1798,191 @@ const populateSpeciesOptions = () => {
 speciesSelect.addEventListener('change', () => {
     speciesId = speciesSelect.value;
     speciesChoiceState = {};
+    // Una habilidad fija de la especie libera el hueco que ocupaba en Custom Background
+    (SPECIES_FIXED_SKILLS[speciesId] ?? []).forEach(releaseBackgroundSkill);
     renderSpecies();
     renderClassChoices();
-    saveCharacter();
+    updateCharList();
+});
+
+// Trasfondo
+const backgroundSelect = document.getElementById('background-select');
+const backgroundChoicesList = document.getElementById('background-choices');
+const backgroundAbilityList = document.getElementById('background-ability-choices');
+const backgroundDetails = document.getElementById('background-details');
+let backgroundList = [];
+let backgroundId = '';
+// Forma: { asiMode, plus2, plus1, feat, skills, tool }, cada uno como lista de textos
+let backgroundChoices = {};
+
+const getBackgroundConfig = () => backgroundList.find((background) => background.id === backgroundId) ?? null;
+const getOriginFeat = (featId) => getCatalogItem('humanOriginFeat', featId);
+
+const getToolName = (toolId) => TOOL_CATALOGS.flatMap(getCatalogItems).find((tool) => tool.id === toolId)?.name ?? '';
+
+const getFeatDisplayName = (item, background) => {
+    const spellList = background.feat?.preset?.spellList;
+    return spellList ? `${item.name} (${ORIGIN_OPTION_NAMES[spellList]})` : item.name;
+};
+
+const getBackgroundFeatures = () => {
+    const background = getBackgroundConfig();
+    if (!background) return [];
+    const toolName = getToolName(getBackgroundToolId(background, backgroundChoices)) || 'sin elegir';
+    const features = [{
+        name: background.name,
+        subtitle: 'Trasfondo',
+        description: `Herramienta: ${toolName}. Equipo: ${background.equipment}.`,
+    }];
+    const feat = getOriginEntries().find((entry) => entry.source === 'background')?.item;
+    if (feat) {
+        features.push({
+            name: getFeatDisplayName(feat, background),
+            subtitle: `Dote de origen · ${background.name}`,
+            description: feat.description,
+        });
+    }
+    return features;
+};
+
+const setBackgroundChoice = (key, value) => {
+    backgroundChoices[key] = value;
+    renderSpecies();
+    renderClassChoices();
+    updateCharList();
+};
+
+const createLabeledSelect = (id, labelText, options, value, onChange) => {
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('col-12', 'col-md-4');
+
+    const label = document.createElement('label');
+    label.htmlFor = id;
+    label.classList.add('form-label');
+    label.textContent = labelText;
+
+    const select = document.createElement('select');
+    select.id = id;
+    select.classList.add('form-select');
+    options.forEach(([optionValue, text, disabled]) => {
+        const option = new Option(text, optionValue);
+        option.disabled = Boolean(disabled);
+        select.append(option);
+    });
+    select.value = value;
+    select.addEventListener('change', () => onChange(select.value));
+
+    wrapper.append(label, select);
+    return wrapper;
+};
+
+// Dote (y sus picks) y herramienta del trasfondo
+const createBackgroundChoices = (background) => {
+    const elements = [];
+    const value = getBackgroundFeatValue(background, backgroundChoices, getOriginFeat);
+    if (background.custom) {
+        const takenBySpecies = getTakenOriginFeatIds('species');
+        const options = [['', '-- Seleccionar --'], ...getCatalogItems('humanOriginFeat')
+            .map((item) => [item.id, item.name, takenBySpecies.has(item.id)])];
+        const row = document.createElement('div');
+        row.classList.add('row', 'g-2');
+        row.append(createLabeledSelect('background-feat', 'Dote de origen', options, getChoiceOptionId(value),
+            (featId) => setBackgroundChoice('feat', featId ? [featId] : [])));
+        elements.push(row);
+    }
+    const item = getOriginFeat(getChoiceOptionId(value));
+    if (item) {
+        if (!item.repeatable && getTakenOriginFeatIds('species').has(item.id)) {
+            elements.push(createMessage(`Tu especie ya otorga ${item.name}: elegí otra dote de origen en la especie.`));
+        }
+        elements.push(...createOriginFeatDetails(item, value, 'background-feat',
+            (next) => setBackgroundChoice('feat', [next]), background.feat?.preset));
+    }
+    if (!background.tool.id) {
+        const options = [['', '-- Seleccionar --'], ...background.tool.catalogs.flatMap(getCatalogItems)
+            .map((tool) => [tool.id, tool.name])];
+        const row = document.createElement('div');
+        row.classList.add('row', 'g-2', 'mt-1');
+        row.append(createLabeledSelect('background-tool', 'Herramienta', options,
+            getBackgroundToolId(background, backgroundChoices),
+            (toolId) => setBackgroundChoice('tool', toolId ? [toolId] : [])));
+        elements.push(row);
+    }
+    return elements;
+};
+
+// Selectores para repartir el aumento de características; van bajo la distribución, como el de especie
+const createBackgroundAbilityChoices = (background) => {
+    const title = document.createElement('h3');
+    title.classList.add('h6');
+    title.textContent = `Aumento de características (${background.name})`;
+
+    const row = document.createElement('div');
+    row.classList.add('row', 'g-2');
+    const pool = getBackgroundAbilityPool(background);
+    const mode = getBackgroundAsiMode(background, backgroundChoices);
+    if (!background.custom) {
+        row.append(createLabeledSelect('background-asi-mode', 'Reparto', [['2-1', '+2 y +1'], ['1-1-1', '+1 a las tres']],
+            mode, (value) => setBackgroundChoice('asiMode', [value])));
+    }
+    if (mode === '2-1') {
+        [['plus2', '+2', 'plus1'], ['plus1', '+1', 'plus2']].forEach(([key, labelText, otherKey]) => {
+            const other = backgroundChoices[otherKey]?.[0];
+            const options = [['', '-- Seleccionar --'], ...pool.map((id) => [id, abilityNames[id], id === other])];
+            row.append(createLabeledSelect(`background-${key}`, labelText, options, backgroundChoices[key]?.[0] ?? '',
+                (value) => setBackgroundChoice(key, value ? [value] : [])));
+        });
+    } else {
+        const summary = document.createElement('p');
+        summary.classList.add('col-12', 'm-0', 'small');
+        summary.textContent = pool.map((id) => `+1 ${abilityNames[id]}`).join(' · ');
+        row.append(summary);
+    }
+
+    const wrapper = document.createElement('div');
+    wrapper.append(title, row);
+    return wrapper;
+};
+
+const createBackgroundDetails = (background) => {
+    const info = document.createElement('ul');
+    const abilities = background.custom
+        ? '+2 y +1 a dos características a elección'
+        : background.abilityScores.map((id) => abilityNames[id]).join(', ');
+    const feat = getOriginEntries().find((entry) => entry.source === 'background')?.item;
+    const skillNames = background.custom
+        ? `${background.skillChoices} a elección (en Habilidades)`
+        : background.skills.map((id) => skills[id].name).join(', ');
+    info.append(
+        createInfoItem('Puntuaciones', abilities),
+        createInfoItem('Dote', feat ? getFeatDisplayName(feat, background) : 'A elección'),
+        createInfoItem('Habilidades', skillNames),
+        createInfoItem('Herramienta', getToolName(getBackgroundToolId(background, backgroundChoices)) || 'A elección'),
+        createInfoItem('Equipo', background.equipment),
+    );
+    return [info];
+};
+
+const renderBackground = () => {
+    const background = getBackgroundConfig();
+    backgroundChoicesList.replaceChildren(...(background ? createBackgroundChoices(background) : []));
+    backgroundAbilityList.replaceChildren(...(background ? [createBackgroundAbilityChoices(background)] : []));
+    backgroundDetails.replaceChildren(...(background ? createBackgroundDetails(background) : []));
+};
+
+const populateBackgroundOptions = () => {
+    backgroundSelect.append(new Option('-- Seleccionar trasfondo --', ''));
+    backgroundList.forEach((background) => backgroundSelect.append(new Option(background.name, background.id)));
+};
+
+backgroundSelect.addEventListener('change', () => {
+    backgroundId = backgroundSelect.value;
+    backgroundChoices = {};
+    // Si la especie ya usaba un hueco en una habilidad que ahora da el trasfondo, se libera
+    getBackgroundSkills(getBackgroundConfig(), backgroundChoices).forEach(releaseSpeciesSkill);
+    renderSpecies();
+    renderClassChoices();
+    updateCharList();
 });
 
 // Inventario
@@ -1619,6 +1991,7 @@ const inventorySearch = document.getElementById('inventory-search');
 const inventorySuggestions = document.getElementById('inventory-suggestions');
 const inventoryList = document.getElementById('inventory-list');
 let weaponsById = {};
+let weaponMasteries = {};
 let inventory = [];
 
 const isWeaponProficient = (weapon) => {
@@ -1684,8 +2057,17 @@ const removeWeaponFromInventory = (index) => {
     saveCharacter();
 };
 
+// Con Finesse se usa la característica principal de la clase si es Fuerza o Destreza (si son dos, la de mayor modificador)
+const getWeaponAttackKey = (weapon) => {
+    const defaultKey = weapon.attackAbility.default.toLowerCase();
+    if (!weapon.properties?.includes('finesse')) return defaultKey;
+    const finesseKeys = (classes[classSelect.value]?.primaryAbility ?? []).filter((key) => key === 'str' || key === 'dex');
+    if (!finesseKeys.length) return defaultKey;
+    return finesseKeys.reduce((best, key) => (calculateMod(getAbilityScore(key)) > calculateMod(getAbilityScore(best)) ? key : best));
+};
+
 const getWeaponRolls = (weapon) => {
-    const attackKey = weapon.attackAbility.default.toLowerCase();
+    const attackKey = getWeaponAttackKey(weapon);
     const damageKey = weapon.damageAbility === 'sameAsAttackAbility' ? attackKey : weapon.damageAbility.toLowerCase();
     const taken = getTakenFeatIds();
     const archeryBonus = weapon.type === 'ranged' && taken.has('archery') ? 2 : 0;
@@ -1696,8 +2078,7 @@ const getWeaponRolls = (weapon) => {
     };
 };
 
-const createInventoryRow = (id, index) => {
-    const weapon = weaponsById[id];
+const createInventoryRow = (weapon, index) => {
     const { attackMod, damageMod } = getWeaponRolls(weapon);
 
     const row = document.createElement('tr');
@@ -1723,8 +2104,10 @@ const createInventoryRow = (id, index) => {
 
     const attackCell = createCell(attackMod);
 
+    // Tavern Brawler: el golpe sin armas hace 1d4
+    const dice = weapon.id === 'unarmed-strike' && getTakenFeatIds().has('tavern-brawler') ? '1d4' : weapon.damage.dice;
     const damageDice = document.createElement('strong');
-    damageDice.textContent = `${weapon.damage.dice} ${damageMod}`;
+    damageDice.textContent = `${dice} ${damageMod}`;
     const damageCell = createCell(damageDice, ` (${weapon.damage.type})`);
 
     row.append(nameCell, categoryCell, attackCell, damageCell, removeCell);
@@ -1741,7 +2124,7 @@ const createCell = (...content) => {
 };
 
 const renderInventory = () => {
-    inventoryList.replaceChildren(...inventory.map(createInventoryRow));
+    inventoryList.replaceChildren(...inventory.map((id, index) => createInventoryRow(weaponsById[id], index)));
 };
 
 // Clase de armadura: armadura equipada (con límite de Destreza) o sin armadura, más escudo
@@ -1765,7 +2148,7 @@ const getArmorClass = () => {
 // Dados de golpe medios: nivel 1 = dado máximo, después (dado / 2 + 1) por nivel; más CON y bonos por nivel
 const HP_PER_LEVEL_BONUS = { tough: 2, dwarf: 1 };
 const getHpPerLevelBonus = () => {
-    const toughBonus = getSpeciesOriginItems().some((item) => item.id === 'tough') ? HP_PER_LEVEL_BONUS.tough : 0;
+    const toughBonus = getOriginItems().some((item) => item.id === 'tough') ? HP_PER_LEVEL_BONUS.tough : 0;
     const dwarfBonus = speciesId === 'dwarf' ? HP_PER_LEVEL_BONUS.dwarf : 0;
     return toughBonus + dwarfBonus;
 };
@@ -1848,7 +2231,7 @@ const getSpellLimits = () => {
 };
 
 // Los trucos concedidos por elecciones de clase no cuentan para el límite ni se pueden añadir de nuevo
-const getGrantedSpellIds = () => new Set([...getSpeciesOriginPicks('spell'), ...getClassGrantedSpellIds()]);
+const getGrantedSpellIds = () => new Set([...getOriginPicks('spell'), ...getClassGrantedSpellIds()]);
 
 const getClassGrantedSpellIds = () => new Set(getClassChoiceList()
     .filter(isClassChoiceVisible)
@@ -1893,7 +2276,10 @@ const renderSpellSuggestions = () => {
     spellSuggestions.replaceChildren(...suggestions.map((spell) => {
         const option = document.createElement('li');
         option.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
-        option.textContent = spell.name;
+        const name = document.createElement('span');
+        name.textContent = spell.name;
+        name.append(createInfoIcon(spell.description));
+        option.append(name);
 
         const badge = document.createElement('span');
         badge.className = 'badge text-bg-secondary';
@@ -1928,7 +2314,7 @@ const removeSpell = (index) => {
 const getSpellAttackInfo = (spell) => {
     const { damage } = spell;
     if (!damage) return null;
-    const ability = getSpeciesSpellAbilities().get(spell.id) ?? classes[classSelect.value]?.spellcastingAbility;
+    const ability = getOriginSpellAbilities().get(spell.id) ?? classes[classSelect.value]?.spellcastingAbility;
     const spellMod = ability ? calculateMod(getAbilityScore(ability)) : 0;
     const spellAttackBonus = pb + spellMod;
     const dice = damage.scaling?.filter((entry) => level >= entry.characterLevel).at(-1)?.dice ?? damage.dice;
@@ -1948,10 +2334,10 @@ const createSpellRow = (id, index) => {
     const nameCell = document.createElement('td');
     const name = document.createElement('strong');
     name.textContent = spell.name;
-    nameCell.append(name);
+    nameCell.append(name, createInfoIcon(spell.description));
     if (index < 0) {
         const source = document.createElement('em');
-        source.textContent = ' (especie)';
+        source.textContent = ' (dote de origen)';
         nameCell.append(source);
     }
 
@@ -1975,15 +2361,15 @@ const createSpellRow = (id, index) => {
 };
 
 const renderSpells = () => {
-    const speciesSpells = getSpeciesOriginPicks('spell').filter((id) => spellsById[id]);
+    const originSpells = getOriginPicks('spell').filter((id) => spellsById[id]);
     spellList.replaceChildren(
-        ...speciesSpells.map((id) => createSpellRow(id, -1)),
+        ...originSpells.map((id) => createSpellRow(id, -1)),
         ...preparedSpells.map((id, index) => createSpellRow(id, index)),
     );
 
-    // Se oculta si la clase no lanza conjuros, salvo que la especie conceda alguno o aún no haya clase
+    // Se oculta si la clase no lanza conjuros, salvo que una dote de origen conceda alguno o aún no haya clase
     const limits = getSpellLimits();
-    spellsSection.classList.toggle('d-none', !limits && speciesSpells.length === 0 && classSelect.value !== '0');
+    spellsSection.classList.toggle('d-none', !limits && originSpells.length === 0 && classSelect.value !== '0');
     spellSearch.disabled = !limits;
     if (!limits) {
         spellLimitsStatus.textContent = classSelect.value === '0'
@@ -2024,7 +2410,7 @@ spellSearch.addEventListener('blur', hideSpellSuggestions);
 
 // Funciones
 async function loadClassesJSON() {
-    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, spellProgressionResponse, weaponsResponse, speciesResponse, armorResponse] = await Promise.all([
+    const [classesResponse, skillsResponse, subclassesResponse, classChoicesResponse, classFeaturesResponse, choiceCatalogsResponse, spellcastingResponse, spellProgressionResponse, weaponsResponse, speciesResponse, armorResponse, backgroundsResponse] = await Promise.all([
         fetch('./data/classes.json'),
         fetch('./data/skills.json'),
         fetch('./data/subclasses.json'),
@@ -2036,6 +2422,7 @@ async function loadClassesJSON() {
         fetch('./data/weapons.json'),
         fetch('./data/species.json'),
         fetch('./data/armor.json'),
+        fetch('./data/backgrounds.json'),
     ]);
     classes = await classesResponse.json();
     skills = await skillsResponse.json();
@@ -2048,12 +2435,15 @@ async function loadClassesJSON() {
     spellsById = Object.fromEntries((spellcastingData.spells ?? []).map((spell) => [spell.id, spell]));
     const weaponsData = await weaponsResponse.json();
     weaponsById = Object.fromEntries(weaponsData.weapons.map((weapon) => [weapon.id, weapon]));
+    weaponMasteries = weaponsData.masteries ?? {};
     speciesList = (await speciesResponse.json()).species;
     armorData = await armorResponse.json();
     armorById = Object.fromEntries(armorData.armor.map((armor) => [armor.id, armor]));
     armorSelect.append(new Option('Sin armadura', ''));
     armorData.armor.forEach((armor) => armorSelect.append(new Option(`${armor.name} (${armor.category})`, armor.id)));
     populateSpeciesOptions();
+    backgroundList = (await backgroundsResponse.json()).backgrounds;
+    populateBackgroundOptions();
     buildSkillsList();
 
 
@@ -2074,7 +2464,7 @@ async function loadClassesJSON() {
 
 // Persistencia y personajes
 const STORAGE_KEY = 'dnd-character';
-const CHARACTER_VERSION = 4;
+const CHARACTER_VERSION = 5;
 const nameInput = document.getElementById('char-name');
 const exportButton = document.getElementById('export-character');
 const loadButton = document.getElementById('load-character');
@@ -2100,6 +2490,8 @@ const getCharacterData = () => ({
     subclassId: subclassSelect.value,
     speciesId,
     speciesChoices: { ...speciesChoiceState },
+    backgroundId,
+    backgroundChoices: { ...backgroundChoices },
     level,
     characteristics: { ...characteristics },
     abilityMode,
@@ -2132,6 +2524,8 @@ const normalizeCharacter = (data) => {
         subclassId: typeof data.subclassId === 'string' ? data.subclassId : '',
         speciesId: typeof data.speciesId === 'string' ? data.speciesId : '',
         speciesChoices: Object.fromEntries(Object.entries(isObject(data.speciesChoices) ? data.speciesChoices : {}).map(([id, values]) => [id, stringArray(values)])),
+        backgroundId: typeof data.backgroundId === 'string' ? data.backgroundId : '',
+        backgroundChoices: Object.fromEntries(Object.entries(isObject(data.backgroundChoices) ? data.backgroundChoices : {}).map(([id, values]) => [id, stringArray(values)])),
         level: Number.isInteger(data.level) ? Math.max(1, data.level) : 1,
         abilityMode: data.abilityMode === 'rolled' ? 'rolled' : 'pointBuy',
         rolledHp: Number.isInteger(data.rolledHp) && data.rolledHp >= 1 ? data.rolledHp : null,
@@ -2168,6 +2562,9 @@ const applyCharacter = (data) => {
     speciesId = speciesList.some((species) => species.id === saved.speciesId) ? saved.speciesId : '';
     speciesSelect.value = speciesId;
     speciesChoiceState = saved.speciesChoices;
+    backgroundId = backgroundList.some((background) => background.id === saved.backgroundId) ? saved.backgroundId : '';
+    backgroundSelect.value = backgroundId;
+    backgroundChoices = saved.backgroundChoices;
     renderSpecies();
 
     Object.assign(characteristics, saved.characteristics);

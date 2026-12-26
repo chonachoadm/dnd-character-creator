@@ -1,0 +1,74 @@
+{
+  "source": {
+    "edition": "D&D 5e 2024",
+    "notes": [
+      "Cada entrada aparece si el personaje alcanza el nivel indicado y tiene la clase, subclase o especie indicada.",
+      "Los conjuros con tiempo de lanzamiento de acción adicional y el ataque con arma ligera secundaria se calculan en js/rules.js."
+    ]
+  },
+  "actions": [
+    {
+      "id": "rage",
+      "name": "Rage",
+      "description": "Como acción adicional, entrás en Furia para potenciar tus ataques cuerpo a cuerpo con Fuerza.",
+      "classId": "barbarian",
+      "level": 1
+    },
+    {
+      "id": "bardic-inspiration",
+      "name": "Bardic Inspiration",
+      "description": "Como acción adicional, inspirás a otra criatura con tu Inspiración Bárdica.",
+      "classId": "bard",
+      "level": 1
+    },
+    {
+      "id": "second-wind",
+      "name": "Second Wind",
+      "description": "Como acción adicional, recuperás puntos de golpe.",
+      "classId": "fighter",
+      "level": 1
+    },
+    {
+      "id": "martial-arts",
+      "name": "Martial Arts",
+      "description": "Tras atacar con un golpe sin armas o un arma de monje, podés realizar un golpe sin armas como acción adicional.",
+      "classId": "monk",
+      "level": 1
+    },
+    {
+      "id": "innate-sorcery",
+      "name": "Innate Sorcery",
+      "description": "Como acción adicional, activás tu Hechicería innata durante un tiempo limitado.",
+      "classId": "sorcerer",
+      "level": 1
+    },
+    {
+      "id": "cunning-action",
+      "name": "Cunning Action",
+      "description": "En tu turno, podés usar una acción adicional para Dash, Disengage o Hide.",
+      "classId": "rogue",
+      "level": 2
+    },
+    {
+      "id": "psychic-blade-second",
+      "name": "Psychic Blades (segunda hoja)",
+      "description": "Tras atacar en tu turno, podés usar una acción adicional para atacar con una segunda hoja (1d4 de daño) si tenés la otra mano libre.",
+      "subclassId": "soulknife",
+      "level": 3
+    },
+    {
+      "id": "stonecunning",
+      "name": "Stonecunning",
+      "description": "Como acción adicional, obtenés sentido de las vibraciones a 60 pies durante 10 minutos si estás en contacto con piedra.",
+      "speciesId": "dwarf",
+      "level": 1
+    },
+    {
+      "id": "adrenaline-rush",
+      "name": "Adrenaline Rush",
+      "description": "Como acción adicional podés Dash y obtener HP temporales; usos iguales al bonificador de competencia por descanso largo.",
+      "speciesId": "orc",
+      "level": 1
+    }
+  ]
+}

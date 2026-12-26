@@ -1,0 +1,157 @@
+{
+  "source": "D&D 5e 2024 – Player's Handbook (capítulo 4); Custom Background según Dungeon Master's Guide (Creating a Background)",
+  "backgrounds": [
+    {
+      "id": "acolyte",
+      "name": "Acolyte",
+      "abilityScores": ["int", "wis", "cha"],
+      "feat": { "id": "magic-initiate", "preset": { "spellList": "cleric" } },
+      "skills": ["insight", "religion"],
+      "tool": { "id": "calligraphersSupplies" },
+      "equipment": "A: Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 hojas), Robe, 8 GP · B: 50 GP"
+    },
+    {
+      "id": "artisan",
+      "name": "Artisan",
+      "abilityScores": ["str", "dex", "int"],
+      "feat": { "id": "crafter" },
+      "skills": ["investigation", "persuasion"],
+      "tool": { "catalogs": ["artisanTools"] },
+      "equipment": "A: Artisan's Tools elegidas, 2 Pouches, Traveler's Clothes, 32 GP · B: 50 GP"
+    },
+    {
+      "id": "charlatan",
+      "name": "Charlatan",
+      "abilityScores": ["dex", "con", "cha"],
+      "feat": { "id": "skilled" },
+      "skills": ["deception", "sleightOfHand"],
+      "tool": { "id": "forgeryKit" },
+      "equipment": "A: Forgery Kit, Costume, Fine Clothes, 15 GP · B: 50 GP"
+    },
+    {
+      "id": "criminal",
+      "name": "Criminal",
+      "abilityScores": ["dex", "con", "int"],
+      "feat": { "id": "alert" },
+      "skills": ["sleightOfHand", "stealth"],
+      "tool": { "id": "thievesTools" },
+      "equipment": "A: 2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP · B: 50 GP"
+    },
+    {
+      "id": "entertainer",
+      "name": "Entertainer",
+      "abilityScores": ["str", "dex", "cha"],
+      "feat": { "id": "musician" },
+      "skills": ["acrobatics", "performance"],
+      "tool": { "catalogs": ["musicalInstruments"] },
+      "equipment": "A: Instrumento elegido, 2 Costumes, Mirror, Perfume, Traveler's Clothes, 11 GP · B: 50 GP"
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "abilityScores": ["str", "con", "wis"],
+      "feat": { "id": "tough" },
+      "skills": ["animalHandling", "nature"],
+      "tool": { "id": "carpentersTools" },
+      "equipment": "A: Sickle, Carpenter's Tools, Healer's Kit, Iron Pot, Shovel, Traveler's Clothes, 30 GP · B: 50 GP"
+    },
+    {
+      "id": "guard",
+      "name": "Guard",
+      "abilityScores": ["str", "int", "wis"],
+      "feat": { "id": "alert" },
+      "skills": ["athletics", "perception"],
+      "tool": { "catalogs": ["gamingSets"] },
+      "equipment": "A: Spear, Light Crossbow, 20 Bolts, Gaming Set elegido, Hooded Lantern, Manacles, Quiver, Traveler's Clothes, 12 GP · B: 50 GP"
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "abilityScores": ["dex", "con", "wis"],
+      "feat": { "id": "magic-initiate", "preset": { "spellList": "druid" } },
+      "skills": ["stealth", "survival"],
+      "tool": { "id": "cartographersTools" },
+      "equipment": "A: Shortbow, 20 Arrows, Cartographer's Tools, Bedroll, Quiver, Tent, Traveler's Clothes, 3 GP · B: 50 GP"
+    },
+    {
+      "id": "hermit",
+      "name": "Hermit",
+      "abilityScores": ["con", "wis", "cha"],
+      "feat": { "id": "healer" },
+      "skills": ["medicine", "religion"],
+      "tool": { "id": "herbalismKit" },
+      "equipment": "A: Quarterstaff, Herbalism Kit, Bedroll, Book (philosophy), Lamp, Oil (3 flasks), Traveler's Clothes, 16 GP · B: 50 GP"
+    },
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "abilityScores": ["con", "int", "cha"],
+      "feat": { "id": "lucky" },
+      "skills": ["animalHandling", "persuasion"],
+      "tool": { "id": "navigatorsTools" },
+      "equipment": "A: Navigator's Tools, 2 Pouches, Traveler's Clothes, 22 GP · B: 50 GP"
+    },
+    {
+      "id": "noble",
+      "name": "Noble",
+      "abilityScores": ["str", "int", "cha"],
+      "feat": { "id": "skilled" },
+      "skills": ["history", "persuasion"],
+      "tool": { "catalogs": ["gamingSets"] },
+      "equipment": "A: Gaming Set elegido, Fine Clothes, Perfume, 29 GP · B: 50 GP"
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "abilityScores": ["con", "int", "wis"],
+      "feat": { "id": "magic-initiate", "preset": { "spellList": "wizard" } },
+      "skills": ["arcana", "history"],
+      "tool": { "id": "calligraphersSupplies" },
+      "equipment": "A: Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 hojas), Robe, 8 GP · B: 50 GP"
+    },
+    {
+      "id": "sailor",
+      "name": "Sailor",
+      "abilityScores": ["str", "dex", "wis"],
+      "feat": { "id": "tavern-brawler" },
+      "skills": ["acrobatics", "perception"],
+      "tool": { "id": "navigatorsTools" },
+      "equipment": "A: Dagger, Navigator's Tools, Rope, Traveler's Clothes, 20 GP · B: 50 GP"
+    },
+    {
+      "id": "scribe",
+      "name": "Scribe",
+      "abilityScores": ["dex", "int", "wis"],
+      "feat": { "id": "skilled" },
+      "skills": ["investigation", "perception"],
+      "tool": { "id": "calligraphersSupplies" },
+      "equipment": "A: Calligrapher's Supplies, Fine Clothes, Lamp, Oil (3 flasks), Parchment (12 hojas), 23 GP · B: 50 GP"
+    },
+    {
+      "id": "soldier",
+      "name": "Soldier",
+      "abilityScores": ["str", "dex", "con"],
+      "feat": { "id": "savage-attacker" },
+      "skills": ["athletics", "intimidation"],
+      "tool": { "catalogs": ["gamingSets"] },
+      "equipment": "A: Spear, Shortbow, 20 Arrows, Gaming Set elegido, Healer's Kit, Quiver, Traveler's Clothes, 14 GP · B: 50 GP"
+    },
+    {
+      "id": "wayfarer",
+      "name": "Wayfarer",
+      "abilityScores": ["dex", "wis", "cha"],
+      "feat": { "id": "lucky" },
+      "skills": ["insight", "stealth"],
+      "tool": { "id": "thievesTools" },
+      "equipment": "A: 2 Daggers, Thieves' Tools, Gaming Set (cualquiera), Bedroll, 2 Pouches, Traveler's Clothes, 16 GP · B: 50 GP"
+    },
+    {
+      "id": "custom",
+      "name": "Custom Background",
+      "custom": true,
+      "skillChoices": 2,
+      "tool": { "catalogs": ["artisanTools", "musicalInstruments", "gamingSets", "otherTools"] },
+      "equipment": "Paquete de equipo por un valor de 50 GP, sin armas marciales ni armaduras"
+    }
+  ]
+}

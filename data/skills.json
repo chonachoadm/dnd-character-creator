@@ -1,74 +1,92 @@
 {
     "acrobatics": {
         "name": "Acrobacias",
-        "ability": "dex"
+        "ability": "dex",
+        "description": "Mantener el equilibrio y hacer piruetas o maniobras ágiles."
     },
     "animalHandling": {
         "name": "Manejo de Animales",
-        "ability": "wis"
+        "ability": "wis",
+        "description": "Calmar, adiestrar o guiar animales y entender sus intenciones."
     },
     "arcana": {
         "name": "Arcanos",
-        "ability": "int"
+        "ability": "int",
+        "description": "Recordar saberes sobre conjuros, objetos mágicos y planos de existencia."
     },
     "athletics": {
         "name": "Atletismo",
-        "ability": "str"
+        "ability": "str",
+        "description": "Trepar, saltar, nadar, empujar o forcejear."
     },
     "deception": {
         "name": "Engaño",
-        "ability": "cha"
+        "ability": "cha",
+        "description": "Mentir de forma convincente u ocultar la verdad."
     },
     "history": {
         "name": "Historia",
-        "ability": "int"
+        "ability": "int",
+        "description": "Recordar hechos, personas, reinos y guerras del pasado."
     },
     "insight": {
         "name": "Conocimiento",
-        "ability": "wis"
+        "ability": "wis",
+        "description": "Percibir las intenciones y el estado de ánimo de otros, o notar si mienten."
     },
     "intimidation": {
         "name": "Intimidación",
-        "ability": "cha"
+        "ability": "cha",
+        "description": "Influir en otros mediante amenazas o una presencia hostil."
     },
     "investigation": {
         "name": "Investigación",
-        "ability": "int"
+        "ability": "int",
+        "description": "Buscar pistas y sacar conclusiones a partir de ellas."
     },
     "medicine": {
         "name": "Medicina",
-        "ability": "wis"
+        "ability": "wis",
+        "description": "Diagnosticar heridas y enfermedades o estabilizar a un moribundo."
     },
     "nature": {
         "name": "Naturaleza",
-        "ability": "int"
+        "ability": "int",
+        "description": "Recordar saberes sobre terreno, plantas, animales y clima."
     },
     "perception": {
         "name": "Percepción",
-        "ability": "wis"
+        "ability": "wis",
+        "description": "Notar lo que te rodea con la vista, el oído u otros sentidos."
     },
     "performance": {
         "name": "Actuación",
-        "ability": "cha"
+        "ability": "cha",
+        "description": "Entretener con música, danza, actuación o relatos."
     },
     "persuasion": {
         "name": "Persuasión",
-        "ability": "cha"
+        "ability": "cha",
+        "description": "Convencer a otros con tacto, argumentos y cortesía."
     },
     "religion": {
         "name": "Religión",
-        "ability": "int"
+        "ability": "int",
+        "description": "Recordar saberes sobre dioses, ritos, cultos y símbolos sagrados."
     },
     "sleightOfHand": {
         "name": "Prestidigitación",
-        "ability": "dex"
+        "ability": "dex",
+        "description": "Hacer trucos de manos, robar carteras u ocultar objetos."
     },
     "stealth": {
         "name": "Sigilo",
-        "ability": "dex"
+        "ability": "dex",
+        "description": "Moverte y esconderte sin que te detecten."
     },
     "survival": {
         "name": "Supervivencia",
-        "ability": "wis"
+        "ability": "wis",
+        "description": "Seguir rastros, orientarte, cazar y sobrevivir en la naturaleza."
     }
 }

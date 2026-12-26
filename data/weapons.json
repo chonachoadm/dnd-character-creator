@@ -12,6 +12,16 @@
       "Incluye las armas de fuego que aparecen en la tabla de reglas básicas 2024."
     ]
   },
+  "masteries": {
+    "cleave": "Si impactás cuerpo a cuerpo, podés atacar a otra criatura a 5 pies de la primera y a tu alcance; ese daño no suma tu modificador positivo. Una vez por turno.",
+    "graze": "Si fallás el ataque, igual hacés daño igual al modificador de característica usado, del mismo tipo que el arma.",
+    "nick": "El ataque extra de la propiedad Light forma parte de la acción de Atacar en vez de usar la acción adicional. Una vez por turno.",
+    "push": "Al impactar, podés empujar hasta 10 pies a una criatura Grande o más pequeña.",
+    "sap": "Al impactar, el objetivo tiene desventaja en su siguiente tirada de ataque antes del inicio de tu próximo turno.",
+    "slow": "Al impactar y hacer daño, su velocidad se reduce 10 pies hasta el inicio de tu próximo turno.",
+    "topple": "Al impactar, el objetivo hace una salvación de Constitución (CD 8 + modificador de ataque + PB) o queda derribado.",
+    "vex": "Al impactar y hacer daño, tenés ventaja en tu siguiente ataque contra ese objetivo antes del final de tu próximo turno."
+  },
   "weapons": [
     {
       "id": "club",

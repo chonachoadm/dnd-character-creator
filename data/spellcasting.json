@@ -7,7 +7,7 @@
       "name": "Animal Messenger",
       "level": 2,
       "school": "enchantment",
-      "description": "Una bestia Diminuta de tu elección que puedas ver dentro del alcance deberá superar una tirada de salvación de Carisma o intentará enviar un mensaje por ti (si el valor de desafío del objetivo no es O, la supera automáticamente). Indica un lugar que hayas visitado y da una descripción general del destinatario, como “una persona que lleva un uniforme de guardia de la ciudad” o “una enana pelirroja con un gorro puntiagudo”. Además, le transmites al animal un mensaje de hasta 25 palabras. Hasta que termine el conjuro, la bestia viajará hacia el lugar elegido y recorrerá aproximadamente 37,5 km cada 24 horas o 75 km si puede volar. Cuando llegue, la bestia entregará tu mensaje a la criatura que le hayas descrito e imitará tu forma de comunicarte. Si la bestia no llega a su destino antes de que el conjuro termine, el mensaje se pierde y la bestia regresa al lugar donde lanzaste el conjuro.",
+      "description": "Una bestia Diminuta de tu elección que puedas ver dentro del alcance deberá superar una tirada de salvación de Carisma o intentará enviar un mensaje por ti (si el valor de desafío del objetivo no es O, la supera automáticamente). Indica un lugar que hayas visitado y da una descripción general del destinatario, como “una persona que lleva un uniforme de guardia de la ciudad” o “una enana pelirroja con un gorro puntiagudo”. Además, le transmites al animal un mensaje de hasta 25 palabras. Hasta que termine el conjuro, la bestia viajará hacia el lugar elegido y recorrerá aproximadamente 25 millas cada 24 horas o 50 millas si puede volar. Cuando llegue, la bestia entregará tu mensaje a la criatura que le hayas descrito e imitará tu forma de comunicarte. Si la bestia no llega a su destino antes de que el conjuro termine, el mensaje se pierde y la bestia regresa al lugar donde lanzaste el conjuro.",
       "range": {
         "text": "30 feet"
       },
@@ -114,7 +114,7 @@
       "name": "Antilife Shell",
       "level": 5,
       "school": "abjuration",
-      "description": "Un aura se extiende alrededor de ti en una emanación de 3 m hasta que el conjuro termine. El aura impide que las criaturas que no sean autómatas o muertos vivientes penetren total o parcialmente en ella, pero sí que pueden lanzar conjuros o realizar ataques con armas a distancia o de gran alcance a través de la barrera.",
+      "description": "Un aura se extiende alrededor de ti en una emanación de 10 pies hasta que el conjuro termine. El aura impide que las criaturas que no sean autómatas o muertos vivientes penetren total o parcialmente en ella, pero sí que pueden lanzar conjuros o realizar ataques con armas a distancia o de gran alcance a través de la barrera.",
       "range": {
         "text": "Self"
       },
@@ -139,7 +139,7 @@
       "name": "Antipathy/Sympathy",
       "level": 8,
       "school": "enchantment",
-      "description": "Mientras lanzas el conjuro, elige si crea antipatía o simpatía y haz objetivo a una criatura u objeto de tamaño Enorme o más pequeño. A continuación, selecciona un tipo de criatura, como dragones rojos, goblins o vampiros. Las criaturas del tipo elegido harán una tirada de salvación de Sabiduría cuando se acerquen a 36 m o menos del objetivo. La elección de antipatía o simpatía determina lo que le sucede a una criatura si falla la salvación: Antipatía. La criatura tiene el estado de asustada y deberá utilizar su movimiento en sus turnos para alejarse lo máximo posible del objetivo por la ruta más segura. Simpatía. La criatura tiene el estado de hechizada y deberá utilizar su movimiento en sus turnos para acercarse lo máximo posible al objetivo por la ruta más segura. Si la criatura se encuentra a 1,5 m o menos del objetivo, no podrá alejarse de él voluntariamente. Si el objetivo daña a la criatura hechizada, esta podrá hacer una tirada de salvación de Sabiduría para poner fin al efecto, como se describe a continuación. Poner fin al efecto. Si la criatura asustada o hechizada termina su turno a más de 36 m del objetivo, deberá hacer una tirada de salvación de Sabiduría. Si la supera, dejará de verse afectada por el objetivo. Las criaturas que superen la tirada de salvación contra este efecto serán inmunes a él durante 1 minuto y después podrán verse afectadas otra vez.",
+      "description": "Mientras lanzas el conjuro, elige si crea antipatía o simpatía y haz objetivo a una criatura u objeto de tamaño Enorme o más pequeño. A continuación, selecciona un tipo de criatura, como dragones rojos, goblins o vampiros. Las criaturas del tipo elegido harán una tirada de salvación de Sabiduría cuando se acerquen a 120 pies o menos del objetivo. La elección de antipatía o simpatía determina lo que le sucede a una criatura si falla la salvación: Antipatía. La criatura tiene el estado de asustada y deberá utilizar su movimiento en sus turnos para alejarse lo máximo posible del objetivo por la ruta más segura. Simpatía. La criatura tiene el estado de hechizada y deberá utilizar su movimiento en sus turnos para acercarse lo máximo posible al objetivo por la ruta más segura. Si la criatura se encuentra a 5 pies o menos del objetivo, no podrá alejarse de él voluntariamente. Si el objetivo daña a la criatura hechizada, esta podrá hacer una tirada de salvación de Sabiduría para poner fin al efecto, como se describe a continuación. Poner fin al efecto. Si la criatura asustada o hechizada termina su turno a más de 120 pies del objetivo, deberá hacer una tirada de salvación de Sabiduría. Si la supera, dejará de verse afectada por el objetivo. Las criaturas que superen la tirada de salvación contra este efecto serán inmunes a él durante 1 minuto y después podrán verse afectadas otra vez.",
       "range": {
         "text": "60 feet"
       },
@@ -167,7 +167,7 @@
       "name": "Arcane Eye",
       "level": 4,
       "school": "divination",
-      "description": "7 ds",
+      "description": "Creás un ojo invisible e invulnerable que flota y te transmite lo que ve, con visión en la oscuridad de 30 pies. Como acción adicional podés moverlo hasta 30 pies; no atraviesa barreras sólidas, pero sí aberturas de 1 pulgada.",
       "range": {
         "text": "30 feet"
       },
@@ -193,7 +193,7 @@
       "name": "Arcane Gate",
       "level": 6,
       "school": "conjuration",
-      "description": "Creas portales de teletransporte enlazados. Elige dos espacios Grandes sin ocupar en el suelo que puedas ver, uno dentro del alcance y el otro a 3 m o menos de ti.",
+      "description": "Creas portales de teletransporte enlazados. Elige dos espacios Grandes sin ocupar en el suelo que puedas ver, uno dentro del alcance y el otro a 10 pies o menos de ti.",
       "range": {
         "text": "500 feet"
       },
@@ -272,7 +272,7 @@
       "name": "Arms of Hadar",
       "level": 1,
       "school": "conjuration",
-      "description": "Invocas a Hadar y unas extremidades surgen de ti. Todas las criaturas en una emanación de 3 m que se origina en ti deben hacer una tirada de salvación de Fuerza.",
+      "description": "Invocas a Hadar y unas extremidades surgen de ti. Todas las criaturas en una emanación de 10 pies que se origina en ti deben hacer una tirada de salvación de Fuerza.",
       "range": {
         "text": "Self"
       },
@@ -353,7 +353,7 @@
       "name": "Aura Of Life",
       "level": 4,
       "school": "abjuration",
-      "description": "Un aura surge de ti en una emanación de 9 m hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tenéis resistencia al daño necrótico y no se podrán reducir vuestros puntos de golpe máximos. Si un aliado con 0 puntos de golpe comienza su turno en el aura, recupera 1 punto de golpe.",
+      "description": "Un aura surge de ti en una emanación de 30 pies hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tenéis resistencia al daño necrótico y no se podrán reducir vuestros puntos de golpe máximos. Si un aliado con 0 puntos de golpe comienza su turno en el aura, recupera 1 punto de golpe.",
       "range": {
         "text": "Self"
       },
@@ -379,7 +379,7 @@
       "name": "Aura Of Purity",
       "level": 4,
       "school": "abjuration",
-      "description": "Un aura surge de ti en una emanación de 9 m hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tenéis resistencia al daño de veneno y ventaja en las tiradas de salvación para evitar o poner fin a efectos que provoquen los estados de asustado, aturdido, cegado, ensordecido, envenenado, hechizado o paralizado.",
+      "description": "Un aura surge de ti en una emanación de 30 pies hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tenéis resistencia al daño de veneno y ventaja en las tiradas de salvación para evitar o poner fin a efectos que provoquen los estados de asustado, aturdido, cegado, ensordecido, envenenado, hechizado o paralizado.",
       "range": {
         "text": "Self"
       },
@@ -405,7 +405,7 @@
       "name": "Aura Of Vitality",
       "level": 3,
       "school": "abjuration",
-      "description": "Un aura surge de ti en una emanación de 9 m hasta que el conjuro termine. Cuando creas el aura y al principio de cada uno de tus turnos mientras dure, puedes restaurar 2d6 puntos de golpe a una criatura en su interior.",
+      "description": "Un aura surge de ti en una emanación de 30 pies hasta que el conjuro termine. Cuando creas el aura y al principio de cada uno de tus turnos mientras dure, puedes restaurar 2d6 puntos de golpe a una criatura en su interior.",
       "range": {
         "text": "Self"
       },
@@ -675,7 +675,7 @@
       "name": "Blade Barrier",
       "level": 6,
       "school": "evocation",
-      "description": "Creas un muro de cuchillas giratorias hechas de energía mágica, que aparecerá dentro del alcance y durará hasta que termine el conjuro. Creas un muro recto de hasta 30 m de longitud, 6 m de altura y 1,5 m de grosor o un muro circular de hasta 18 m de diámetro, 6 m de altura y 1,5 m de grosor.",
+      "description": "Creas un muro de cuchillas giratorias hechas de energía mágica, que aparecerá dentro del alcance y durará hasta que termine el conjuro. Creas un muro recto de hasta 100 pies de longitud, 20 pies de altura y 5 pies de grosor o un muro circular de hasta 60 pies de diámetro, 20 pies de altura y 5 pies de grosor.",
       "range": {
         "text": "90 feet"
       },
@@ -868,7 +868,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Concentration , up to 1 minute",
+        "text": "Concentration, up to 1 minute",
         "concentration": true
       },
       "components": {
@@ -896,7 +896,7 @@
       "name": "Burning Hands",
       "level": 1,
       "school": "evocation",
-      "description": "Una fina capa de llamas se proyecta desde ti. Todas las criaturas situadas en un cono de 4,5 m hacen una tirada de salvación de Destreza; sufrirán 3d6 de daño de fuego si la fallan o la mitad del daño si la superan.",
+      "description": "Una fina capa de llamas se proyecta desde ti. Todas las criaturas situadas en un cono de 15 pies hacen una tirada de salvación de Destreza; sufrirán 3d6 de daño de fuego si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "Self"
       },
@@ -922,7 +922,7 @@
       "name": "Call Lightning",
       "level": 3,
       "school": "conjuration",
-      "description": "UN CLÉRIGO ELFO USA EL CONJURO LUZ DEL DÍA PARA TRAER LA LUZ DEL AMANECER A UNA CORTE VAMPÍRICA LOCALIZAR OBJETO Adivinación de nivel 2 (bardo, clérigo, druida, explorador, mago, paladín) Tiempo de lanzamiento: Acción Alcance: Lanzador Componentes: V, S, M (una ramita con forma de horquilla) Duración: Concentración, hasta 10 minutos Describe o nombra un objeto que conozcas. Presientes la dirección en la que se encuentra dicho objeto si está a 300 m o menos de ti.",
+      "description": "Aparece una nube de tormenta sobre vos. Elegís un punto bajo ella y cae un rayo: cada criatura a 5 pies hace una salvación de Destreza (3d10 de daño de relámpago, la mitad si la supera). Mientras mantengas la concentración, podés llamar otro rayo con una acción de magia.",
       "range": {
         "text": "120 feet"
       },
@@ -947,7 +947,7 @@
       "name": "Calm Emotions",
       "level": 2,
       "school": "enchantment",
-      "description": "Cada humanoide en una esfera de 6 m de radio centrada en un punto que elijas dentro del alcance deberá superar una tirada de salvación de Carisma o se verá afectado por uno de los siguientes efectos (elige uno por cada criatura): + La criatura tiene inmunidad a los estados de asustada y hechizada hasta que el conjuro termine. Si la criatura ya estaba asustada o hechizada, se suprimen esos estados hasta que el conjuro termine.",
+      "description": "Cada humanoide en una esfera de 20 pies de radio centrada en un punto que elijas dentro del alcance deberá superar una tirada de salvación de Carisma o se verá afectado por uno de los siguientes efectos (elige uno por cada criatura): + La criatura tiene inmunidad a los estados de asustada y hechizada hasta que el conjuro termine. Si la criatura ya estaba asustada o hechizada, se suprimen esos estados hasta que el conjuro termine.",
       "range": {
         "text": "60 feet"
       },
@@ -973,7 +973,7 @@
       "name": "Chain Lightning",
       "level": 6,
       "school": "evocation",
-      "description": "Lanzas un relámpago hacia un objetivo que puedas ver dentro del alcance. A continuación, de ese objetivo surgirán otros tres relámpagos dirigidos a otros tantos objetivos de tu elección, cada uno de los cuales deberá estar a 9 m o menos del primero.",
+      "description": "Lanzas un relámpago hacia un objetivo que puedas ver dentro del alcance. A continuación, de ese objetivo surgirán otros tres relámpagos dirigidos a otros tantos objetivos de tu elección, cada uno de los cuales deberá estar a 30 pies o menos del primero.",
       "range": {
         "text": "150 feet"
       },
@@ -1103,7 +1103,7 @@
       "name": "Chromatic Orb",
       "level": 1,
       "school": "evocation",
-      "description": "Lanzas un orbe de energía a un objetivo dentro del alcance. Elige entre ácido, frío, fuego, relámpago, trueno o veneno para el tipo de orbe creado y después haz un ataque de conjuro a distancia contra el objetivo. Si acierta, el objetivo recibe 3d8 de daño del tipo elegido. Si sacas el mismo número en dos o más de los d8, el orbe salta a otro objetivo distinto de tu elección que esté a 9 m o menos del objetivo. Haz una tirada de ataque contra el nuevo objetivo y otra tirada de daño. El orbe no puede volver a saltar, a menos que lances el conjuro con un espacio de nivel 2 o superior. Con un espacio de conjuro de nivel superior. El daño aumenta en 1d8 por cada nivel por encima de 1 que tenga el espacio. El orbe puede saltar un máximo de veces igual al nivel del espacio gastado. Una criatura solo puede ser el objetivo una vez por cada lanzamiento del conjuro.",
+      "description": "Lanzas un orbe de energía a un objetivo dentro del alcance. Elige entre ácido, frío, fuego, relámpago, trueno o veneno para el tipo de orbe creado y después haz un ataque de conjuro a distancia contra el objetivo. Si acierta, el objetivo recibe 3d8 de daño del tipo elegido. Si sacas el mismo número en dos o más de los d8, el orbe salta a otro objetivo distinto de tu elección que esté a 30 pies o menos del objetivo. Haz una tirada de ataque contra el nuevo objetivo y otra tirada de daño. El orbe no puede volver a saltar, a menos que lances el conjuro con un espacio de nivel 2 o superior. Con un espacio de conjuro de nivel superior. El daño aumenta en 1d8 por cada nivel por encima de 1 que tenga el espacio. El orbe puede saltar un máximo de veces igual al nivel del espacio gastado. Una criatura solo puede ser el objetivo una vez por cada lanzamiento del conjuro.",
       "range": {
         "text": "90 feet"
       },
@@ -1130,7 +1130,7 @@
       "name": "Circle Of Death",
       "level": 6,
       "school": "necromancy",
-      "description": "Una energía negativa se propaga en un radio de 18 m desde un punto que elijas dentro del alcance. Todas las criaturas situadas en la zona realizan una tirada de salvación de Constitución; sufrirán 8d8 de daño necrótico si la fallan o la mitad del daño si la superan.",
+      "description": "Una energía negativa se propaga en un radio de 60 pies desde un punto que elijas dentro del alcance. Todas las criaturas situadas en la zona realizan una tirada de salvación de Constitución; sufrirán 8d8 de daño necrótico si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "150 feet"
       },
@@ -1158,7 +1158,7 @@
       "name": "Circle Of Power",
       "level": 5,
       "school": "abjuration",
-      "description": "Un aura surge de ti en una emanación de 9 m hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tendréis ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos.",
+      "description": "Un aura surge de ti en una emanación de 30 pies hasta que el conjuro termine. Mientras permanezcáis dentro, tus aliados y tú tendréis ventaja en las tiradas de salvación contra conjuros y otros efectos mágicos.",
       "range": {
         "text": "Self"
       },
@@ -1185,7 +1185,7 @@
       "name": "Clone",
       "level": 8,
       "school": "necromancy",
-      "description": "Tocas a una criatura o al menos un cubo de su carne de 2,5 cm. Dentro del recipiente empleado para lanzar el conjuro se crea un duplicado inerte de la criatura que alcanza la madurez en 120 días; tú decides si el clon terminado tiene la misma edad que la criatura o si es más joven.",
+      "description": "Tocas a una criatura o al menos un cubo de su carne de 1 pulgada. Dentro del recipiente empleado para lanzar el conjuro se crea un duplicado inerte de la criatura que alcanza la madurez en 120 días; tú decides si el clon terminado tiene la misma edad que la criatura o si es más joven.",
       "range": {
         "text": "Touch"
       },
@@ -1211,7 +1211,7 @@
       "name": "Cloudkill",
       "level": 5,
       "school": "conjuration",
-      "description": "Creas una esfera de una niebla amarillo-verdosa de 6 m de radio centrada en un punto dentro del alcance. La niebla dura hasta que el conjuro termine o hasta que la disperse un viento intenso (por ejemplo, el que crea ráfaga de viento), lo que pondrá fin al conjuro.",
+      "description": "Creas una esfera de una niebla amarillo-verdosa de 20 pies de radio centrada en un punto dentro del alcance. La niebla dura hasta que el conjuro termine o hasta que la disperse un viento intenso (por ejemplo, el que crea ráfaga de viento), lo que pondrá fin al conjuro.",
       "range": {
         "text": "120 feet"
       },
@@ -1237,7 +1237,7 @@
       "name": "Cloud Of Daggers",
       "level": 2,
       "school": "conjuration",
-      "description": "Conjuras dagas giratorias en un cubo de 1,5 m centrado en un punto dentro del alcance. Todas las criaturas situadas en esa zona sufren 4d4 de daño cortante.",
+      "description": "Conjuras dagas giratorias en un cubo de 5 pies centrado en un punto dentro del alcance. Todas las criaturas situadas en esa zona sufren 4d4 de daño cortante.",
       "range": {
         "text": "60 feet"
       },
@@ -1266,7 +1266,7 @@
       "name": "Color Spray",
       "level": 1,
       "school": "illusion",
-      "description": "Haces que tu aspecto (incluyendo tu vestimenta, armadura, armas y otras posesiones que lleves contigo) parezca diferente hasta que el conjuro termine. Puedes aparentar tener una altura 30 cm mayor o menor y una complexión más pesada o ligera.",
+      "description": "Lanzás un estallido de colores en un cono de 15 pies. Cada criatura en él debe superar una salvación de Constitución o queda cegada hasta el final de tu siguiente turno.",
       "range": {
         "text": "Self"
       },
@@ -1347,7 +1347,7 @@
       "name": "Commune With Nature",
       "level": 5,
       "school": "divination",
-      "description": "Comulgas con espíritus de la naturaleza y obtienes información sobre la zona circundante. En exteriores, el conjuro te proporciona información de la zona a 4,5 km a tu alrededor.",
+      "description": "Comulgas con espíritus de la naturaleza y obtienes información sobre la zona circundante. En exteriores, el conjuro te proporciona información de la zona a 3 millas a tu alrededor.",
       "range": {
         "text": "Self"
       },
@@ -1373,7 +1373,7 @@
       "name": "Compelled Duel",
       "level": 1,
       "school": "enchantment",
-      "description": "Intentas forzar a una criatura a batirse en duelo, Una criatura que puedas ver dentro del alcance realiza una tirada de salvación de Sabiduría. Si la falla, el objetivo tendrá desventaja en las tiradas de ataque contra criaturas que no seas tú y no podrá moverse voluntariamente a ningún espacio que se encuentre a más de 9 m de ti. El conjuro termina si haces una tirada de ataque contra una criatura distinta al objetivo, si lanzas un conjuro contra un enemigo distinto a él, si uno de tus aliados hace daño al objetivo o si terminas tu turno a más de 9 m de él.",
+      "description": "Intentas forzar a una criatura a batirse en duelo, Una criatura que puedas ver dentro del alcance realiza una tirada de salvación de Sabiduría. Si la falla, el objetivo tendrá desventaja en las tiradas de ataque contra criaturas que no seas tú y no podrá moverse voluntariamente a ningún espacio que se encuentre a más de 30 pies de ti. El conjuro termina si haces una tirada de ataque contra una criatura distinta al objetivo, si lanzas un conjuro contra un enemigo distinto a él, si uno de tus aliados hace daño al objetivo o si terminas tu turno a más de 30 pies de él.",
       "range": {
         "text": "30 feet"
       },
@@ -1433,7 +1433,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Concentration, up to 1 mi nute",
+        "text": "Concentration, up to 1 minute",
         "concentration": true
       },
       "components": {
@@ -1452,7 +1452,7 @@
       "name": "Cone Of Cold",
       "level": 5,
       "school": "evocation",
-      "description": "Emites una ráfaga de aire helado. Todas las criaturas situadas en un cono de 18 m que se origina en ti hacen una tirada de salvación de Constitución; sufrirán 8d8 de daño de frío si la fallan o la mitad de daño si la superan.",
+      "description": "Emites una ráfaga de aire helado. Todas las criaturas situadas en un cono de 60 pies que se origina en ti hacen una tirada de salvación de Constitución; sufrirán 8d8 de daño de frío si la fallan o la mitad de daño si la superan.",
       "range": {
         "text": "Self"
       },
@@ -1480,7 +1480,7 @@
       "name": "Confusion",
       "level": 4,
       "school": "enchantment",
-      "description": "Todas las criaturas situadas en una esfera de 3 m de radio centrada en un punto que elijas dentro del alcance deberán superar una tirada de salvación de Sabiduría o no podrán usar acciones adicionales ni reacciones y deberán tirar 1d10 al principio de cada uno de sus turnos para determinar su comportamiento ese turno. Para ello, consulta la tabla que se muestra a continuación.",
+      "description": "Todas las criaturas situadas en una esfera de 10 pies de radio centrada en un punto que elijas dentro del alcance deberán superar una tirada de salvación de Sabiduría o no podrán usar acciones adicionales ni reacciones y deberán tirar 1d10 al principio de cada uno de sus turnos para determinar su comportamiento ese turno. Para ello, consulta la tabla que se muestra a continuación.",
       "range": {
         "text": "90 feet"
       },
@@ -1535,7 +1535,7 @@
       "name": "Conjure Barrage",
       "level": 3,
       "school": "conjuration",
-      "description": "Blandes el arma utilizada para lanzar el conjuro e invocas versiones espectrales parecidas (o munición para el tipo de arma correspondiente) que salen disparadas hacia adelante y luego desaparecen. Todas las criaturas de tu elección que puedas ver en un cono de 18 m hacen una tirada de salvación de Destreza; sufrirán 5d8 de daño de fuerza si la fallan o la mitad del daño si la superan.",
+      "description": "Blandes el arma utilizada para lanzar el conjuro e invocas versiones espectrales parecidas (o munición para el tipo de arma correspondiente) que salen disparadas hacia adelante y luego desaparecen. Todas las criaturas de tu elección que puedas ver en un cono de 60 pies hacen una tirada de salvación de Destreza; sufrirán 5d8 de daño de fuerza si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "Self"
       },
@@ -1561,7 +1561,7 @@
       "name": "Conjure Celestial",
       "level": 7,
       "school": "conjuration",
-      "description": "Conjuras un espíritu de los Planos Superiores, que se manifiesta como un pilar de luz de 3 m de radio y 12 m de alto centrado en un punto dentro del alcance. Por cada criatura que puedas ver en el cilindro, elige qué tipo de luz brilla sobre ella: Luz abrasadora.",
+      "description": "Conjuras un espíritu de los Planos Superiores, que se manifiesta como un pilar de luz de 10 pies de radio y 40 pies de alto centrado en un punto dentro del alcance. Por cada criatura que puedas ver en el cilindro, elige qué tipo de luz brilla sobre ella: Luz abrasadora.",
       "range": {
         "text": "90 feet"
       },
@@ -1592,7 +1592,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Concentration, up to 10 min utes",
+        "text": "Concentration, up to 10 minutes",
         "concentration": true
       },
       "components": {
@@ -1612,7 +1612,7 @@
       "name": "Conjure Minor Elementals",
       "level": 4,
       "school": "conjuration",
-      "description": "Conjuras espíritus de los Planos Elementales que revolotean a tu alrededor en una emanación de 4,5 m mientras dure el conjuro. Hasta que el conjuro termine, cualquier ataque que hagas causará 2d8 de daño adicional cuando aciertes a una criatura dentro de la emanación. Ese daño será de ácido, frío, fuego o relámpago (a tu elección cuando ataques). Además, el suelo incluido en la emanación se considerará terreno difícil para tus enemigos. Con un espacio de conjuro de nivel superior. El daño aumenta en 2d8 por cada nivel por encima de 4 que tenga el espacio.",
+      "description": "Conjuras espíritus de los Planos Elementales que revolotean a tu alrededor en una emanación de 15 pies mientras dure el conjuro. Hasta que el conjuro termine, cualquier ataque que hagas causará 2d8 de daño adicional cuando aciertes a una criatura dentro de la emanación. Ese daño será de ácido, frío, fuego o relámpago (a tu elección cuando ataques). Además, el suelo incluido en la emanación se considerará terreno difícil para tus enemigos. Con un espacio de conjuro de nivel superior. El daño aumenta en 2d8 por cada nivel por encima de 4 que tenga el espacio.",
       "range": {
         "text": "Self"
       },
@@ -1664,7 +1664,7 @@
       "name": "Conjure Woodland Beings",
       "level": 4,
       "school": "conjuration",
-      "description": "Conjuras espíritus de la naturaleza que revolotean a tu alrededor en una emanación de 3 m hasta que el conjuro termine. Siempre que la emanación entre en el espacio de una criatura que puedas ver y siempre que una criatura que puedas ver entre en la emanación o termine su turno allí, puedes obligar a la criatura a hacer una tirada de salvación de Sabiduría.",
+      "description": "Conjuras espíritus de la naturaleza que revolotean a tu alrededor en una emanación de 10 pies hasta que el conjuro termine. Siempre que la emanación entre en el espacio de una criatura que puedas ver y siempre que una criatura que puedas ver entre en la emanación o termine su turno allí, puedes obligar a la criatura a hacer una tirada de salvación de Sabiduría.",
       "range": {
         "text": "Self"
       },
@@ -1690,7 +1690,7 @@
       "name": "Contact Other Plane",
       "level": 5,
       "school": "divination",
-      "description": "Contactas mentalmente con un semidiós, el espíritu de un erudito muerto hace tiempo o cualquier otra entidad ilustrada de otro plano. Contactar con esta inteligencia CAPÍTULO 7 | CONJUROS El objetivo deberá repetir la tirada de salvación al final de cada uno de sus turnos hasta que la supere o la falle tres veces.",
+      "description": "Contactás a una entidad de otro plano. Hacés una salvación de Inteligencia CD 15: si fallás, sufrís 6d6 de daño psíquico y quedás incapacitado hasta un descanso largo. Si la superás, podés hacerle hasta cinco preguntas.",
       "range": {
         "text": "Self"
       },
@@ -1768,7 +1768,7 @@
       "name": "Continual Flame",
       "level": 2,
       "school": "evocation",
-      "description": "Una llama surge de un objeto que toques. El efecto emite una luz brillante en un radio de 6 m y una luz tenue 6 m más allá.",
+      "description": "Una llama surge de un objeto que toques. El efecto emite una luz brillante en un radio de 20 pies y una luz tenue 20 pies más allá.",
       "range": {
         "text": "Touch"
       },
@@ -1796,7 +1796,7 @@
       "name": "Control Water",
       "level": 4,
       "school": "transmutation",
-      "description": "Hasta que el conjuro termine, controlas cualquier masa de agua que esté en un área de tu elección y con forma de cubo de hasta 30 m de lado, y usas uno de los siguientes efectos. Como acción de magia en tus siguientes turnos, puedes repetir el mismo efecto o elegir uno distinto. Abrir las aguas. Haces que las aguas de la zona se separen y creen un canal, que se extiende a lo largo de toda el área del conjuro, con las aguas separadas formando un muro a ambos lados. El canal se mantendrá hasta que el conjuro termine o hasta que elijas un efecto distinto. Posteriormente, el agua irá llenando el canal lentamente durante el siguiente asalto hasta recuperar su nivel normal. Inundación. Haces que el nivel del agua estancada de la zona aumente hasta 6 m. Si eliges una zona en una masa de agua grande, en vez de eso, creas una ola de 6 m de altura que se desplaza de un lado de esa zona a la otra y luego rompe. Cualquier vehículo Enorme o más pequeño que esté en el recorrido de la ola será transportado hasta el otro lado y también tendrá un 25 % de probabilidades de volcar. El nivel del agua permanecerá elevado hasta que el conjuro termine o hasta que elijas un efecto distinto. Si este efecto ha producido una ola, esta se repetirá al principio de tu siguiente turno mientras dure el efecto de la inundación. Redirigir caudal. Haces que un caudal de agua en la zona se mueva en la dirección que elijas, incluso si tiene que fluir por encima de obstáculos, subir muros o tomar otros rumbos extraños. El agua de la zona se moverá según tus instrucciones, pero una vez salga del área del conjuro, volverá a fluir de forma normal en función del terreno. El agua seguirá moviéndose en la dirección que hayas elegido hasta que el conjuro termine o hasta que elijas un efecto distinto. Remolino. Provocas que se forme un remolino en el centro del área, que debe ser un cuadrado de al menos 15 m de lado y 7,5 m de profundidad. El remolino permanece hasta que elijas un efecto distinto o termine el conjuro. El remolino tiene 1,5 m de ancho en su base y hasta 15 m en la parte superior, con una altura de 7,5 m. Cualquier criatura que esté en el agua a 7,5 m o menos del remolino será atraída 3 m hacia él. Cuando una criatura entre en el remolino por primera vez en un turno o termine su turno allí, hará una tirada de salvación de Fuerza. Si la falla, la criatura recibirá 2d8 de daño contundente. Si la supera, recibirá la mitad de daño. Una criatura solo puede alejarse nadando del remolino si usa primero una acción para apartarse y supera una prueba de Fuerza (Atletismo) contra tu CD de salvación de conjuros.",
+      "description": "Hasta que el conjuro termine, controlas cualquier masa de agua que esté en un área de tu elección y con forma de cubo de hasta 100 pies de lado, y usas uno de los siguientes efectos. Como acción de magia en tus siguientes turnos, puedes repetir el mismo efecto o elegir uno distinto. Abrir las aguas. Haces que las aguas de la zona se separen y creen un canal, que se extiende a lo largo de toda el área del conjuro, con las aguas separadas formando un muro a ambos lados. El canal se mantendrá hasta que el conjuro termine o hasta que elijas un efecto distinto. Posteriormente, el agua irá llenando el canal lentamente durante el siguiente asalto hasta recuperar su nivel normal. Inundación. Haces que el nivel del agua estancada de la zona aumente hasta 20 pies. Si eliges una zona en una masa de agua grande, en vez de eso, creas una ola de 20 pies de altura que se desplaza de un lado de esa zona a la otra y luego rompe. Cualquier vehículo Enorme o más pequeño que esté en el recorrido de la ola será transportado hasta el otro lado y también tendrá un 25 % de probabilidades de volcar. El nivel del agua permanecerá elevado hasta que el conjuro termine o hasta que elijas un efecto distinto. Si este efecto ha producido una ola, esta se repetirá al principio de tu siguiente turno mientras dure el efecto de la inundación. Redirigir caudal. Haces que un caudal de agua en la zona se mueva en la dirección que elijas, incluso si tiene que fluir por encima de obstáculos, subir muros o tomar otros rumbos extraños. El agua de la zona se moverá según tus instrucciones, pero una vez salga del área del conjuro, volverá a fluir de forma normal en función del terreno. El agua seguirá moviéndose en la dirección que hayas elegido hasta que el conjuro termine o hasta que elijas un efecto distinto. Remolino. Provocas que se forme un remolino en el centro del área, que debe ser un cuadrado de al menos 50 pies de lado y 25 pies de profundidad. El remolino permanece hasta que elijas un efecto distinto o termine el conjuro. El remolino tiene 5 pies de ancho en su base y hasta 50 pies en la parte superior, con una altura de 25 pies. Cualquier criatura que esté en el agua a 25 pies o menos del remolino será atraída 10 pies hacia él. Cuando una criatura entre en el remolino por primera vez en un turno o termine su turno allí, hará una tirada de salvación de Fuerza. Si la falla, la criatura recibirá 2d8 de daño contundente. Si la supera, recibirá la mitad de daño. Una criatura solo puede alejarse nadando del remolino si usa primero una acción para apartarse y supera una prueba de Fuerza (Atletismo) contra tu CD de salvación de conjuros.",
       "range": {
         "text": "300 feet"
       },
@@ -1824,11 +1824,11 @@
       "name": "Control Weather",
       "level": 8,
       "school": "transmutation",
-      "description": "Hasta que termine el conjuro, asumes el control del clima a7,5 km o menos de ti. Debes estar al aire libre para lanzar este conjuro y terminará antes de tiempo si entras en una zona cubierta.",
+      "description": "Hasta que termine el conjuro, asumes el control del clima a 5 millas o menos de ti. Debes estar al aire libre para lanzar este conjuro y terminará antes de tiempo si entras en una zona cubierta.",
       "range": {
         "text": "Self"
       },
-      "castingTime": "10 m inutes",
+      "castingTime": "10 minutes",
       "duration": {
         "text": "Concentration, up to 8 hours",
         "concentration": true
@@ -1852,7 +1852,7 @@
       "name": "Cordon Of Arrows",
       "level": 2,
       "school": "transmutation",
-      "description": "Tocas hasta cuatro flechas o virotes no mágicos y los clavas en el suelo dentro de tu espacio. Hasta que el conjuro termine, la munición no podrá extraerse por la fuerza, y siempre que una criatura que no seas tú entre en un espacio a 9 m o menos de la munición por primera vez en un turno o termine su turno allí, uno de los proyectiles saldrá volando para atacarla.",
+      "description": "Tocas hasta cuatro flechas o virotes no mágicos y los clavas en el suelo dentro de tu espacio. Hasta que el conjuro termine, la munición no podrá extraerse por la fuerza, y siempre que una criatura que no seas tú entre en un espacio a 30 pies o menos de la munición por primera vez en un turno o termine su turno allí, uno de los proyectiles saldrá volando para atacarla.",
       "range": {
         "text": "Touch"
       },
@@ -1905,7 +1905,7 @@
       "name": "Create Food And Water",
       "level": 3,
       "school": "conjuration",
-      "description": "Creas 22,5 kg de comida y 120 1 de agua potable en el suelo o en recipientes dentro del alcance, ideales para evitar los peligros de la desnutrición y la deshidratación. La comida es sosa pero nutritiva y tiene el aspecto de una comida de tu elección, mientras que el agua está limpia.",
+      "description": "Creas 22,5 kg de comida y 120 l de agua potable en el suelo o en recipientes dentro del alcance, ideales para evitar los peligros de la desnutrición y la deshidratación. La comida es sosa pero nutritiva y tiene el aspecto de una comida de tu elección, mientras que el agua está limpia.",
       "range": {
         "text": "30 feet"
       },
@@ -1931,7 +1931,7 @@
       "name": "Create Or Destroy Water",
       "level": 1,
       "school": "transmutation",
-      "description": "Crear agua. Creas hasta 40 1 de agua limpia dentro del alcance en un recipiente abierto. Como alternativa, el agua cae en forma de lluvia en un cubo de 9 m de lado dentro del alcance y apaga las llamas abiertas de la zona. Destruir agua. Destruyes hasta 40 1 de agua dentro del alcance en un recipiente abierto. Como alternativa, puedes destruir niebla en un cubo de 9 m de lado dentro del alcance. Con un espacio de conjuro de nivel superior. Creas o destruyes 40 1 más de agua o el tamaño del cubo aumenta en 1,5 m por cada nivel por encima de 1 que tenga el espacio.",
+      "description": "Crear agua. Creas hasta 40 l de agua limpia dentro del alcance en un recipiente abierto. Como alternativa, el agua cae en forma de lluvia en un cubo de 30 pies de lado dentro del alcance y apaga las llamas abiertas de la zona. Destruir agua. Destruyes hasta 40 l de agua dentro del alcance en un recipiente abierto. Como alternativa, puedes destruir niebla en un cubo de 30 pies de lado dentro del alcance. Con un espacio de conjuro de nivel superior. Creas o destruyes 40 l más de agua o el tamaño del cubo aumenta en 5 pies por cada nivel por encima de 1 que tenga el espacio.",
       "range": {
         "text": "30 feet"
       },
@@ -2039,7 +2039,7 @@
       "name": "Crusader's Mantle",
       "level": 3,
       "school": "evocation",
-      "description": "Irradias un aura mágica en una emanación de 9 m. Mientras permanezcáis dentro, tus aliados y tú causaréis 1d4 de daño radiante adicional cuando acertéis con un arma o un ataque sin armas.",
+      "description": "Irradias un aura mágica en una emanación de 30 pies. Mientras permanezcáis dentro, tus aliados y tú causaréis 1d4 de daño radiante adicional cuando acertéis con un arma o un ataque sin armas.",
       "range": {
         "text": "Self"
       },
@@ -2121,7 +2121,7 @@
       "name": "Darkness",
       "level": 2,
       "school": "evocation",
-      "description": "Hasta que el conjuro termine, una oscuridad mágica se propaga desde un punto dentro del alcance y llena una esfera de 4,5 m de radio. La visión en la oscuridad no puede ver a través de ella y la luz no mágica no puede alumbrarla.",
+      "description": "Hasta que el conjuro termine, una oscuridad mágica se propaga desde un punto dentro del alcance y llena una esfera de 15 pies de radio. La visión en la oscuridad no puede ver a través de ella y la luz no mágica no puede alumbrarla.",
       "range": {
         "text": "60 feet"
       },
@@ -2149,7 +2149,7 @@
       "name": "Daylight",
       "level": 3,
       "school": "evocation",
-      "description": "Hasta que el conjuro termine, una luz solar se extiende desde un punto dentro del alcance y llena una esfera de 18 m de radio. La zona que cubre es de luz brillante y emite una luz tenue 18 m más allá. Como alternativa, lanzas el conjuro sobre un objeto que no lleve o vista nadie, lo que hará que la luz solar llene una emanación de 18 m metros que se origina en él. Cubrir el objeto con algo opaco, como un cuenco o un casco, bloqueará la luz solar. Si cualquier zona del conjuro se superpone con una zona de oscuridad creada por un conjuro de nivel 3 o inferior, el conjuro que creó esa oscuridad se disipa.",
+      "description": "Hasta que el conjuro termine, una luz solar se extiende desde un punto dentro del alcance y llena una esfera de 60 pies de radio. La zona que cubre es de luz brillante y emite una luz tenue 60 pies más allá. Como alternativa, lanzas el conjuro sobre un objeto que no lleve o vista nadie, lo que hará que la luz solar llene una emanación de 60 pies que se origina en él. Cubrir el objeto con algo opaco, como un cuenco o un casco, bloqueará la luz solar. Si cualquier zona del conjuro se superpone con una zona de oscuridad creada por un conjuro de nivel 3 o inferior, el conjuro que creó esa oscuridad se disipa.",
       "range": {
         "text": "60 feet"
       },
@@ -2204,7 +2204,7 @@
       "name": "Delayed Blast Fireball",
       "level": 7,
       "school": "evocation",
-      "description": "Un rayo de luz amarilla surge de ti y se condensa en un punto elegido dentro del alcance en forma de una cuenta brillante hasta que termine el conjuro. Cuando el conjuro",
+      "description": "Dejás una cuenta brillante en un punto. Cuando termina el conjuro, explota en una esfera de 20 pies: salvación de Destreza, 12d6 de daño de fuego (la mitad si se supera). El daño sube 1d6 por cada turno que mantengas la concentración.",
       "range": {
         "text": "150 feet"
       },
@@ -2231,7 +2231,7 @@
       "name": "Demiplane",
       "level": 8,
       "school": "conjuration",
-      "description": "Creas una puerta de sombras Mediana en una superficie sólida plana que puedas ver dentro del alcance. Esta puerta puede abrirse y cerrarse y lleva a un semiplano que parece una habitación vacía de 9 m de lado en cada dimensión, hecha de madera o de piedra (a tu elección).",
+      "description": "Creas una puerta de sombras Mediana en una superficie sólida plana que puedas ver dentro del alcance. Esta puerta puede abrirse y cerrarse y lleva a un semiplano que parece una habitación vacía de 30 pies de lado en cada dimensión, hecha de madera o de piedra (a tu elección).",
       "range": {
         "text": "60 feet"
       },
@@ -2258,7 +2258,7 @@
       "name": "Destructive Wave",
       "level": 5,
       "school": "evocation",
-      "description": "Una energía destructiva surge de ti formando ondas en una emanación de 9 m. Las criaturas que elijas dentro de la emanación realizan una tirada de salvación de Constitución.",
+      "description": "Una energía destructiva surge de ti formando ondas en una emanación de 30 pies. Las criaturas que elijas dentro de la emanación realizan una tirada de salvación de Constitución.",
       "range": {
         "text": "Self"
       },
@@ -2283,7 +2283,7 @@
       "name": "Detect Magic",
       "level": 1,
       "school": "divination",
-      "description": "Hasta que el conjuro termine, podrás percibir la presencia de efectos mágicos a 9 m o menos de ti. Si percibes alguno, puedes usar una acción de magia para ver una débil aura alrededor de cualquier objeto o criatura visible dentro de la zona que esté afectada por la magia y, si el efecto lo creó un conjuro, distingues a qué escuela mágica pertenece. El conjuro no puede atravesar 30 cm de piedra, tierra o madera, 2,5 cm de metal o una lámina fina de plomo.",
+      "description": "Hasta que el conjuro termine, podrás percibir la presencia de efectos mágicos a 30 pies o menos de ti. Si percibes alguno, puedes usar una acción de magia para ver una débil aura alrededor de cualquier objeto o criatura visible dentro de la zona que esté afectada por la magia y, si el efecto lo creó un conjuro, distingues a qué escuela mágica pertenece. El conjuro no puede atravesar 1 pie de piedra, tierra o madera, 1 pulgada de metal o una lámina fina de plomo.",
       "range": {
         "text": "Self"
       },
@@ -2315,7 +2315,7 @@
       "name": "Detect Poison And Disease",
       "level": 1,
       "school": "divination",
-      "description": "Hasta que el conjuro termine, percibes la ubicación de venenos, criaturas venenosas y enfermedades mágicas a 9 mo menos de ti, e identificas el tipo de veneno, criatura o enfermedad en cada caso. El conjuro no puede atravesar 30 cm de piedra, tierra o madera, 2,5 cm de metal o una lámina fina de plomo.",
+      "description": "Hasta que el conjuro termine, percibes la ubicación de venenos, criaturas venenosas y enfermedades mágicas a 9 mo menos de ti, e identificas el tipo de veneno, criatura o enfermedad en cada caso. El conjuro no puede atravesar 1 pie de piedra, tierra o madera, 1 pulgada de metal o una lámina fina de plomo.",
       "range": {
         "text": "Self"
       },
@@ -2344,7 +2344,7 @@
       "name": "Detect Thoughts",
       "level": 2,
       "school": "divination",
-      "description": "Activas uno de los siguientes efectos. Hasta que el conjuro termine, puedes activar cualquiera de ellos como acción de magia en tus siguientes turnos. Sentir pensamientos. Percibes la presencia de pensamientos que pertenecen a criaturas que conozcan idiomas o sean telepáticas a 9 m o menos de ti. No lees sus pensamientos, pero sabes que hay una criatura pensante cerca. El conjuro no puede atravesar 30 cm de piedra, tierra o madera, 2,5 cm de metal o una lámina fina de plomo. Leer pensamientos. Haces objetivo a una criatura que puedas ver a 9 m o menos de ti o a una criatura a 9 m o menos de ti que hayas detectado con la opción de sentir pensamientos y averiguas lo principal que ocupa su mente en ese momento. Si el objetivo no conoce ningún idioma o no es telepático, no descubres nada. Como acción de magia en tu próximo turno, puedes intentar sondear en profundidad su mente. Si lo haces, el objetivo hará una tirada de salvación de Sabiduría. Si la falla, descubrirás su forma de razonar, sus emociones y algo que sea de gran importancia en su mente (una preocupación o algo que ame u odie). Si la supera, el conjuro terminará. De cualquier forma, el objetivo sabrá que estás sondeando su mente y, a menos que desplaces tu atención, podrá usar una acción en su turno para hacer una prueba de Inteligencia (Conocimiento arcano) contra tu CD de salvación de conjuros; si la supera, el conjuro terminará.",
+      "description": "Activas uno de los siguientes efectos. Hasta que el conjuro termine, puedes activar cualquiera de ellos como acción de magia en tus siguientes turnos. Sentir pensamientos. Percibes la presencia de pensamientos que pertenecen a criaturas que conozcan idiomas o sean telepáticas a 30 pies o menos de ti. No lees sus pensamientos, pero sabes que hay una criatura pensante cerca. El conjuro no puede atravesar 1 pie de piedra, tierra o madera, 1 pulgada de metal o una lámina fina de plomo. Leer pensamientos. Haces objetivo a una criatura que puedas ver a 30 pies o menos de ti o a una criatura a 30 pies o menos de ti que hayas detectado con la opción de sentir pensamientos y averiguas lo principal que ocupa su mente en ese momento. Si el objetivo no conoce ningún idioma o no es telepático, no descubres nada. Como acción de magia en tu próximo turno, puedes intentar sondear en profundidad su mente. Si lo haces, el objetivo hará una tirada de salvación de Sabiduría. Si la falla, descubrirás su forma de razonar, sus emociones y algo que sea de gran importancia en su mente (una preocupación o algo que ame u odie). Si la supera, el conjuro terminará. De cualquier forma, el objetivo sabrá que estás sondeando su mente y, a menos que desplaces tu atención, podrá usar una acción en su turno para hacer una prueba de Inteligencia (Conocimiento arcano) contra tu CD de salvación de conjuros; si la supera, el conjuro terminará.",
       "range": {
         "text": "Self"
       },
@@ -2372,7 +2372,7 @@
       "name": "Dimension Door",
       "level": 4,
       "school": "conjuration",
-      "description": "Te teletransportas a una ubicación dentro del alcance y llegas exactamente al sitio deseado. Puede ser un lugar que tengas a la vista, uno que logres visualizar o uno que puedas describir indicando la distancia y la dirección, como “60 m en línea recta hacia abajo” o “90 m hacia arriba y hacia el noroeste en un ángulo de 45 grados”. También puedes teletransportar contigo a una criatura voluntaria. La criatura deberá estar a 1,5 m o menos de ti cuando te teletransportes y aparecerá en un espacio a 1,5 m o menos de tu espacio de destino. Si la otra criatura, tú o las dos fuerais a llegar a un espacio ya ocupado por una criatura o totalmente ocupado por uno o más objetos, la criatura que viaje contigo y tú sufriréis 4d6 de daño de fuerza y la teletransportación fallará.",
+      "description": "Te teletransportas a una ubicación dentro del alcance y llegas exactamente al sitio deseado. Puede ser un lugar que tengas a la vista, uno que logres visualizar o uno que puedas describir indicando la distancia y la dirección, como “200 pies en línea recta hacia abajo” o “300 pies hacia arriba y hacia el noroeste en un ángulo de 45 grados”. También puedes teletransportar contigo a una criatura voluntaria. La criatura deberá estar a 5 pies o menos de ti cuando te teletransportes y aparecerá en un espacio a 5 pies o menos de tu espacio de destino. Si la otra criatura, tú o las dos fuerais a llegar a un espacio ya ocupado por una criatura o totalmente ocupado por uno o más objetos, la criatura que viaje contigo y tú sufriréis 4d6 de daño de fuerza y la teletransportación fallará.",
       "range": {
         "text": "500 feet"
       },
@@ -2398,7 +2398,7 @@
       "name": "Disguise Self",
       "level": 1,
       "school": "illusion",
-      "description": "Haces que tu aspecto (incluyendo tu vestimenta, armadura, armas y otras posesiones que lleves contigo) parezca diferente hasta que el conjuro termine. Puedes aparentar tener una altura 30 cm mayor o menor y una complexión más pesada o ligera.",
+      "description": "Haces que tu aspecto (incluyendo tu vestimenta, armadura, armas y otras posesiones que lleves contigo) parezca diferente hasta que el conjuro termine. Puedes aparentar tener una altura 1 pie mayor o menor y una complexión más pesada o ligera.",
       "range": {
         "text": "Self"
       },
@@ -2644,7 +2644,7 @@
       "name": "Dragon's Breath",
       "level": 2,
       "school": "transmutation",
-      "description": "Tocas a una criatura voluntaria y eliges ácido, frío, fuego, relámpago o veneno. Hasta que el conjuro termine, el objetivo puede usar una acción de magia para exhalar en un cono de 4,5 m.",
+      "description": "Tocas a una criatura voluntaria y eliges ácido, frío, fuego, relámpago o veneno. Hasta que el conjuro termine, el objetivo puede usar una acción de magia para exhalar en un cono de 15 pies.",
       "range": {
         "text": "Touch"
       },
@@ -2699,7 +2699,7 @@
       "name": "Druidcraft",
       "level": 0,
       "school": "transmutation",
-      "description": "Susurras a los espíritus de la naturaleza y produces uno de los siguientes efectos dentro del alcance. Sensor climático. Creas un efecto sensorial Diminuto e inofensivo que predice el clima que habrá en tu ubicación durante las siguientes 24 horas. El efecto se manifiesta como un orbe dorado para los cielos despejados, una nube para la lluvia, copos de nieve para la nieve, etc. Este efecto persiste durante 1 asalto. Florecer. Haces que, al instante, una flor florezca, una vaina de semillas se abra o el brote de una hoja germine. Efecto sensorial. Creas un efecto sensorial inofensivo, como hojas cayendo, hadas espectrales bailando, una suave brisa, el sonido de un animal o un leve olor a mofeta. El efecto debe caber en un cubo de 1,5 m de lado. Jugar con fuego. Enciendes o apagas una vela, una antorcha o una hoguera.",
+      "description": "Susurras a los espíritus de la naturaleza y produces uno de los siguientes efectos dentro del alcance. Sensor climático. Creas un efecto sensorial Diminuto e inofensivo que predice el clima que habrá en tu ubicación durante las siguientes 24 horas. El efecto se manifiesta como un orbe dorado para los cielos despejados, una nube para la lluvia, copos de nieve para la nieve, etc. Este efecto persiste durante 1 asalto. Florecer. Haces que, al instante, una flor florezca, una vaina de semillas se abra o el brote de una hoja germine. Efecto sensorial. Creas un efecto sensorial inofensivo, como hojas cayendo, hadas espectrales bailando, una suave brisa, el sonido de un animal o un leve olor a mofeta. El efecto debe caber en un cubo de 5 pies de lado. Jugar con fuego. Enciendes o apagas una vela, una antorcha o una hoguera.",
       "range": {
         "text": "30 feet"
       },
@@ -2724,7 +2724,7 @@
       "name": "Earthquake",
       "level": 8,
       "school": "transmutation",
-      "description": "Elige un punto del suelo que puedas ver dentro del alcance. Hasta que el conjuro termine, una intensa sacudida afecta al suelo en un círculo de 30 m de radio centrado en ese punto.",
+      "description": "Elige un punto del suelo que puedas ver dentro del alcance. Hasta que el conjuro termine, una intensa sacudida afecta al suelo en un círculo de 100 pies de radio centrado en ese punto.",
       "range": {
         "text": "500 feet"
       },
@@ -2789,7 +2789,7 @@
       "name": "Elementalism",
       "level": 0,
       "school": "transmutation",
-      "description": "Controlas los elementos y creas uno de los siguientes efectos dentro del alcance: Esculpir los elementos. Haces que la tierra, arena, fuego, humo, niebla o agua que quepan en un cubo de 30 cm de lado adopten una forma tosca (como la de una criatura) durante 1 hora.",
+      "description": "Controlas los elementos y creas uno de los siguientes efectos dentro del alcance: Esculpir los elementos. Haces que la tierra, arena, fuego, humo, niebla o agua que quepan en un cubo de 1 pie de lado adopten una forma tosca (como la de una criatura) durante 1 hora.",
       "range": {
         "text": "30 feet"
       },
@@ -2903,7 +2903,7 @@
       "name": "Ensnaring Strike",
       "level": 1,
       "school": "conjuration",
-      "description": "Al golpear a la criatura, el conjuro crea una lluvia de espinas que saldrá disparada de tu arma a distancia o munición. El objetivo del ataque y todas las criaturas a 1,5 m o menos de él hacen una tirada de salvación de Destreza; sufrirán 1d10 de daño perforante si la fallan o la mitad del daño si la superan.",
+      "description": "Al golpear a la criatura, el conjuro crea una lluvia de espinas que saldrá disparada de tu arma a distancia o munición. El objetivo del ataque y todas las criaturas a 5 pies o menos de él hacen una tirada de salvación de Destreza; sufrirán 1d10 de daño perforante si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "Self"
       },
@@ -2928,7 +2928,7 @@
       "name": "Entangle",
       "level": 1,
       "school": "conjuration",
-      "description": "La enredadera solo puede agarrar a una criatura a la vez y puedes hacer que suelte a una criatura con este estado (no requiere acción). Como acción adicional en tus siguientes turnos, puedes repetir el ataque contra una criatura a 9 m o menos de la enredadera.",
+      "description": "Brotan plantas en un cuadrado de 20 pies que se vuelve terreno difícil. Las criaturas dentro deben superar una salvación de Fuerza o quedan apresadas; pueden liberarse con una prueba de Fuerza (Atletismo) contra tu CD.",
       "range": {
         "text": "90 feet"
       },
@@ -3009,7 +3009,7 @@
       "name": "Evard's Black Tentacles",
       "level": 4,
       "school": "conjuration",
-      "description": "Unos tentáculos color ébano que se retuercen llenan un cuadrado en el suelo de 6 m de lado que puedas ver dentro del alcance. Hasta que termine el conjuro, estos tentáculos convertirán la zona en terreno difícil. Todas las criaturas situadas en esa zona hacen una tirada de salvación de Fuerza. Si la fallan, sufrirán 3d6 de daño contundente y tendrán el estado de apresadas hasta que el conjuro termine. Una criatura también deberá hacer la tirada si entra en la zona o termina su turno en ella. Cada criatura solo hace esta tirada una vez por turno. Una criatura apresada puede emplear una acción para hacer una prueba de Fuerza (Atletismo) contra tu CD de salvación de conjuros y, si la supera, pondrá fin a su estado.",
+      "description": "Unos tentáculos color ébano que se retuercen llenan un cuadrado en el suelo de 20 pies de lado que puedas ver dentro del alcance. Hasta que termine el conjuro, estos tentáculos convertirán la zona en terreno difícil. Todas las criaturas situadas en esa zona hacen una tirada de salvación de Fuerza. Si la fallan, sufrirán 3d6 de daño contundente y tendrán el estado de apresadas hasta que el conjuro termine. Una criatura también deberá hacer la tirada si entra en la zona o termina su turno en ella. Cada criatura solo hace esta tirada una vez por turno. Una criatura apresada puede emplear una acción para hacer una prueba de Fuerza (Atletismo) contra tu CD de salvación de conjuros y, si la supera, pondrá fin a su estado.",
       "range": {
         "text": "90 feet"
       },
@@ -3035,7 +3035,7 @@
       "name": "Eyebite",
       "level": 6,
       "school": "necromancy",
-      "description": "Hasta que el conjuro termine, tus ojos se convierten en un vacío oscuro. Una criatura de tu elección que puedas ver a 18 m o menos de ti deberá superar una tirada de salvación de Sabiduría o se verá afectada por uno de los efectos descritos debajo, a tu elección, hasta que termine el conjuro. S En cada uno de tus turnos hasta que el conjuro termine, puedes usar una acción de magia para hacer objetivo a otra criatura, pero no puedes volver a elegir a una que haya superado una tirada de salvación contra este lanzamiento del conjuro. Náuseas. El objetivo tiene el estado de envenenado. Pánico. El objetivo tiene el estado de asustado. En cada uno de sus turnos, el objetivo asustado deberá realizar la acción de correr para alejarse de ti por la ruta más corta y segura disponible. Si se mueve a un espacio que esté al menos a 18 m de ti donde no pueda verte, el efecto termina. Sueño. El objetivo tiene el estado de inconsciente. Se despertará si recibe algún daño o si otra criatura utiliza una acción para despertarlo.",
+      "description": "Hasta que el conjuro termine, tus ojos se convierten en un vacío oscuro. Una criatura de tu elección que puedas ver a 60 pies o menos de ti deberá superar una tirada de salvación de Sabiduría o se verá afectada por uno de los efectos descritos debajo, a tu elección, hasta que termine el conjuro. S En cada uno de tus turnos hasta que el conjuro termine, puedes usar una acción de magia para hacer objetivo a otra criatura, pero no puedes volver a elegir a una que haya superado una tirada de salvación contra este lanzamiento del conjuro. Náuseas. El objetivo tiene el estado de envenenado. Pánico. El objetivo tiene el estado de asustado. En cada uno de sus turnos, el objetivo asustado deberá realizar la acción de Dash para alejarse de ti por la ruta más corta y segura disponible. Si se mueve a un espacio que esté al menos a 60 pies de ti donde no pueda verte, el efecto termina. Sueño. El objetivo tiene el estado de inconsciente. Se despertará si recibe algún daño o si otra criatura utiliza una acción para despertarlo.",
       "range": {
         "text": "Self"
       },
@@ -3088,7 +3088,7 @@
       "name": "Faerie Fire",
       "level": 1,
       "school": "evocation",
-      "description": "El conjuro ilumina con luz azul, verde o violeta, a tu elección, el contorno de los objetos en un cubo de 6 m de lado dentro del alcance. También se ilumina el contorno de cualquier criatura dentro del cubo que falle una tirada de salvación de Destreza.",
+      "description": "El conjuro ilumina con luz azul, verde o violeta, a tu elección, el contorno de los objetos en un cubo de 20 pies de lado dentro del alcance. También se ilumina el contorno de cualquier criatura dentro del cubo que falle una tirada de salvación de Destreza.",
       "range": {
         "text": "60 feet"
       },
@@ -3114,7 +3114,7 @@
       "name": "False Life",
       "level": 1,
       "school": "necromancy",
-      "description": "Disparas un rayo verduzco hacia una criatura dentro del alcance. Haz un ataque de conjuro a distancia contra el objetivo.",
+      "description": "Ganás 2d4 + 4 puntos de golpe temporales. Con un espacio de nivel superior, ganás 5 más por cada nivel por encima de 1.",
       "range": {
         "text": "Self"
       },
@@ -3141,7 +3141,7 @@
       "name": "Fear",
       "level": 3,
       "school": "illusion",
-      "description": "Todas las criaturas situadas en un cono de 9 m deberán superar una tirada de salvación de Sabiduría o soltarán cualquier cosa que tengan agarrada y tendrán el estado de asustadas hasta que termine el conjuro. Una criatura asustada realizará la acción de correr en todos sus turnos para alejarse de ti por la ruta más segura, a menos que no haya por dónde huir.",
+      "description": "Todas las criaturas situadas en un cono de 30 pies deberán superar una tirada de salvación de Sabiduría o soltarán cualquier cosa que tengan agarrada y tendrán el estado de asustadas hasta que termine el conjuro. Una criatura asustada realizará la acción de Dash en todos sus turnos para alejarse de ti por la ruta más segura, a menos que no haya por dónde huir.",
       "range": {
         "text": "Self"
       },
@@ -3170,7 +3170,7 @@
       "name": "Feather Fall",
       "level": 1,
       "school": "transmutation",
-      "description": "Elige hasta cinco criaturas dentro del alcance que estén cayendo. La velocidad de descenso de cada objetivo se reduce a 18 m por asalto hasta que el conjuro termine. Si una criatura aterriza antes de que el conjuro termine, no sufrirá daño de la caída y el conjuro terminará para esa criatura.",
+      "description": "Elige hasta cinco criaturas dentro del alcance que estén cayendo. La velocidad de descenso de cada objetivo se reduce a 60 pies por asalto hasta que el conjuro termine. Si una criatura aterriza antes de que el conjuro termine, no sufrirá daño de la caída y el conjuro terminará para esa criatura.",
       "range": {
         "text": "60 feet"
       },
@@ -3227,7 +3227,7 @@
       "name": "Find Familiar",
       "level": 1,
       "school": "conjuration",
-      "description": "Obtienes los servicios de un familiar, un espíritu que adopta una forma animal de tu elección: araña, búho, comadreja, cuervo, gato, halcón, lagarto, murciélago, pulpo, rana, rata u otra bestia con un valor de desafío de O. El familiar, que aparecerá en un espacio sin ocupar dentro del alcance, tiene el perfil de la forma elegida (consulta el apéndice B), aunque es un celestial, un feérico o un infernal (a tu elección) en vez de una bestia. Tu familiar actúa con independencia de ti, pero obedece tus órdenes. Conexión telepática. Mientras tu familiar esté a 30 m o menos de ti, puedes comunicarte con él telepáticamente. Además, como acción adicional, puedes ver a través de sus ojos y escuchar lo que oiga hasta el principio de tu siguiente turno, y también obtienes los beneficios de cualquier sentido especial que tenga. Por último, cuando lances un conjuro con un alcance de toque, puedes hacer que tu familiar sea quien toque al objetivo. Tu familiar debe estar a 30 m o menos de ti y debe usar una reacción para tocar al objetivo cuando lances el conjuro. Combate. El familiar se considera un aliado para tus aliados y para ti, tira su propia iniciativa y actúa en su propio turno. Un familiar no puede atacar, pero puede realizar otras acciones de manera normal. Desaparición del familiar. Si los puntos de golpe del familiar se reducen a O, desaparecerá y reaparecerá después de que vuelvas a lanzar este conjuro. Como acción de magia, puedes hacer que el familiar se retire temporalmente a una dimensión de bolsillo. Como alternativa, puedes hacer que se desvanezca para siempre. Como acción de magia mientras esté desaparecido temporalmente, puedes hacer que reaparezca en un espacio sin ocupar a 9 m o menos de ti. Siempre que sus puntos de golpe se reduzcan a O o que el familiar se retire a la dimensión de bolsillo, dejará en el espacio que ocupaba cualquier cosa que vistiera o llevase. Un solo familiar. No puedes tener más de un familiar al mismo tiempo. Si lanzas este conjuro mientras tengas un familiar, harás que adopte una nueva forma que cumpla los requisitos.",
+      "description": "Obtienes los servicios de un familiar, un espíritu que adopta una forma animal de tu elección: araña, búho, comadreja, cuervo, gato, halcón, lagarto, murciélago, pulpo, rana, rata u otra bestia con un valor de desafío de O. El familiar, que aparecerá en un espacio sin ocupar dentro del alcance, tiene el perfil de la forma elegida (consulta el apéndice B), aunque es un celestial, un feérico o un infernal (a tu elección) en vez de una bestia. Tu familiar actúa con independencia de ti, pero obedece tus órdenes. Conexión telepática. Mientras tu familiar esté a 100 pies o menos de ti, puedes comunicarte con él telepáticamente. Además, como acción adicional, puedes ver a través de sus ojos y escuchar lo que oiga hasta el principio de tu siguiente turno, y también obtienes los beneficios de cualquier sentido especial que tenga. Por último, cuando lances un conjuro con un alcance de toque, puedes hacer que tu familiar sea quien toque al objetivo. Tu familiar debe estar a 100 pies o menos de ti y debe usar una reacción para tocar al objetivo cuando lances el conjuro. Combate. El familiar se considera un aliado para tus aliados y para ti, tira su propia iniciativa y actúa en su propio turno. Un familiar no puede atacar, pero puede realizar otras acciones de manera normal. Desaparición del familiar. Si los puntos de golpe del familiar se reducen a O, desaparecerá y reaparecerá después de que vuelvas a lanzar este conjuro. Como acción de magia, puedes hacer que el familiar se retire temporalmente a una dimensión de bolsillo. Como alternativa, puedes hacer que se desvanezca para siempre. Como acción de magia mientras esté desaparecido temporalmente, puedes hacer que reaparezca en un espacio sin ocupar a 30 pies o menos de ti. Siempre que sus puntos de golpe se reduzcan a O o que el familiar se retire a la dimensión de bolsillo, dejará en el espacio que ocupaba cualquier cosa que vistiera o llevase. Un solo familiar. No puedes tener más de un familiar al mismo tiempo. Si lanzas este conjuro mientras tengas un familiar, harás que adopte una nueva forma que cumpla los requisitos.",
       "range": {
         "text": "10 feet"
       },
@@ -3368,7 +3368,7 @@
       "name": "Fireball",
       "level": 3,
       "school": "evocation",
-      "description": "Una ráfaga brillante surge de ti hacia un punto de tu elección dentro del alcance y luego estalla con un rugido sordo en una explosión ardiente. Todas las criaturas situadas en una esfera de 6 m de radio centrada en ese punto harán una tirada de salvación de Destreza; sufrirán 8d6 de daño de fuego si la fallan o la mitad del daño si la superan. Los objetos inflamables dentro del área que no lleve o vista nadie empezarán a arder. mE Con un espacio de conjuro de nivel superior. El daño aumenta en 1d6 por cada nivel por encima de 3 que tenga el espacio.",
+      "description": "Una ráfaga brillante surge de ti hacia un punto de tu elección dentro del alcance y luego estalla con un rugido sordo en una explosión ardiente. Todas las criaturas situadas en una esfera de 20 pies de radio centrada en ese punto harán una tirada de salvación de Destreza; sufrirán 8d6 de daño de fuego si la fallan o la mitad del daño si la superan. Los objetos inflamables dentro del área que no lleve o vista nadie empezarán a arder. mE Con un espacio de conjuro de nivel superior. El daño aumenta en 1d6 por cada nivel por encima de 3 que tenga el espacio.",
       "range": {
         "text": "150 feet"
       },
@@ -3406,13 +3406,13 @@
       "name": "Fire Bolt",
       "level": 0,
       "school": "evocation",
-      "description": "Arrojas una mota de fuego a una criatura u objeto dentro del alcance. Haz un ataque de conjuro a distancia contra el objetivo. Si acierta, el objetivo recibe 1d10 de daño de fuego. Los objetos inflamables a los que acierte el conjuro empezarán a arder si nadie los lleva o viste. Mejora de truco. El daño aumenta en 1d10 cuando alcanzas los niveles 5 (210), 11 (3d10) y 17 (4d10).",
+      "description": "Arrojas una mota de fuego a una criatura u objeto dentro del alcance. Haz un ataque de conjuro a distancia contra el objetivo. Si acierta, el objetivo recibe 1d10 de daño de fuego. Los objetos inflamables a los que acierte el conjuro empezarán a arder si nadie los lleva o viste. Mejora de truco. El daño aumenta en 1d10 cuando alcanzas los niveles 5 (2d10), 11 (3d10) y 17 (4d10).",
       "range": {
         "text": "120 feet"
       },
       "castingTime": "Action",
       "duration": {
-        "text": "lnstaritaneo•;s",
+        "text": "Instantaneous",
         "concentration": false
       },
       "components": {
@@ -3432,7 +3432,7 @@
       "name": "Fire Shield",
       "level": 4,
       "school": "evocation",
-      "description": "Unas llamas tenues envuelven tu cuerpo hasta que termine el conjuro y emiten luz brillante en un radio de 3 m y luz tenue 3 m más allá. Las llamas te proporcionan un escudo cálido o un escudo frío, a tu elección.",
+      "description": "Unas llamas tenues envuelven tu cuerpo hasta que termine el conjuro y emiten luz brillante en un radio de 10 pies y luz tenue 10 pies más allá. Las llamas te proporcionan un escudo cálido o un escudo frío, a tu elección.",
       "range": {
         "text": "Self"
       },
@@ -3487,7 +3487,7 @@
       "name": "Flame Strike",
       "level": 5,
       "school": "evocation",
-      "description": "Una columna de fuego brillante ruge desde el cielo. Todas las criaturas en un cilindro de 3 m de radio y 12 m de altura centrado en un punto dentro del alcance realizan una tirada de salvación de Destreza; sufrirán 5d6 de daño de fuego y 5d6 de daño radiante si la fallan o la mitad de daño si la superan.",
+      "description": "Una columna de fuego brillante ruge desde el cielo. Todas las criaturas en un cilindro de 10 pies de radio y 40 pies de altura centrado en un punto dentro del alcance realizan una tirada de salvación de Destreza; sufrirán 5d6 de daño de fuego y 5d6 de daño radiante si la fallan o la mitad de daño si la superan.",
       "range": {
         "text": "60 feet"
       },
@@ -3513,7 +3513,7 @@
       "name": "Flaming Sphere",
       "level": 2,
       "school": "conjuration",
-      "description": "Creas una esfera de fuego de 1,5 m de diámetro en un espacio sin ocupar del suelo dentro del alcance, y durará hasta que termine el conjuro. Cualquier criatura que termine su turno a 1,5 m o menos de ella hará una tirada de salvación de Destreza; sufrirá 2d6 de daño de fuego si la falla o la mitad de daño si la supera.",
+      "description": "Creas una esfera de fuego de 5 pies de diámetro en un espacio sin ocupar del suelo dentro del alcance, y durará hasta que termine el conjuro. Cualquier criatura que termine su turno a 5 pies o menos de ella hará una tirada de salvación de Destreza; sufrirá 2d6 de daño de fuego si la falla o la mitad de daño si la supera.",
       "range": {
         "text": "60 feet"
       },
@@ -3569,7 +3569,7 @@
       "name": "Fly",
       "level": 3,
       "school": "transmutation",
-      "description": "Una criatura voluntaria a la que toques cambia de forma, junto con todo lo que lleve o vista, y se convierte en una niebla fina hasta que termine el conjuro. El conjuro termina para el objetivo si sus puntos de golpe se reducen a 0 o si emplea una acción de magia para ponerle fin.",
+      "description": "Una criatura voluntaria que toques gana una velocidad de vuelo de 60 pies mientras mantengas la concentración. Con un espacio superior, afectás a una criatura más por cada nivel por encima de 3.",
       "range": {
         "text": "Touch"
       },
@@ -3597,7 +3597,7 @@
       "name": "Fog Cloud",
       "level": 1,
       "school": "conjuration",
-      "description": "CAPÍTULO 7 | CONJUROS 314 Creas un ojo invisible e invulnerable dentro del alcance que levita hasta que el conjuro termine. Recibes mentalmente información visual desde el ojo, que puede mirar en cualquier dirección y tiene visión en la oscuridad hasta 9 m.",
+      "description": "Creás una esfera de niebla de 20 pies de radio que es zona muy oscura. Un viento fuerte la dispersa. Con un espacio superior, el radio aumenta 20 pies por cada nivel por encima de 1.",
       "range": {
         "text": "120 feet"
       },
@@ -3625,7 +3625,7 @@
       "name": "Forbiddance",
       "level": 6,
       "school": "abjuration",
-      "description": "Creas una protección contra los viajes mágicos que cubre una zona del suelo de 4000 m? hasta una altura de 9 m.",
+      "description": "Creas una protección contra los viajes mágicos que cubre una zona del suelo de 40.000 pies cuadrados hasta una altura de 30 pies.",
       "range": {
         "text": "Touch"
       },
@@ -3794,7 +3794,7 @@
       "name": "Gate",
       "level": 9,
       "school": "conjuration",
-      "description": "Conjuras un portal que enlaza un espacio sin ocupar que puedas ver dentro del alcance con una ubicación precisa situada en otro plano de existencia. El portal es una abertura circular a la que puedes dar un diámetro de entre 1,5 y 6 m, que puedes orientar en la dirección que elijas.",
+      "description": "Conjuras un portal que enlaza un espacio sin ocupar que puedas ver dentro del alcance con una ubicación precisa situada en otro plano de existencia. El portal es una abertura circular a la que puedes dar un diámetro de entre 1,5 y 20 pies, que puedes orientar en la dirección que elijas.",
       "range": {
         "text": "60 feet"
       },
@@ -3905,7 +3905,7 @@
       "name": "Glibness",
       "level": 8,
       "school": "enchantment",
-      "description": "CAPÍTULO 7 |",
+      "description": "Durante 1 hora, en tus pruebas de Carisma podés reemplazar el resultado del dado por un 15, y la magia que detecta mentiras indica que decís la verdad.",
       "range": {
         "text": "Self"
       },
@@ -3931,7 +3931,7 @@
       "name": "Globe Of Invulnerability",
       "level": 6,
       "school": "abjuration",
-      "description": "Una barrera inmóvil y brillante surge en una emanación de 3 m alrededor de ti y permanece hasta que el conjuro termine. Cualquier conjuro de nivel 5 o inferior que se lance desde fuera de la barrera no puede afectar a nada dentro de ella.",
+      "description": "Una barrera inmóvil y brillante surge en una emanación de 10 pies alrededor de ti y permanece hasta que el conjuro termine. Cualquier conjuro de nivel 5 o inferior que se lance desde fuera de la barrera no puede afectar a nada dentro de ella.",
       "range": {
         "text": "Self"
       },
@@ -4012,7 +4012,7 @@
       "name": "Grease",
       "level": 1,
       "school": "conjuration",
-      "description": "Una grasa no inflamable cubre una zona cuadrada del suelo de 3 m de lado centrada en un punto dentro del alcance y que la convierte en terreno difícil hasta que termina el conjuro. Cuando aparezca la grasa, las criaturas que haya en esa zona deberán superar una tirada de salvación de Destreza o tendrán el estado de derribadas.",
+      "description": "Una grasa no inflamable cubre una zona cuadrada del suelo de 10 pies de lado centrada en un punto dentro del alcance y que la convierte en terreno difícil hasta que termina el conjuro. Cuando aparezca la grasa, las criaturas que haya en esa zona deberán superar una tirada de salvación de Destreza o tendrán el estado de derribadas.",
       "range": {
         "text": "60 feet"
       },
@@ -4121,7 +4121,7 @@
       "name": "Guards And Wards",
       "level": 6,
       "school": "abjuration",
-      "description": "Creas una protección que cubre hasta 250 m? de espacio en el suelo.",
+      "description": "Creas una protección que cubre hasta 2500 pies cuadrados de espacio en el suelo.",
       "range": {
         "text": "Touch"
       },
@@ -4154,7 +4154,7 @@
       },
       "castingTime": "Action",
       "duration": {
-        "text": "Concentration , up to 1 minute",
+        "text": "Concentration, up to 1 minute",
         "concentration": true
       },
       "components": {
@@ -4199,7 +4199,7 @@
       "name": "Gust Of Wind",
       "level": 2,
       "school": "evocation",
-      "description": "De ti surge una ráfaga de viento fuerte en una línea recta de 18 m de largo y 3 m de ancho en la dirección que elijas hasta que termine el conjuro. Todas las criaturas en esa línea deberán superar una tirada de salvación de Fuerza o serán empujadas 4,5 m en la dirección de la línea.",
+      "description": "De ti surge una ráfaga de viento fuerte en una línea recta de 60 pies de largo y 10 pies de ancho en la dirección que elijas hasta que termine el conjuro. Todas las criaturas en esa línea deberán superar una tirada de salvación de Fuerza o serán empujadas 15 pies en la dirección de la línea.",
       "range": {
         "text": "Self"
       },
@@ -4228,7 +4228,7 @@
       "name": "Hallow",
       "level": 5,
       "school": "abjuration",
-      "description": "Tocas un punto e impregnas una zona a su alrededor con poder sagrado o impío. El área puede tener un radio de hasta 18 m y el conjuro falla si el radio incluye cualquier zona que ya esté bajo el efecto de consagrar.",
+      "description": "Tocas un punto e impregnas una zona a su alrededor con poder sagrado o impío. El área puede tener un radio de hasta 60 pies y el conjuro falla si el radio incluye cualquier zona que ya esté bajo el efecto de consagrar.",
       "range": {
         "text": "Touch"
       },
@@ -4254,7 +4254,7 @@
       "name": "Hallucinatory Terrain",
       "level": 4,
       "school": "illusion",
-      "description": "Haces que un terreno natural en un cubo de 45 m de lado dentro del alcance tenga el aspecto, los sonidos y los olores de otro tipo de terreno natural. Por ejemplo, puedes hacer que un campo abierto o una carretera se parezcan CAPÍTULO 7 | CONJUROS 337 TEXTO ILUSORIO Ilusionismo de nivel 1 (bardo, brujo, mago) Tiempo de lanzamiento: 1 minuto o un ritual Alcance: Toque Componentes: S, M (tinta que valga al menos 10 po, que se consume como parte del conjuro) Duración: 10 días Escribes en pergamino, papel u otro material adecuado y lo impregnas con una ilusión hasta que termine el conjuro.",
+      "description": "Haces que un terreno natural en un cubo de 150 pies de lado dentro del alcance tenga el aspecto, los sonidos y los olores de otro tipo de terreno natural. Por ejemplo, un campo abierto puede parecer un pantano. El tacto no cambia, así que se puede descubrir la ilusión.",
       "range": {
         "text": "300 feet"
       },
@@ -4308,7 +4308,7 @@
       "name": "Haste",
       "level": 3,
       "school": "transmutation",
-      "description": "Una criatura voluntaria gana +2 a la CA, ventaja en las salvaciones de Destreza y una acción adicional en cada uno de sus turnos, limitada a atacar, correr, desengancharse, esconderse o usar un objeto. Al terminar, pierde su acción y su movimiento durante su siguiente turno.",
+      "description": "Una criatura voluntaria gana +2 a la CA, ventaja en las salvaciones de Destreza y una acción adicional en cada uno de sus turnos, limitada a atacar, Dash, Disengage, Hide o usar un objeto. Al terminar, pierde su acción y su movimiento durante su siguiente turno.",
       "range": {
         "text": "30 feet"
       },
@@ -4415,7 +4415,7 @@
       "name": "Hellish Rebuke",
       "level": 1,
       "school": "evocation",
-      "description": "Como reacción, cuando una criatura visible a 18 m te causa daño, sufre daño de fuego. Si supera una salvación de Destreza, recibe la mitad del daño.",
+      "description": "Como reacción, cuando una criatura visible a 60 pies te causa daño, sufre daño de fuego. Si supera una salvación de Destreza, recibe la mitad del daño.",
       "range": {
         "text": "60 feet"
       },
@@ -4440,7 +4440,7 @@
       "name": "Heroes' Feast",
       "level": 6,
       "school": "conjuration",
-      "description": "Conjuras un festín que aparece sobre una superficie en un cubo de 3 m de lado sin ocupar junto a ti. Se tarda 1 hora en consumirlo, desaparece al final de ese tiempo y sus efectos beneficiosos no se aplican hasta que concluye dicha hora.",
+      "description": "Conjuras un festín que aparece sobre una superficie en un cubo de 10 pies de lado sin ocupar junto a ti. Se tarda 1 hora en consumirlo, desaparece al final de ese tiempo y sus efectos beneficiosos no se aplican hasta que concluye dicha hora.",
       "range": {
         "text": "Self"
       },
@@ -4580,7 +4580,7 @@
       "name": "Holy Aura",
       "level": 8,
       "school": "abjuration",
-      "description": "Hasta que termine el conjuro, emites un aura en una emanación de 9 m. Mientras permanezcan dentro, las criaturas de tu elección tienen ventaja en todas las tiradas de salvación y otras criaturas tienen desventaja en las tiradas de ataque contra ellas.",
+      "description": "Hasta que termine el conjuro, emites un aura en una emanación de 30 pies. Mientras permanezcan dentro, las criaturas de tu elección tienen ventaja en todas las tiradas de salvación y otras criaturas tienen desventaja en las tiradas de ataque contra ellas.",
       "range": {
         "text": "Self"
       },
@@ -4605,7 +4605,7 @@
       "name": "Hunger Of Hadar",
       "level": 3,
       "school": "conjuration",
-      "description": "Abres un portal al Reino Lejano, una región infestada de horrores ignotos. Aparece una esfera de oscuridad de 6 m de radio centrada en un punto dentro del alcance y que permanece hasta que el conjuro termine.",
+      "description": "Abres un portal al Reino Lejano, una región infestada de horrores ignotos. Aparece una esfera de oscuridad de 20 pies de radio centrada en un punto dentro del alcance y que permanece hasta que el conjuro termine.",
       "range": {
         "text": "150 feet"
       },
@@ -4656,7 +4656,7 @@
       "name": "Hypnotic Pattern",
       "level": 3,
       "school": "illusion",
-      "description": "Creas un patrón hipnótico que deja aturdidas a las criaturas de un área que vean el patrón y fallen una salvación de Sabiduría. El efecto termina para una criatura si recibe daño o alguien la despierta.",
+      "description": "Creás un patrón de colores en un cubo de 30 pies. Quien lo vea y falle una salvación de Sabiduría queda hechizado, incapacitado y con velocidad 0. El efecto termina para una criatura si recibe daño o alguien usa su acción para sacudirla.",
       "range": {
         "text": "120 feet"
       },
@@ -4795,7 +4795,7 @@
       "name": "Incendiary Cloud",
       "level": 8,
       "school": "conjuration",
-      "description": "Una nube turbulenta de humo y ascuas llena una esfera de 6 m de radio centrada en un punto dentro del alcance. La zona que ocupa la nube está muy oscura y dura hasta que el conjuro termine o hasta que la disperse un viento fuerte (por ejemplo, el que crea ráfaga de viento).",
+      "description": "Una nube turbulenta de humo y ascuas llena una esfera de 20 pies de radio centrada en un punto dentro del alcance. La zona que ocupa la nube está muy oscura y dura hasta que el conjuro termine o hasta que la disperse un viento fuerte (por ejemplo, el que crea ráfaga de viento).",
       "range": {
         "text": "150 feet"
       },
@@ -4847,7 +4847,7 @@
       "name": "Insect Plague",
       "level": 5,
       "school": "conjuration",
-      "description": "Un enjambre de langostas llena una esfera de 6 m de radio centrada en un punto de tu elección dentro del alcance. Permanece hasta que termine el conjuro y la zona se considera ligeramente oscura y terreno difícil.",
+      "description": "Un enjambre de langostas llena una esfera de 20 pies de radio centrada en un punto de tu elección dentro del alcance. Permanece hasta que termine el conjuro y la zona se considera ligeramente oscura y terreno difícil.",
       "range": {
         "text": "300 feet"
       },
@@ -4958,7 +4958,7 @@
       "name": "Leomund's Secret Chest",
       "level": 4,
       "school": "conjuration",
-      "description": "CAPÍTULO 7 | CONJUROS 257",
+      "description": "Escondés un cofre y su contenido en el Plano Etéreo. Podés traerlo de vuelta tocando la réplica en miniatura que forma parte del conjuro.",
       "range": {
         "text": "Touch"
       },
@@ -5013,7 +5013,7 @@
       "name": "Levitate",
       "level": 2,
       "school": "transmutation",
-      "description": "Haces que una criatura u objeto dentro del alcance se eleve hasta 6 m. Una criatura hostil puede evitarlo con una salvación de Constitución. Mientras dure la concentración, puedes desplazar al objetivo hacia arriba o hacia abajo.",
+      "description": "Haces que una criatura u objeto dentro del alcance se eleve hasta 20 pies. Una criatura hostil puede evitarlo con una salvación de Constitución. Mientras dure la concentración, puedes desplazar al objetivo hacia arriba o hacia abajo.",
       "range": {
         "text": "60 feet"
       },
@@ -5040,7 +5040,7 @@
       "name": "Light",
       "level": 0,
       "school": "evocation",
-      "description": "Tocas un objeto que emite luz brillante en un radio de 6 m y luz tenue 6 m más allá. Dura una hora o hasta que lo vuelvas a lanzar. Si el objeto queda cubierto, la luz no se ve.",
+      "description": "Tocas un objeto que emite luz brillante en un radio de 20 pies y luz tenue 20 pies más allá. Dura una hora o hasta que lo vuelvas a lanzar. Si el objeto queda cubierto, la luz no se ve.",
       "range": {
         "text": "Touch"
       },
@@ -5069,7 +5069,7 @@
       "name": "Lightning Arrow",
       "level": 3,
       "school": "transmutation",
-      "description": "CAPÍTULO 7 | CONJUROS daño contundente, cortante y perforante, inmunidad al estado de derribado y ventaja en las tiradas de salvación de Fuerza, Destreza y Constitución. El objetivo puede atravesar aberturas estrechas, pero trata los líquidos como si fueran superficies sólidas.",
+      "description": "Al atacar con un arma a distancia, el proyectil se vuelve un rayo: el objetivo sufre 4d8 de daño de relámpago en lugar del daño del arma (la mitad si fallás). Las criaturas a 10 pies de él hacen una salvación de Destreza: 2d8 de relámpago, la mitad si la superan.",
       "range": {
         "text": "Self"
       },
@@ -5102,7 +5102,7 @@
       "name": "Lightning Bolt",
       "level": 3,
       "school": "evocation",
-      "description": "Un relámpago que forma una línea de 30 m de largo y 1,5 m de ancho surge de ti en la dirección que elijas. Todas las criaturas situadas en esa línea deberán hacer una tirada de salvación de Destreza; sufrirán 8d6 de daño de relámpago si la fallan o la mitad del daño si la superan.",
+      "description": "Un relámpago que forma una línea de 100 pies de largo y 5 pies de ancho surge de ti en la dirección que elijas. Todas las criaturas situadas en esa línea deberán hacer una tirada de salvación de Destreza; sufrirán 8d6 de daño de relámpago si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "Self"
       },
@@ -5129,7 +5129,7 @@
       "name": "Locate Animals Or Plants",
       "level": 2,
       "school": "divination",
-      "description": "Describe o nombra un tipo concreto de bestia, criatura de tipo “planta” o planta no mágica. Descubres la dirección y la distancia hasta la criatura o la planta de ese tipo más cercana que esté a 7,5 km o menos, siempre y cuando haya alguna.",
+      "description": "Describe o nombra un tipo concreto de bestia, criatura de tipo “planta” o planta no mágica. Descubres la dirección y la distancia hasta la criatura o la planta de ese tipo más cercana que esté a 5 millas o menos, siempre y cuando haya alguna.",
       "range": {
         "text": "Self"
       },
@@ -5243,7 +5243,7 @@
       "name": "Magic Circle",
       "level": 3,
       "school": "abjuration",
-      "description": "Creas un cilindro de energía mágica de 3 m de radio y 6 m de altura centrado en un punto del suelo que puedas ver dentro del alcance. En los puntos de intersección entre el cilindro y el suelo o cualquier otra superficie aparecerán unas runas brillantes.",
+      "description": "Creas un cilindro de energía mágica de 10 pies de radio y 20 pies de altura centrado en un punto del suelo que puedas ver dentro del alcance. En los puntos de intersección entre el cilindro y el suelo o cualquier otra superficie aparecerán unas runas brillantes.",
       "range": {
         "text": "10 feet"
       },
@@ -5408,7 +5408,7 @@
       "name": "Mass Heal",
       "level": 9,
       "school": "abjuration",
-      "description": "De ti brota una oleada de energía curativa que envuelve alas criaturas que te rodean. Haces recuperar hasta 700 puntos de golpe, repartidos como tú escojas entre cualquier cantidad de criaturas que puedas ver dentro",
+      "description": "Restaurás hasta 700 puntos de golpe, repartidos como quieras entre las criaturas que veas dentro del alcance. Además, dejan de estar cegadas, ensordecidas y envenenadas.",
       "range": {
         "text": "60 feet"
       },
@@ -5595,7 +5595,7 @@
       "name": "Message",
       "level": 0,
       "school": "transmutation",
-      "description": "1 asalto Señalas a una criatura dentro del alcance y susurras un mensaje. El objetivo (y únicamente el objetivo) escucha el mensaje y puede responder con un susurro que solamente tú puedes oír.",
+      "description": "Señalas a una criatura dentro del alcance y susurras un mensaje. El objetivo (y únicamente el objetivo) escucha el mensaje y puede responder con un susurro que solamente tú puedes oír.",
       "range": {
         "text": "120 feet"
       },
@@ -5624,7 +5624,7 @@
       "name": "Meteor Swarm",
       "level": 9,
       "school": "evocation",
-      "description": "Unos orbes de fuego abrasador caen en picado en cuatro puntos del suelo distintos que puedas ver dentro del alcance. Todas las criaturas situadas en una esfera de 12 m de radio centrada en cada uno de esos puntos hacen una tirada de salvación de Destreza.",
+      "description": "Unos orbes de fuego abrasador caen en picado en cuatro puntos del suelo distintos que puedas ver dentro del alcance. Todas las criaturas situadas en una esfera de 40 pies de radio centrada en cada uno de esos puntos hacen una tirada de salvación de Destreza.",
       "range": {
         "text": "1 mile"
       },
@@ -5650,7 +5650,7 @@
       "name": "Mind Blank",
       "level": 8,
       "school": "abjuration",
-      "description": "MURO",
+      "description": "Durante 24 horas, una criatura voluntaria que toques es inmune al daño psíquico y al estado de hechizado, y no le afecta nada que perciba sus emociones o pensamientos ni la adivinación.",
       "range": {
         "text": "Touch"
       },
@@ -5732,7 +5732,7 @@
       "name": "Mirage Arcane",
       "level": 7,
       "school": "illusion",
-      "description": "Haces que el terreno de una zona cuadrada de hasta 1,5 km de lado tenga el aspecto, los sonidos, los olores e incluso las sensaciones de otro tipo de terreno. Podrías hacer que un campo abierto o una carretera se parezcan a un pantano, una colina, una grieta u otro tipo de terreno difícil o infranqueable.",
+      "description": "Haces que el terreno de una zona cuadrada de hasta 1 milla de lado tenga el aspecto, los sonidos, los olores e incluso las sensaciones de otro tipo de terreno. Podrías hacer que un campo abierto o una carretera se parezcan a un pantano, una colina, una grieta u otro tipo de terreno difícil o infranqueable.",
       "range": {
         "text": "Sight"
       },
@@ -5814,7 +5814,7 @@
       "name": "Misty Step",
       "level": 2,
       "school": "conjuration",
-      "description": "Con una acción adicional, te teletransportas hasta 9 m a un espacio desocupado que puedas ver.",
+      "description": "Con una acción adicional, te teletransportas hasta 30 pies a un espacio desocupado que puedas ver.",
       "range": {
         "text": "Self"
       },
@@ -5867,7 +5867,7 @@
       "name": "Moonbeam",
       "level": 2,
       "school": "evocation",
-      "description": "Un rayo de luz pálida y plateada brilla en un cilindro de 1,5 m de radio y 12 m de alto centrado en un punto dentro del alcance. Hasta que el conjuro termine, una luz tenue llena el cilindro y puedes emplear una acción de magia en turnos posteriores para mover el cilindro hasta 18 m.",
+      "description": "Un rayo de luz pálida y plateada brilla en un cilindro de 5 pies de radio y 40 pies de alto centrado en un punto dentro del alcance. Hasta que el conjuro termine, una luz tenue llena el cilindro y puedes emplear una acción de magia en turnos posteriores para mover el cilindro hasta 60 pies.",
       "range": {
         "text": "120 feet"
       },
@@ -5919,7 +5919,7 @@
       "name": "Mordenkainen's Magnificent Mansion",
       "level": 7,
       "school": "conjuration",
-      "description": "Conjuras una puerta brillante dentro del alcance que permanece hasta que el conjuro termine. La puerta mide 1,5 m de ancho y 3 m de alto y lleva a una morada extradimensional.",
+      "description": "Conjuras una puerta brillante dentro del alcance que permanece hasta que el conjuro termine. La puerta mide 5 pies de ancho y 10 pies de alto y lleva a una morada extradimensional.",
       "range": {
         "text": "300 feet"
       },
@@ -5946,7 +5946,7 @@
       "name": "Mordenkainen's Private Sanctum",
       "level": 4,
       "school": "abjuration",
-      "description": "Haces que una zona dentro del alcance sea mágicamente segura. Esta zona es un cubo que puede tener un tamaño desde tan solo 1,5 m de lado a hasta 30 m y permanecerá hasta que el conjuro termine.",
+      "description": "Haces que una zona dentro del alcance sea mágicamente segura. Esta zona es un cubo que puede tener un tamaño desde tan solo 5 pies de lado a hasta 100 pies y permanecerá hasta que el conjuro termine.",
       "range": {
         "text": "120 feet"
       },
@@ -5972,7 +5972,7 @@
       "name": "Mordenkainen's Sword",
       "level": 7,
       "school": "evocation",
-      "description": "Creas una espada espectral que levitará dentro del alcance y durará hasta que termine el conjuro. Cuando aparezca la espada, puedes realizar un ataque de conjuro cuerpo a cuerpo contra un objetivo que se encuentre a 1,5 m o menos de ella.",
+      "description": "Creas una espada espectral que levitará dentro del alcance y durará hasta que termine el conjuro. Cuando aparezca la espada, puedes realizar un ataque de conjuro cuerpo a cuerpo contra un objetivo que se encuentre a 5 pies o menos de ella.",
       "range": {
         "text": "90 feet"
       },
@@ -6027,7 +6027,7 @@
       "name": "Nondetection",
       "level": 3,
       "school": "abjuration",
-      "description": "CAPÍTULO 7 |",
+      "description": "Durante 8 horas, ocultás de la magia de adivinación a una criatura, un lugar o un objeto que toques.",
       "range": {
         "text": "Touch"
       },
@@ -6133,7 +6133,7 @@
       "name": "Passwall",
       "level": 5,
       "school": "transmutation",
-      "description": "CAPÍTULO 7 | CONJUROS 317 Apareces en un punto de tu elección a 1,5 m o menos del árbol de destino gastando otros 1,5 m de movimiento. Si no te queda movimiento, apareces a 1,5 m o menos del árbol en el que entraste.",
+      "description": "Abrís un pasadizo en una pared, techo o suelo de madera, yeso o piedra, de hasta 5 pies de ancho, 8 pies de alto y 20 pies de profundidad. Dura 1 hora.",
       "range": {
         "text": "30 feet"
       },
@@ -6159,7 +6159,7 @@
       "name": "Pass Without Trace",
       "level": 2,
       "school": "abjuration",
-      "description": "Tú y las criaturas aliadas dentro de 9 m ganáis +10 a las pruebas de Sigilo y no dejáis rastros que puedan seguirse, mientras dure la concentración.",
+      "description": "Tú y las criaturas aliadas dentro de 30 pies ganáis +10 a las pruebas de Sigilo y no dejáis rastros que puedan seguirse, mientras dure la concentración.",
       "range": {
         "text": "Self"
       },
@@ -6552,7 +6552,7 @@
       "name": "Prismatic Spray",
       "level": 7,
       "school": "evocation",
-      "description": "Ocho rayos de luz surgen de tu mano en un cono de 18 m. Todas las criaturas situadas en el cono hacen una tirada UNIENANO/ TUVO UN DESAFORTUNADO de salvación de Destreza.",
+      "description": "Ocho rayos de luz surgen de tu mano en un cono de 60 pies. Todas las criaturas situadas en el cono hacen una salvación de Destreza. Para cada una, un d8 determina qué rayo la alcanza: daño de distintos tipos u otros efectos graves.",
       "range": {
         "text": "Self"
       },
@@ -6579,7 +6579,7 @@
       "name": "Prismatic Wall",
       "level": 9,
       "school": "abjuration",
-      "description": "Un plano de luz rutilante y multicolor forma un muro vertical opaco (de hasta 27 m de largo, 9 m de alto y 2,5 cm de grosor) centrado en un punto dentro del alcance. Como alternativa, le das al muro la forma de un globo de hasta 9 m de diámetro centrado en un punto dentro del alcance.",
+      "description": "Un plano de luz rutilante y multicolor forma un muro vertical opaco (de hasta 90 pies de largo, 30 pies de alto y 1 pulgada de grosor) centrado en un punto dentro del alcance. Como alternativa, le das al muro la forma de un globo de hasta 30 pies de diámetro centrado en un punto dentro del alcance.",
       "range": {
         "text": "60 feet"
       },
@@ -6616,7 +6616,7 @@
       "name": "Produce Flame",
       "level": 0,
       "school": "conjuration",
-      "description": "En tu mano aparece una llama titilante, que permanece hasta que termine el conjuro. En tu mano, la llama no genera calor, no puede quemar nada y emite una luz brillante en un radio de 6 m y luz tenue 6 m más allá.",
+      "description": "En tu mano aparece una llama titilante, que permanece hasta que termine el conjuro. En tu mano, la llama no genera calor, no puede quemar nada y emite una luz brillante en un radio de 20 pies y luz tenue 20 pies más allá.",
       "range": {
         "text": "Self"
       },
@@ -6779,7 +6779,7 @@
       "name": "Raise Dead",
       "level": 5,
       "school": "necromancy",
-      "description": "Con un toque, revives a una criatura que no lleve más de 10 días muerta y que no fuera un muerto viviente cuando falleció. | CAPÍTULO 7 | CONJUROS 241 | pasadizo.",
+      "description": "Con un toque, revives a una criatura que no lleve más de 10 días muerta y que no fuera un muerto viviente cuando falleció.",
       "range": {
         "text": "Touch"
       },
@@ -6844,7 +6844,7 @@
       "name": "Ray Of Frost",
       "level": 0,
       "school": "evocation",
-      "description": "Lanzas un rayo helado hacia una criatura dentro del alcance. Haz un ataque de conjuro a distancia; si acierta, el objetivo recibe daño de frío y su velocidad se reduce 3 m hasta el inicio de tu siguiente turno.",
+      "description": "Lanzas un rayo helado hacia una criatura dentro del alcance. Haz un ataque de conjuro a distancia; si acierta, el objetivo recibe daño de frío y su velocidad se reduce 10 pies hasta el inicio de tu siguiente turno.",
       "range": {
         "text": "60 feet"
       },
@@ -7031,7 +7031,7 @@
       "name": "Reverse Gravity",
       "level": 7,
       "school": "transmutation",
-      "description": "Este conjuro invierte la gravedad en un cilindro de 15 m de radio y 30 m de alto centrado en un punto dentro del alcance. Todas las criaturas y objetos dentro de la zona que no estén fijados al suelo caerán hacia arriba y llegarán a la parte superior del cilindro.",
+      "description": "Este conjuro invierte la gravedad en un cilindro de 50 pies de radio y 100 pies de alto centrado en un punto dentro del alcance. Todas las criaturas y objetos dentro de la zona que no estén fijados al suelo caerán hacia arriba y llegarán a la parte superior del cilindro.",
       "range": {
         "text": "100 feet"
       },
@@ -7088,7 +7088,7 @@
       "name": "Rope Trick",
       "level": 2,
       "school": "transmutation",
-      "description": "Tocas una cuerda, lo que hace que uno de sus extremos flote hacia arriba hasta que la cuerda se ponga perpendicular al suelo o toque un techo. En el extremo superior de la cuerda se abre un portal invisible de 0,9 m por 1,5 m, el cual conduce a un espacio extradimensional que dura hasta que el conjuro termine.",
+      "description": "Tocas una cuerda, lo que hace que uno de sus extremos flote hacia arriba hasta que la cuerda se ponga perpendicular al suelo o toque un techo. En el extremo superior de la cuerda se abre un portal invisible de 3 pies por 5 pies, el cual conduce a un espacio extradimensional que dura hasta que el conjuro termine.",
       "range": {
         "text": "Touch"
       },
@@ -7176,7 +7176,7 @@
       "name": "Scorching Ray",
       "level": 2,
       "school": "evocation",
-      "description": "RAYO DE HECHICERÍA Evocación de nivel 1 (brujo, hechicero, mago) Tiempo de lanzamiento: Acción Alcance: 18 m Componentes: V, S, M (una ramita golpeada por un rayo) Duración: Concentración, hasta 1 minuto Un rayo de energía chisporroteante sale disparado hacia una criatura dentro del alcance, formando un arco constante similar a un relámpago entre el objetivo y tú. Haz un ataque de conjuro a distancia contra él.",
+      "description": "Lanzás tres rayos de fuego contra uno o varios objetivos. Hacé un ataque de conjuro a distancia por cada uno: 2d6 de daño de fuego por impacto. Con un espacio superior, lanzás un rayo más por cada nivel por encima de 2.",
       "range": {
         "text": "120 feet"
       },
@@ -7202,7 +7202,7 @@
       "name": "Scrying",
       "level": 5,
       "school": "divination",
-      "description": "EL CONJURO ESCUDRIÑAR AYUDA A UN BARDO GNOMO A ESTAR EN CONTACTO CON SU FAMILIA Y AMIGOS POR TODO EL MUNDO. el conjuro.",
+      "description": "Ves y oís a una criatura de tu mismo plano. Hace una salvación de Sabiduría, modificada según cuánto la conozcas; si falla, un sensor invisible la sigue mientras mantengas la concentración.",
       "range": {
         "text": "Self"
       },
@@ -7339,7 +7339,7 @@
       "name": "Sequester",
       "level": 7,
       "school": "transmutation",
-      "description": "RELÁMPAGO",
+      "description": "Una criatura voluntaria o un objeto que toques queda invisible y no puede ser objetivo de adivinación. Una criatura además queda en animación suspendida hasta que el conjuro termine.",
       "range": {
         "text": "Touch"
       },
@@ -7399,7 +7399,7 @@
       "name": "Shatter",
       "level": 2,
       "school": "evocation",
-      "description": "Un fuerte ruido surge de un punto de tu elección dentro del alcance. Todas las criaturas situadas en una esfera de 3 m de radio centrada en ese punto hacen una tirada de salvación de Constitución; sufrirán 3d8 de daño de trueno si la fallan o la mitad del daño si la superan.",
+      "description": "Un fuerte ruido surge de un punto de tu elección dentro del alcance. Todas las criaturas situadas en una esfera de 10 pies de radio centrada en ese punto hacen una tirada de salvación de Constitución; sufrirán 3d8 de daño de trueno si la fallan o la mitad del daño si la superan.",
       "range": {
         "text": "60 feet"
       },
@@ -7568,7 +7568,7 @@
       "name": "Silence",
       "level": 2,
       "school": "illusion",
-      "description": "Creas una esfera de 6 m de radio donde no se puede oír ningún sonido, y en la que no se pueden lanzar conjuros con componentes verbales. Mientras dure la concentración, la zona sigue en silencio.",
+      "description": "Creas una esfera de 20 pies de radio donde no se puede oír ningún sonido, y en la que no se pueden lanzar conjuros con componentes verbales. Mientras dure la concentración, la zona sigue en silencio.",
       "range": {
         "text": "120 feet"
       },
@@ -7595,7 +7595,7 @@
       "name": "Silent Image",
       "level": 1,
       "school": "illusion",
-      "description": "Haces que tu aspecto (incluyendo tu vestimenta, armadura, armas y otras posesiones que lleves contigo) parezca diferente hasta que el conjuro termine. Puedes aparentar tener una altura 30 cm mayor o menor y una complexión más pesada o ligera.",
+      "description": "Creás la imagen de un objeto, criatura o fenómeno visible que quepa en un cubo de 15 pies. Es puramente visual y podés moverla con una acción de magia. Se descubre que es una ilusión con una prueba de Investigación contra tu CD.",
       "range": {
         "text": "60 feet"
       },
@@ -7623,7 +7623,7 @@
       "name": "Simulacrum",
       "level": 7,
       "school": "illusion",
-      "description": "Creas un simulacro de una bestia o humanoide que permanezca a 3 m o menos de ti durante todo el tiempo de lanzamiento del conjuro. Para finalizar el lanzamiento, tocas a la criatura y una pila de hielo o nieve de su mismo tamaño, de modo que la pila se transformará en un simulacro y será una criatura.",
+      "description": "Creas un simulacro de una bestia o humanoide que permanezca a 10 pies o menos de ti durante todo el tiempo de lanzamiento del conjuro. Para finalizar el lanzamiento, tocas a la criatura y una pila de hielo o nieve de su mismo tamaño, de modo que la pila se transformará en un simulacro y será una criatura.",
       "range": {
         "text": "Touch"
       },
@@ -7649,7 +7649,7 @@
       "name": "Sleep",
       "level": 1,
       "school": "enchantment",
-      "description": "Todas las criaturas de tu elección en una esfera de 1,5 m de radio centrada en un punto dentro del alcance deben superar una tirada de salvación de Sabiduría o tendrán el estado de incapacitadas hasta el final de su siguiente turno, momento en el que deberán repetir la tirada de salvación. Si un objetivo falla la segunda tirada, tendrá el estado de inconsciente hasta que termine el conjuro.",
+      "description": "Todas las criaturas de tu elección en una esfera de 5 pies de radio centrada en un punto dentro del alcance deben superar una tirada de salvación de Sabiduría o tendrán el estado de incapacitadas hasta el final de su siguiente turno, momento en el que deberán repetir la tirada de salvación. Si un objetivo falla la segunda tirada, tendrá el estado de inconsciente hasta que termine el conjuro.",
       "range": {
         "text": "60 feet"
       },
@@ -7677,9 +7677,9 @@
       "name": "Sleet Storm",
       "level": 3,
       "school": "conjuration",
-      "description": "Hasta que el conjuro termine, caerá aguanieve en un cilindro de 12 m de alto y 6 m de radio centrado en un punto que elijas dentro del alcance. La zona está muy oscura y las llamas desprotegidas que haya en ella se apagan.",
+      "description": "Hasta que el conjuro termine, caerá aguanieve en un cilindro de 40 pies de alto y 20 pies de radio centrado en un punto que elijas dentro del alcance. La zona está muy oscura y las llamas desprotegidas que haya en ella se apagan.",
       "range": {
-        "text": "1 SO feet"
+        "text": "150 feet"
       },
       "castingTime": "Action",
       "duration": {
@@ -7704,7 +7704,7 @@
       "name": "Spare The Dying",
       "level": 0,
       "school": "necromancy",
-      "description": "Hasta cinco criaturas de tu elección que permanezcan dentro del alcance del conjuro durante todo su lanzamiento obtienen los beneficios de un descanso corto y también recuperan 2d8 puntos de golpe. Las criaturas no pueden volver a beneficiarse de este conjuro hasta que finalicen un descanso largo.",
+      "description": "Elegís una criatura con 0 puntos de golpe que no esté muerta y queda estable. El alcance se duplica en los niveles 5, 11 y 17.",
       "range": {
         "text": "15 feet"
       },
@@ -7786,7 +7786,7 @@
       "name": "Speak With Plants",
       "level": 3,
       "school": "transmutation",
-      "description": "Insuflas una consciencia y una animación limitadas a las plantas en una emanación inmóvil de 9 m, lo que les otorga la capacidad de comunicarse contigo y obedecer órdenes sencillas que les des. Puedes preguntar a las plantas acerca de sucesos que hayan ocurrido en la zona del conjuro durante el último día y conseguir información sobre qué criaturas han pasado por allí, el clima y otras circunstancias.",
+      "description": "Insuflas una consciencia y una animación limitadas a las plantas en una emanación inmóvil de 30 pies, lo que les otorga la capacidad de comunicarse contigo y obedecer órdenes sencillas que les des. Puedes preguntar a las plantas acerca de sucesos que hayan ocurrido en la zona del conjuro durante el último día y conseguir información sobre qué criaturas han pasado por allí, el clima y otras circunstancias.",
       "range": {
         "text": "Self"
       },
@@ -7841,7 +7841,7 @@
       "name": "Spike Growth",
       "level": 2,
       "school": "transmutation",
-      "description": "Del suelo en una esfera de 6 m de radio centrada en un punto dentro del alcance brotan espinas y pinchos. La zona se vuelve terreno difícil hasta que termine el conjuro.",
+      "description": "Del suelo en una esfera de 20 pies de radio centrada en un punto dentro del alcance brotan espinas y pinchos. La zona se vuelve terreno difícil hasta que termine el conjuro.",
       "range": {
         "text": "150 feet"
       },
@@ -7868,7 +7868,7 @@
       "name": "Spirit Guardians",
       "level": 3,
       "school": "conjuration",
-      "description": "Unos espíritus protectores revolotean a tu alrededor en una emanación de 4,5 m hasta que el conjuro termine. Si tu alineamiento es bueno o neutral, su forma espectral parece angelical o feérica (a tu elección).",
+      "description": "Unos espíritus protectores revolotean a tu alrededor en una emanación de 15 pies hasta que el conjuro termine. Si tu alineamiento es bueno o neutral, su forma espectral parece angelical o feérica (a tu elección).",
       "range": {
         "text": "Self"
       },
@@ -7894,7 +7894,7 @@
       "name": "Spiritual Weapon",
       "level": 2,
       "school": "evocation",
-      "description": "Creas una fuerza espectral flotante con el aspecto de un arma de tu elección que permanece hasta que termine el conjuro. La fuerza aparece dentro del alcance en un espacio de tu elección y puedes hacer inmediatamente un ataque de conjuro cuerpo a cuerpo contra una criatura que esté a 1,5 m o menos de ella.",
+      "description": "Creas una fuerza espectral flotante con el aspecto de un arma de tu elección que permanece hasta que termine el conjuro. La fuerza aparece dentro del alcance en un espacio de tu elección y puedes hacer inmediatamente un ataque de conjuro cuerpo a cuerpo contra una criatura que esté a 5 pies o menos de ella.",
       "range": {
         "text": "60 feet"
       },
@@ -7997,7 +7997,7 @@
       "name": "Stinking Cloud",
       "level": 3,
       "school": "conjuration",
-      "description": "Creas una esfera de gas nauseabundo y amarillento de 6 m de radio centrada en un punto dentro del alcance. La nube está muy oscura y permanece en el aire hasta que el conjuro termine o hasta que la disperse un viento fuerte (por ejemplo, el que crea ráfaga de viento).",
+      "description": "Creas una esfera de gas nauseabundo y amarillento de 20 pies de radio centrada en un punto dentro del alcance. La nube está muy oscura y permanece en el aire hasta que el conjuro termine o hasta que la disperse un viento fuerte (por ejemplo, el que crea ráfaga de viento).",
       "range": {
         "text": "90 feet"
       },
@@ -8025,7 +8025,7 @@
       "name": "Stone Shape",
       "level": 4,
       "school": "transmutation",
-      "description": "Tocas un objeto de piedra de tamaño Mediano o más pequeño, o una sección de piedra que no mida más de 1,5 m en cualquier dimensión, y lo moldeas como desees. Por ejemplo, podrías convertir una piedra grande en un arma, una estatua o un cofre, o crear un pasaje pequeño a través de una pared con un grosor de 1,5 m.",
+      "description": "Tocas un objeto de piedra de tamaño Mediano o más pequeño, o una sección de piedra que no mida más de 5 pies en cualquier dimensión, y lo moldeas como desees. Por ejemplo, podrías convertir una piedra grande en un arma, una estatua o un cofre, o crear un pasaje pequeño a través de una pared con un grosor de 5 pies.",
       "range": {
         "text": "Touch"
       },
@@ -8082,7 +8082,7 @@
       "name": "Storm Of Vengeance",
       "level": 9,
       "school": "conjuration",
-      "description": "Hasta que termine el conjuro, una nube de tormenta se forma centrada en un punto dentro del alcance y se extiende hasta un radio de 90 m. Todas las criaturas que estén debajo de ella cuando aparezca deberán superar una tirada de salvación de Constitución o sufrirán 2d6 de daño de trueno y tendrán el estado de ensordecidas hasta que el conjuro termine.",
+      "description": "Hasta que termine el conjuro, una nube de tormenta se forma centrada en un punto dentro del alcance y se extiende hasta un radio de 300 pies. Todas las criaturas que estén debajo de ella cuando aparezca deberán superar una tirada de salvación de Constitución o sufrirán 2d6 de daño de trueno y tendrán el estado de ensordecidas hasta que el conjuro termine.",
       "range": {
         "text": "1 mile"
       },
@@ -8136,7 +8136,7 @@
       "name": "Summon Aberration",
       "level": 4,
       "school": "conjuration",
-      "description": "CAPÍTULO 7 | CONJUROS ESPÍRITU AUTÓMATA Autómata Mediano, neutral CA: 13 + el nivel del conjuro PG: 40 + 15 por cada nivel del conjuro superior al 4 | Velocidad: 9 m MOD. SALY.",
+      "description": "Invocás un espíritu aberrante (beholderkin, slaad o desollador mental) que obedece tus órdenes y actúa en combate mientras mantengas la concentración.",
       "range": {
         "text": "90 feet"
       },
@@ -8353,7 +8353,7 @@
       "name": "Sunburst",
       "level": 8,
       "school": "evocation",
-      "description": "Una esfera de 18 m de radio centrada en un punto de tu elección dentro del alcance resplandece con una brillante luz solar. Todas las criaturas situadas en la esfera hacen una tirada de salvación de Constitución.",
+      "description": "Una esfera de 60 pies de radio centrada en un punto de tu elección dentro del alcance resplandece con una brillante luz solar. Todas las criaturas situadas en la esfera hacen una tirada de salvación de Constitución.",
       "range": {
         "text": "150 feet"
       },
@@ -8408,7 +8408,7 @@
       "name": "Symbol",
       "level": 7,
       "school": "abjuration",
-      "description": "SIMULACRO",
+      "description": "Inscribís un glifo dañino en una superficie o dentro de un objeto. Cuando se cumple la condición que definís, libera el efecto elegido, como muerte, discordia, miedo, dolor, sueño o aturdimiento.",
       "range": {
         "text": "Touch"
       },
@@ -8520,7 +8520,7 @@
       "school": "divination",
       "description": "Creas un enlace telepático entre tú y una criatura voluntaria que conozcas. El objetivo puede estar en cualquier lugar del mismo plano de existencia que tú, pero el conjuro terminará si dejáis de estar en el mismo plano.",
       "range": {
-        "text": "Unlimited Components: V, S, M (a pair of linked silver rings)"
+        "text": "Unlimited"
       },
       "castingTime": "Action",
       "duration": {
@@ -8610,7 +8610,7 @@
       "name": "Thorn Whip",
       "level": 0,
       "school": "transmutation",
-      "description": "Creas un látigo cubierto de espinas que hace un ataque de conjuro cuerpo a cuerpo. Si acierta, el objetivo recibe daño perforante y, si es Grande o más pequeño, puedes arrastrarlo hasta 3 m hacia ti.",
+      "description": "Creas un látigo cubierto de espinas que hace un ataque de conjuro cuerpo a cuerpo. Si acierta, el objetivo recibe daño perforante y, si es Grande o más pequeño, puedes arrastrarlo hasta 10 pies hacia ti.",
       "range": {
         "text": "30 feet"
       },
@@ -8647,7 +8647,7 @@
       "name": "Thunderclap",
       "level": 0,
       "school": "evocation",
-      "description": "Todas las criaturas situadas en una emanación de 1,5 m que se origina en ti deberán superar una tirada de salvación de Constitución o sufrirán 1d6 de daño de trueno. El sonido atronador del conjuro se puede oír a una distancia de hasta 30 m.",
+      "description": "Todas las criaturas situadas en una emanación de 5 pies que se origina en ti deberán superar una tirada de salvación de Constitución o sufrirán 1d6 de daño de trueno. El sonido atronador del conjuro se puede oír a una distancia de hasta 100 pies.",
       "range": {
         "text": "Self"
       },
@@ -8701,7 +8701,7 @@
       "name": "Thunderwave",
       "level": 1,
       "school": "evocation",
-      "description": "Desatas una ola de energía atronadora. Todas las criaturas situadas en un cubo de 4,5 m de lado adyacente a ti harán una tirada de salvación de Constitución.",
+      "description": "Desatas una ola de energía atronadora. Todas las criaturas situadas en un cubo de 15 pies de lado adyacente a ti harán una tirada de salvación de Constitución.",
       "range": {
         "text": "Self"
       },
@@ -8767,7 +8767,7 @@
       "name": "Toll The Dead",
       "level": 0,
       "school": "necromancy",
-      "description": "Señalas a una criatura que puedas ver dentro del alcance y el sonido de una campana funesta suena a 3 m o menos del objetivo. El objetivo deberá superar una tirada de salvación de Sabiduría o sufrirá 1d8 de daño necrótico.",
+      "description": "Señalas a una criatura que puedas ver dentro del alcance y el sonido de una campana funesta suena a 10 pies o menos del objetivo. El objetivo deberá superar una tirada de salvación de Sabiduría o sufrirá 1d8 de daño necrótico.",
       "range": {
         "text": "60 feet"
       },
@@ -8849,7 +8849,7 @@
       "name": "Tree Stride",
       "level": 5,
       "school": "conjuration",
-      "description": "Obtienes la capacidad de entrar en un árbol y moverte desde dentro al interior de otro árbol del mismo tipo que esté a 150 m o menos. Ambos árboles tienen que estar vivos y ser al menos del mismo tamaño que tú.",
+      "description": "Obtienes la capacidad de entrar en un árbol y moverte desde dentro al interior de otro árbol del mismo tipo que esté a 500 pies o menos. Ambos árboles tienen que estar vivos y ser al menos del mismo tamaño que tú.",
       "range": {
         "text": "Self"
       },
@@ -8961,7 +8961,7 @@
       "name": "Tsunami",
       "level": 8,
       "school": "conjuration",
-      "description": "Un muro de agua surge de la nada en un punto de tu elección dentro del alcance. Puedes hacerlo de hasta 90 m de longitud, 90 m de alto y 15 m de grosor y durará hasta que termine el conjuro.",
+      "description": "Un muro de agua surge de la nada en un punto de tu elección dentro del alcance. Puedes hacerlo de hasta 300 pies de longitud, 300 pies de alto y 50 pies de grosor y durará hasta que termine el conjuro.",
       "range": {
         "text": "1 mile"
       },
@@ -9077,7 +9077,7 @@
       "name": "Vitriolic Sphere",
       "level": 4,
       "school": "evocation",
-      "description": "Señalas un lugar dentro del alcance y una bola resplandeciente de ácido de 30 cm de diámetro vuela hacia el punto escogido y explota en una esfera de 6 m de radio. Todas las criaturas situadas en esa zona realizan una tirada de salvación de Destreza.",
+      "description": "Señalas un lugar dentro del alcance y una bola resplandeciente de ácido de 1 pie de diámetro vuela hacia el punto escogido y explota en una esfera de 20 pies de radio. Todas las criaturas situadas en esa zona realizan una tirada de salvación de Destreza.",
       "range": {
         "text": "150 feet"
       },
@@ -9187,7 +9187,7 @@
       "school": "abjuration",
       "description": "Tocas a una criatura voluntaria y creas un vínculo que le da +1 a la CA y a las tiradas de salvación. Mientras dure el conjuro, compartes con ella parte del daño que sufra.",
       "range": {
-        "text": "Touch _"
+        "text": "Touch"
       },
       "castingTime": "Action",
       "duration": {
@@ -9212,7 +9212,7 @@
       "name": "Water Breathing",
       "level": 3,
       "school": "transmutation",
-      "description": "Hasta diez criaturas voluntarias dentro de 9 m pueden respirar bajo el agua durante 24 horas.",
+      "description": "Hasta diez criaturas voluntarias dentro de 30 pies pueden respirar bajo el agua durante 24 horas.",
       "range": {
         "text": "30 feet"
       },
@@ -9278,7 +9278,7 @@
       "name": "Word Of Radiance",
       "level": 0,
       "school": "evocation",
-      "description": "Un fulgor ardiente surge de ti en una emanación de 1,5 m. Todas las criaturas de tu elección que puedas ver en ella deberán superar una tirada de salvación de Constitución o sufrirán 1d6 de daño radiante.",
+      "description": "Un fulgor ardiente surge de ti en una emanación de 5 pies. Todas las criaturas de tu elección que puedas ver en ella deberán superar una tirada de salvación de Constitución o sufrirán 1d6 de daño radiante.",
       "range": {
         "text": "Self"
       },
@@ -9304,7 +9304,7 @@
       "name": "Word Of Recall",
       "level": 6,
       "school": "conjuration",
-      "description": "Tú y hasta cinco criaturas voluntarias a 1,5 m o menos de ti os teletransportáis al instante a un santuario designado previamente. Tú y cualquier criatura que se teletransporte contigo apareceréis en el espacio sin ocupar más cercano al punto designado al preparar el santuario (consulta más adelante).",
+      "description": "Tú y hasta cinco criaturas voluntarias a 5 pies o menos de ti os teletransportáis al instante a un santuario designado previamente. Tú y cualquier criatura que se teletransporte contigo apareceréis en el espacio sin ocupar más cercano al punto designado al preparar el santuario (consulta más adelante).",
       "range": {
         "text": "5 feet"
       },
@@ -9329,7 +9329,7 @@
       "name": "Yolande's Regal Presence",
       "level": 5,
       "school": "enchantment",
-      "description": "Intentas modificar los recuerdos de otra criatura. Una criatura que puedas ver dentro del alcance realiza una tirada de salvación de Sabiduría.",
+      "description": "Te rodea un aura majestuosa de 10 pies. Las criaturas que elijas en ella hacen una salvación de Sabiduría: si fallan, sufren 4d6 de daño psíquico, quedan derribadas y podés empujarlas 10 pies; si la superan, sufren la mitad del daño.",
       "range": {
         "text": "Self"
       },

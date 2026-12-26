@@ -7,8 +7,12 @@ import {
     formatMod,
     getArmorClass,
     getAttackRows,
-    getSpellAttackInfo,
+    getBonusActions,
+    getInventoryWeapons,
+    getMasteredWeaponIds,
     getAverageHp,
+    getBackground,
+    getBackgroundFeatures,
     getCatalogItem,
     getChoiceOption,
     getChoiceOptionId,
@@ -24,11 +28,14 @@ import {
     getSpecies,
     getSpeciesAbilityBonuses,
     getSpeciesFeatures,
-    getSpeciesSkillIds,
+    getGrantedSkillIds,
     getSpeed,
+    getTakenFeatIds,
     isClassChoiceVisible,
+    isExpertiseChoice,
     isSubclassAvailable,
 } from './rules.js';
+import { addBackgroundBonus, getBackgroundAbilityBonuses } from './backgrounds.js';
 import { abilityNames } from './names.js';
 import { el, createStatBox, applyClassBorderColor } from './ui.js';
 
@@ -54,6 +61,7 @@ const elements = {
     armorStatus: $('armor-status'),
     inventoryList: $('inventory-list'),
     attackList: $('attack-list'),
+    bonusActionList: $('bonus-actions-list'),
 };
 
 const readCharacter = () => {
@@ -78,6 +86,10 @@ const buildState = (saved) => {
         speciesChoices: isObject(saved.speciesChoices)
             ? Object.fromEntries(Object.entries(saved.speciesChoices).map(([id, values]) => [id, stringArray(values)]))
             : {},
+        backgroundId: typeof saved.backgroundId === 'string' ? saved.backgroundId : '',
+        backgroundChoices: isObject(saved.backgroundChoices)
+            ? Object.fromEntries(Object.entries(saved.backgroundChoices).map(([id, values]) => [id, stringArray(values)]))
+            : {},
         level: Number.isInteger(saved.level) ? Math.max(1, saved.level) : 1,
         rolledHp: Number.isInteger(saved.rolledHp) && saved.rolledHp >= 1 ? saved.rolledHp : null,
         characteristics: Object.fromEntries(ABILITY_KEYS.map((key) => {
@@ -93,11 +105,14 @@ const buildState = (saved) => {
         shieldEquipped: saved.shieldEquipped === true,
         spells: stringArray(saved.spells).filter((id) => data.spellsById[id]),
     };
-    // Las reglas leen las habilidades de la especie desde skillProficiencies
-    s.skillProficiencies = [...new Set([...s.skillProficiencies, ...getSpeciesSkillIds(s)])];
-    // Las características guardadas son base; el bonificador de especie se suma una vez aquí
+    // Las reglas leen las habilidades otorgadas (especie, dotes, trasfondo) desde skillProficiencies
+    s.skillProficiencies = [...new Set([...s.skillProficiencies, ...getGrantedSkillIds(s)])];
+    // Las características guardadas son base; los bonificadores de especie y trasfondo se suman una vez aquí
     const speciesBonuses = getSpeciesAbilityBonuses(s);
-    ABILITY_KEYS.forEach((key) => { s.characteristics[key] += speciesBonuses[key]; });
+    const backgroundBonuses = getBackgroundAbilityBonuses(getBackground(s), s.backgroundChoices);
+    ABILITY_KEYS.forEach((key) => {
+        s.characteristics[key] = addBackgroundBonus(s.characteristics[key] + speciesBonuses[key], backgroundBonuses[key]);
+    });
     return s;
 };
 
@@ -118,8 +133,9 @@ const renderPrincipal = (s, name) => {
     elements.species.textContent = species?.name ?? '';
     elements.species.hidden = !species;
 
+    const initiative = calculateMod(s.characteristics.dex) + (getTakenFeatIds(s).has('alert') ? calculatePb(s.level) : 0);
     elements.mainStats.replaceChildren(
-        createStatBox(formatMod(calculateMod(s.characteristics.dex)), 'Initiative', { valueClass: 'fs-5', bordered: false }),
+        createStatBox(formatMod(initiative), 'Initiative', { valueClass: 'fs-5', bordered: false }),
         createStatBox(formatMod(calculatePb(s.level)), 'Proficiency Bonus', { valueClass: 'fs-5', proficient: true, bordered: false }),
         createStatBox(speed === null ? '—' : `${speed} ft.`, 'Speed', { valueClass: 'fs-5', bordered: false }),
         createStatBox(getArmorClass(s), 'Armor Class', { valueClass: 'fs-5', accent: 'info' }),
@@ -154,7 +170,7 @@ const renderSkills = (s) => {
     elements.skillsList.replaceChildren(...Object.entries(data.skills).map(([id, skill]) => {
         const item = el('li', 'col');
         const isProficient = s.skillProficiencies.includes(id);
-        const label = `${skill.name}${expertise.has(id) ? ' (experto)' : ''}`;
+        const label = `${skill.name}${expertise.has(id) ? ' (expertise)' : ''}`;
         const row = el('div', `d-flex align-items-center justify-content-between border rounded-2 px-3 py-2 ${isProficient ? 'border-warning text-warning fw-semibold' : ''}`);
         row.append(el('span', '', label), el('span', '', formatMod(getSkillMod(s, id, expertise.has(id)))));
         item.append(row);
@@ -179,8 +195,9 @@ const getItemName = (catalogId, id) => getCatalogItem(catalogId, id)?.name
     ?? data.skills[id]?.name
     ?? id;
 
+// Expertise y Weapon Mastery ya se ven en Habilidades e Inventario
 const getChoiceCards = (s) => getClassChoiceList(s)
-    .filter((choice) => isClassChoiceVisible(s, choice))
+    .filter((choice) => isClassChoiceVisible(s, choice) && choice.selection !== 'weapon' && !isExpertiseChoice(choice))
     .flatMap((choice) => getClassChoiceSlots(s, choice)
         .filter(Boolean)
         .map((value) => {
@@ -202,48 +219,55 @@ const getChoiceCards = (s) => getClassChoiceList(s)
         }));
 
 const renderFeatures = (s) => {
-    const speciesFeatures = getSpeciesFeatures(s);
+    const originFeatures = [...getSpeciesFeatures(s), ...getBackgroundFeatures(s)];
     const classFeatures = getFeatureList(s).filter((feature) => feature.level <= s.level);
-    elements.featuresList.replaceChildren(...[...speciesFeatures, ...classFeatures].map(createFeatureCard));
+    elements.featuresList.replaceChildren(...[...originFeatures, ...classFeatures].map(createFeatureCard));
     elements.classChoicesList.replaceChildren(...getChoiceCards(s));
 };
 
+// La concentración tiene columna propia, así que se quita del texto de duración
+const getDurationText = ({ text, concentration }) => (concentration
+    ? text.replace(/^Concentration, up to/, 'Up to')
+    : text);
+
+// Cada conjuro ocupa dos filas: sus datos y, debajo, la descripción a todo el ancho
+const createSpellRows = (spell) => {
+    const row = el('tr');
+    row.append(...[
+        spell.name,
+        spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`,
+        spell.range.text,
+        getDurationText(spell.duration),
+        spell.duration.concentration ? 'Sí' : 'No',
+    ].map((text, index) => el('td', `border-bottom-0 ${index === 0 ? 'fw-bold' : ''}`, text)));
+
+    const description = el('td', 'small text-body-secondary pt-0', spell.description);
+    description.colSpan = 5;
+    const descriptionRow = el('tr');
+    descriptionRow.append(description);
+    return [row, descriptionRow];
+};
+
 const renderSpells = (s) => {
-    const granted = getGrantedSpellIds(s);
-    const rows = [
-        ...s.spells.map((id) => ({ spell: data.spellsById[id], origin: 'Elegido' })),
-        ...[...granted].filter((id) => data.spellsById[id]).map((id) => ({ spell: data.spellsById[id], origin: 'Concedido' })),
-    ];
+    const spells = [...s.spells, ...getGrantedSpellIds(s)]
+        .map((id) => data.spellsById[id])
+        .filter(Boolean);
     // Sin conjuros elegidos ni concedidos, la pestaña no se muestra
-    const hasSpells = rows.length > 0;
+    const hasSpells = spells.length > 0;
     elements.spellsNavItem.hidden = !hasSpells;
     elements.spellsPane.hidden = !hasSpells;
-    if (!hasSpells) {
-        elements.spellList.replaceChildren();
-        return;
-    }
-    elements.spellList.replaceChildren(...rows.map(({ spell, origin }) => {
-        const row = el('tr');
-        const info = getSpellAttackInfo(s, spell);
-        row.append(
-            el('td', '', spell.name),
-            el('td', '', spell.level === 0 ? 'Truco' : `Nivel ${spell.level}`),
-            el('td', '', info?.attack ?? '—'),
-            el('td', '', info ? `${info.damage} ${info.damageType ?? ''}`.trim() : '—'),
-            el('td', '', origin),
-        );
-        return row;
-    }));
+    elements.spellList.replaceChildren(...spells.flatMap(createSpellRows));
 };
 
 const renderInventory = (s) => {
+    const masteredIds = getMasteredWeaponIds(s);
     const armor = data.armorById[s.armorId];
     const shieldText = s.shieldEquipped ? ', escudo equipado' : '';
     elements.armorStatus.textContent = `Armadura: ${armor ? armor.name : 'Ninguna'}${shieldText}`;
-    elements.inventoryList.replaceChildren(...s.inventory.map((id) => {
-        const weapon = data.weaponsById[id];
+    elements.inventoryList.replaceChildren(...getInventoryWeapons(s).map((weapon) => {
         const row = el('tr');
-        row.append(el('td', '', weapon.name), el('td', '', weapon.category), el('td', '', weapon.mastery ?? ''));
+        const mastery = masteredIds.has(weapon.id) && weapon.mastery ? weapon.mastery : '-';
+        row.append(el('td', '', weapon.name), el('td', '', weapon.category), el('td', '', mastery));
         return row;
     }));
 };
@@ -254,6 +278,15 @@ const renderAttacks = (s) => {
         const damage = [attack.damage, attack.damageType].filter(Boolean).join(' ');
         row.append(el('td', '', attack.name), el('td', '', attack.type), el('td', '', attack.attack), el('td', '', damage));
         return row;
+    }));
+};
+
+const renderBonusActions = (s) => {
+    const actions = getBonusActions(s);
+    elements.bonusActionList.replaceChildren(...actions.map((action) => {
+        const item = el('li', 'mb-2');
+        item.append(el('strong', '', action.name), ` — ${action.description}`);
+        return item;
     }));
 };
 
@@ -275,6 +308,7 @@ const refresh = () => {
     renderSpells(s);
     renderInventory(s);
     renderAttacks(s);
+    renderBonusActions(s);
 };
 
 const start = async () => {

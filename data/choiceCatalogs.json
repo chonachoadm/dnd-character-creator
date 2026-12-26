@@ -89,7 +89,7 @@
           "name": "Healer",
           "category": "Origin",
           "prerequisites": [],
-          "description": "Podés utilizar un uso de un Healer's Kit para atender a una criatura a 1,5 m o menos. La criatura puede gastar uno de sus dados de golpe y recuperar una cantidad de puntos de golpe igual al resultado del dado más tu bonificador de competencia. Además, cuando tirás dados para determinar los puntos de golpe que recuperás mediante este dote o un conjuro, podés repetir cualquier dado que obtenga un 1, debiendo utilizar el nuevo resultado."
+          "description": "Podés utilizar un uso de un Healer's Kit para atender a una criatura a 5 pies o menos. La criatura puede gastar uno de sus dados de golpe y recuperar una cantidad de puntos de golpe igual al resultado del dado más tu bonificador de competencia. Además, cuando tirás dados para determinar los puntos de golpe que recuperás mediante este dote o un conjuro, podés repetir cualquier dado que obtenga un 1, debiendo utilizar el nuevo resultado."
         },
         {
           "id": "lucky",
@@ -186,7 +186,7 @@
           "name": "Tavern Brawler",
           "category": "Origin",
           "prerequisites": [],
-          "description": "Tus ataques sin armas pueden infligir 1d4 más tu modificador de Fuerza de daño contundente. Cuando tirás un dado de daño de un ataque sin armas y obtenés un 1, podés repetirlo y debés utilizar el nuevo resultado. Además, cuando impactás con un ataque sin armas, podés empujar al objetivo hasta 1,5 m. Obtenés competencia con armas improvisadas."
+          "description": "Tus ataques sin armas pueden infligir 1d4 más tu modificador de Fuerza de daño contundente. Cuando tirás un dado de daño de un ataque sin armas y obtenés un 1, podés repetirlo y debés utilizar el nuevo resultado. Además, cuando impactás con un ataque sin armas, podés empujar al objetivo hasta 5 pies. Obtenés competencia con armas improvisadas."
         },
         {
           "id": "tough",
@@ -218,6 +218,28 @@
         { "id": "tinkersTools", "name": "Tinker's Tools" },
         { "id": "weaversTools", "name": "Weaver's Tools" },
         { "id": "woodcarversTools", "name": "Woodcarver's Tools" }
+      ]
+    },
+    "gamingSets": {
+      "type": "tool",
+      "description": "Juegos (Gaming Sets) del Player's Handbook 2024, usados por los trasfondos.",
+      "items": [
+        { "id": "dice", "name": "Dice Set" },
+        { "id": "dragonchess", "name": "Dragonchess Set" },
+        { "id": "playingCards", "name": "Playing Card Set" },
+        { "id": "threeDragonAnte", "name": "Three-Dragon Ante Set" }
+      ]
+    },
+    "otherTools": {
+      "type": "tool",
+      "description": "Otras herramientas del Player's Handbook 2024, usadas por los trasfondos.",
+      "items": [
+        { "id": "disguiseKit", "name": "Disguise Kit" },
+        { "id": "forgeryKit", "name": "Forgery Kit" },
+        { "id": "herbalismKit", "name": "Herbalism Kit" },
+        { "id": "navigatorsTools", "name": "Navigator's Tools" },
+        { "id": "poisonersKit", "name": "Poisoner's Kit" },
+        { "id": "thievesTools", "name": "Thieves' Tools" }
       ]
     },
     "musicalInstruments": {
@@ -497,7 +519,7 @@
               "pactOfTheTome"
             ]
           },
-          "description": "Tu Book of Shadows puede registrar nombres; una criatura registrada que caiga a 0 PG sin morir instantáneamente queda en 1 PG. Se reactiva tras un descanso largo."
+          "description": "Tu Book of Shadows puede registrar nombres; una criatura registrada que caiga a 0 HP sin morir instantáneamente queda en 1 HP. Se reactiva tras un descanso largo."
         },
         {
           "id": "investmentOfTheChainMaster",
@@ -528,7 +550,7 @@
               "pactOfTheBlade"
             ]
           },
-          "description": "Una vez por turno al impactar con tu arma del pacto, infligís daño necrótico, psíquico o radiante adicional y podés gastar un Dado de Golpe para recuperar PG."
+          "description": "Una vez por turno al impactar con tu arma del pacto, infligís daño necrótico, psíquico o radiante adicional y podés gastar un Dado de Golpe para recuperar HP."
         },
         {
           "id": "maskOfManyFaces",

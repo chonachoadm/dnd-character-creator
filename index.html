@@ -76,6 +76,14 @@
         <div class="mt-3" id="species-details"></div>
       </section>
 
+      <section class="mt-4">
+        <h2 class="h4">Trasfondo</h2>
+        <label for="background-select" class="form-label">Trasfondo</label>
+        <select class="form-select" name="background-select" id="background-select"></select>
+        <div class="mt-3" id="background-choices"></div>
+        <div class="mt-3" id="background-details"></div>
+      </section>
+
       <section class="card mt-4 mb-4">
         <div class="card-body">
           <label for="class-select" class="form-label">Clase</label>
@@ -118,12 +126,15 @@
         </ul>
         <p class="text-muted small mb-3 d-none" id="rolled-hint">Tirá 4d6, deshacete del valor más bajo y sumá el resto. Repetí esto 5 veces más y asigná los 6 resultados a las distintas características.</p>
         <div class="row g-3" id="char-list"></div>
+        <div class="mt-3" id="species-ability-choices"></div>
+        <div class="mt-3" id="background-ability-choices"></div>
         <h3 class="h5 mt-3">Saving Throws</h3>
         <div class="row g-2" id="saving-list"></div>
       </section>
 
       <section>
         <h2 class="h4">Habilidades</h2>
+        <p class="mb-1 small text-muted" id="skills-breakdown"></p>
         <p class="mb-2" id="skills-remaining"></p>
         <ul class="row row-cols-1 row-cols-md-3 g-3 list-unstyled" id="skills-list"></ul>
         <div id="expertise-choices-after"></div>

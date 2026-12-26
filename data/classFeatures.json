@@ -1852,7 +1852,7 @@
             "id": "level-2-cunning-action",
             "name": "Cunning Action",
             "type": "class",
-            "description": "En cada uno de tus turnos, podés usar una acción adicional para Correr, Retirarte o Esconderte."
+            "description": "En cada uno de tus turnos, podés usar una acción adicional para Dash, Disengage o Hide."
           }
         ]
       },

@@ -20,7 +20,7 @@
       "feats": [
         "Celestial Resistance: Resistencia al daño necrótico y radiante.",
         "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
-        "Healing Hands: Acción mágica para curar una cantidad de PG igual a una tirada de d4 por bonificador de competencia; recupera el uso con descanso largo.",
+        "Healing Hands: Acción mágica para curar una cantidad de HP igual a una tirada de d4 por bonificador de competencia; recupera el uso con descanso largo.",
         "Light Bearer: Conocés el truco Light; Carisma es tu aptitud mágica.",
         "Celestial Revelation: Desde nivel 3, transformación de 1 minuto; una vez por turno agregás daño radiante o necrótico igual a tu bonificador de competencia."
       ],
@@ -108,7 +108,7 @@
       "feats": [
         "Darkvision: Tenés visión en la oscuridad con un rango de 120 pies.",
         "Dwarven Resilience: Resistencia al daño de veneno y ventaja para evitar o terminar el estado Envenenado.",
-        "Dwarven Toughness: Tus PG máximos aumentan en 1 y vuelven a aumentar en 1 por cada nivel que ganes.",
+        "Dwarven Toughness: Tus HP máximos aumentan en 1 y vuelven a aumentar en 1 por cada nivel que ganes.",
         "Stonecunning: Como acción adicional obtenés sentido de las vibraciones a 60 pies durante 10 minutos si estás en contacto con piedra; usos iguales al bonificador de competencia por descanso largo."
       ],
       "choices": [],
@@ -300,9 +300,9 @@
         "walk": 30
       },
       "feats": [
-        "Adrenaline Rush: Como acción adicional podés correr y obtener PG temporales; usos iguales al bonificador de competencia por descanso largo.",
+        "Adrenaline Rush: Como acción adicional podés usar Dash y obtener HP temporales; usos iguales al bonificador de competencia por descanso largo.",
         "Darkvision: Tenés visión en la oscuridad con un rango de 120 pies.",
-        "Relentless Endurance: Cuando quedás en 0 PG sin morir instantáneamente, quedás en 1 PG; una vez por descanso largo."
+        "Relentless Endurance: Cuando quedás en 0 HP sin morir instantáneamente, quedás en 1 HP; una vez por descanso largo."
       ],
       "choices": [],
       "description": "Humanoides de gran fuerza y resistencia, con una presencia imponente y una determinación difícil de quebrar."
@@ -398,7 +398,7 @@
       "feats": [
         "Darkvision: Tenés visión en la oscuridad con un rango de 60 pies.",
         "Menacing: Competencia en Intimidación.",
-        "Relentless Endurance: Cuando quedás en 0 PG sin morir instantáneamente, quedás en 1 PG; una vez por descanso largo.",
+        "Relentless Endurance: Cuando quedás en 0 HP sin morir instantáneamente, quedás en 1 HP; una vez por descanso largo.",
         "Savage Attacks: Al lograr un crítico con un ataque de arma cuerpo a cuerpo, tirás un dado de daño del arma adicional y lo sumás al daño extra del crítico."
       ],
       "choices": [],

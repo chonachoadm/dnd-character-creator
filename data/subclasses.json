@@ -1096,7 +1096,21 @@
               {
                 "id": "psychicBlades",
                 "name": "Psychic Blades",
-                "description": "Al realizar la acción Atacar o un ataque de oportunidad, puedes manifestar una hoja psíquica en tu mano libre y atacar con ella: arma cuerpo a cuerpo simple, 1d6 de daño psíquico más el modificador de característica usado, con propiedades sutil y arrojadiza (alcance 60/120 pies) y maestría Vex. La hoja desaparece tras atacar. Tras atacar en tu turno, puedes usar una acción adicional para atacar con una segunda hoja (1d4 de daño) si tienes la otra mano libre."
+                "description": "Al realizar la acción Atacar o un ataque de oportunidad, puedes manifestar una hoja psíquica en tu mano libre y atacar con ella: arma cuerpo a cuerpo simple, 1d6 de daño psíquico más el modificador de característica usado, con propiedades sutil y arrojadiza (alcance 60/120 pies) y maestría Vex. La hoja desaparece tras atacar. Tras atacar en tu turno, puedes usar una acción adicional para atacar con una segunda hoja (1d4 de daño) si tienes la otra mano libre.",
+                "grantsWeapon": {
+                  "id": "psychic-blade",
+                  "name": "Psychic Blade",
+                  "category": "simple",
+                  "type": "melee",
+                  "damage": { "dice": "1d6", "type": "psychic" },
+                  "attackAbility": { "default": "DEX", "choices": ["STR", "DEX"] },
+                  "damageAbility": "sameAsAttackAbility",
+                  "properties": [
+                    "finesse",
+                    { "name": "thrown", "range": { "normal": 60, "long": 120 } }
+                  ],
+                  "mastery": "vex"
+                }
               }
             ],
             "9": [

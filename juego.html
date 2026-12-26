@@ -64,7 +64,7 @@
             <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-inventario" type="button" role="tab">Inventario</button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ataques" type="button" role="tab">Ataques</button>
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ataques" type="button" role="tab">Acciones</button>
           </li>
         </ul>
         <div class="tab-content">
@@ -104,9 +104,9 @@
                 <tr>
                   <th scope="col">Conjuro</th>
                   <th scope="col">Nivel</th>
-                  <th scope="col">Ataque</th>
-                  <th scope="col">Daño</th>
-                  <th scope="col">Origen</th>
+                  <th scope="col">Rango</th>
+                  <th scope="col">Duración</th>
+                  <th scope="col">Concentración</th>
                 </tr>
               </thead>
               <tbody id="spell-list"></tbody>
@@ -129,7 +129,7 @@
           </div>
 
           <div class="tab-pane fade" id="tab-ataques" role="tabpanel">
-            <h2 class="h4">Ataques</h2>
+            <h2 class="h4">Actions</h2>
             <table class="table align-middle">
               <thead>
                 <tr>
@@ -141,6 +141,8 @@
               </thead>
               <tbody id="attack-list"></tbody>
             </table>
+            <h2 class="h4 mt-4">Bonus Actions</h2>
+            <ul class="list-unstyled" id="bonus-actions-list"></ul>
           </div>
         </div>
       </div>
